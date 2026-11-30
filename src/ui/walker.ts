@@ -99,11 +99,23 @@ export interface Walker {
  * 칸을 세지 않는다 — 자유롭게 움직이고 «발이 어느 칸에 있는지»만 본다.
  */
 const DIRECTIONS: Record<string, readonly [number, number]> = {
-  ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0],
-  ArrowRight: [1, 0], d: [1, 0], D: [1, 0],
-  ArrowUp: [0, -1], w: [0, -1], W: [0, -1],
-  ArrowDown: [0, 1], s: [0, 1], S: [0, 1],
+  ArrowLeft: [-1, 0], a: [-1, 0],
+  ArrowRight: [1, 0], d: [1, 0],
+  ArrowUp: [0, -1], w: [0, -1],
+  ArrowDown: [0, 1], s: [0, 1],
 };
+
+/** WASD는 글자가 아니라 자판의 자리로 읽는다 — 한글 자판이면 key가 «ㅇ»이다 */
+const PHYSICAL_KEYS: Record<string, string> = { KeyA: 'a', KeyD: 'd', KeyW: 'w', KeyS: 's' };
+
+/**
+ * 눌린 키를 걷기 방향의 이름으로. 아니면 null.
+ * Shift를 누른 채 떼면 keydown의 `d`가 keyup에서 `D`가 되어 영영 걷는다 — 소문자로 맞춘다.
+ */
+function directionKey(event: KeyboardEvent): string | null {
+  const key = PHYSICAL_KEYS[event.code] ?? (event.key?.length === 1 ? event.key.toLowerCase() : event.key);
+  return DIRECTIONS[key] ? key : null;
+}
 
 export const PICK_KEYS = ['Enter', ' '];
 
@@ -233,7 +245,8 @@ document.addEventListener('keydown', (event) => {
 // 반대 키가 상쇄되어 루프가 잠들었어도, 한쪽을 떼면 남은 방향으로 다시 걷는다.
 // 실제 기록된 방향키를 뗐을 때만 깨운다. 무관한 keyup은 입력을 바꾸지 않는다.
 document.addEventListener('keyup', (event) => {
-  if (held.delete(event.key)) active?.onKeyRelease();
+  const key = directionKey(event);
+  if (key !== null && held.delete(key)) active?.onKeyRelease();
 });
 window.addEventListener('blur', () => held.clear());
 window.addEventListener('resize', () => active?.relayout());
@@ -696,9 +709,10 @@ export function createWalker(config: WalkerConfig): Walker {
       // 같지만 걸으려고 누른 것이 아니다 — 가로채면 저장·뒤로 가기·찾기가 죽는다
       if (event.ctrlKey || event.metaKey || event.altKey) return false;
 
-      if (DIRECTIONS[event.key]) {
+      const direction = directionKey(event);
+      if (direction !== null) {
         // 잠겨 있어도 눌린 키는 기록해 둔다. 안 그러면 다음에 유령 방향이 생긴다
-        held.add(event.key);
+        held.add(direction);
         if (locked) return false;
         dropFocus();
         start();

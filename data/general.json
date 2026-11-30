@@ -26,7 +26,7 @@
     "choices": ["WTO", "WHO", "UNESCO", "UNICEF"],
     "answerIndex": 1,
     "explanation": "World Health Organization의 머리글자로, 보건 분야를 맡은 국제연합 전문기구입니다.",
-    "difficulty": "normal",
+    "difficulty": "easy",
     "tags": ["국제기구"]
   },
   {
@@ -56,7 +56,7 @@
     "choices": ["제네바", "파리", "빈", "뉴욕"],
     "answerIndex": 3,
     "explanation": "이스트강 변에 1950년대 초 세워진 건물을 지금까지 쓰고 있습니다. 제네바와 빈에도 사무국이 있습니다.",
-    "difficulty": "normal",
+    "difficulty": "easy",
     "tags": ["국제기구"]
   },
   {
@@ -146,7 +146,7 @@
     "choices": ["4비트", "8비트", "16비트", "32비트"],
     "answerIndex": 1,
     "explanation": "여덟 자리로 256가지를 나타낼 수 있어, 글자 하나를 담는 기본 단위로 자리 잡았습니다.",
-    "difficulty": "normal",
+    "difficulty": "easy",
     "tags": ["컴퓨터", "단위"]
   },
   {
@@ -226,7 +226,7 @@
     "choices": ["4년", "5년", "6년", "7년"],
     "answerIndex": 1,
     "explanation": "현행 헌법에서 중임할 수 없도록 정해 두었습니다. 국회의원의 임기는 이보다 한 해 짧습니다.",
-    "difficulty": "normal",
+    "difficulty": "easy",
     "tags": ["법", "한국"]
   },
   {
@@ -335,7 +335,7 @@
     "question": "우리나라에서 비롯해 2000년 시드니 대회부터 올림픽 정식 종목이 된 무술은?",
     "choices": ["유도", "가라테", "우슈", "태권도"],
     "answerIndex": 3,
-    "explanation": "발차기를 앞세운 겨루기가 특징이며, 세계 200개 가까운 나라에 보급돼 있습니다.",
+    "explanation": "발차기를 앞세운 겨루기가 특징이며, 세계 200여 개 나라에 보급돼 있습니다.",
     "difficulty": "easy",
     "tags": ["스포츠", "올림픽"]
   },
@@ -346,7 +346,7 @@
     "choices": ["7회", "9회", "10회", "12회"],
     "answerIndex": 1,
     "explanation": "각 회에 두 팀이 공격과 수비를 한 번씩 맡습니다. 승부가 나지 않으면 연장으로 이어집니다.",
-    "difficulty": "normal",
+    "difficulty": "easy",
     "tags": ["스포츠", "야구"]
   },
   {
@@ -816,7 +816,7 @@
     "choices": ["소", "쥐", "호랑이", "용"],
     "answerIndex": 1,
     "explanation": "쥐·소·호랑이·토끼 순으로 이어집니다. 태어난 해의 동물을 띠라고 부릅니다.",
-    "difficulty": "normal",
+    "difficulty": "easy",
     "tags": ["달력", "생활"]
   },
   {
@@ -856,7 +856,7 @@
     "choices": ["5", "9", "10", "50"],
     "answerIndex": 2,
     "explanation": "V가 5, L이 50, C가 100입니다. 작은 수를 앞에 두면 빼라는 뜻이어서 IX는 9가 됩니다.",
-    "difficulty": "normal",
+    "difficulty": "easy",
     "tags": ["생활", "숫자"]
   },
   {
@@ -986,7 +986,7 @@
     "choices": ["10월 3일", "10월 9일", "9월 10일", "11월 9일"],
     "answerIndex": 1,
     "explanation": "『훈민정음』 해례본이 반포된 날을 양력으로 헤아려 정했습니다. 10월 3일은 개천절입니다.",
-    "difficulty": "normal",
+    "difficulty": "easy",
     "tags": ["달력", "한국"]
   },
   {
@@ -1227,7 +1227,7 @@
     "choices": ["ISBN","DOI","ORCID","ISSN"],
     "answerIndex": 3,
     "explanation": "ISSN은 인쇄물과 전자 매체를 가리지 않고 신문, 잡지, 학술지 등 계속 발행되는 자료를 식별합니다.",
-    "difficulty": "easy",
+    "difficulty": "normal",
     "tags": ["도서","국제표준"]
   },
   {
@@ -1258,7 +1258,7 @@
     "choices": ["ORCID iD","ISBN","ISSN","DOI"],
     "answerIndex": 0,
     "explanation": "ORCID iD는 연구자가 연구·학술 활동에서 사용하며 성과와 소속을 연결하는 고유하고 지속적인 식별자입니다.",
-    "difficulty": "easy",
+    "difficulty": "normal",
     "tags": ["학술","식별자"]
   },
   {
@@ -1451,7 +1451,7 @@
     ],
     "answerIndex": 0,
     "explanation": "UTF-8은 유니코드 문자를 가변 길이 바이트열로 표현하면서 US-ASCII 문자의 기존 바이트 값을 그대로 보존합니다.",
-    "difficulty": "easy",
+    "difficulty": "normal",
     "tags": [
       "문자 인코딩",
       "유니코드"
@@ -1541,7 +1541,7 @@
     ],
     "answerIndex": 0,
     "explanation": "WebSocket은 개방 핸드셰이크 뒤 TCP 위에서 메시지를 주고받아 브라우저 기반 응용 프로그램과 서버의 양방향 통신을 지원합니다.",
-    "difficulty": "easy",
+    "difficulty": "normal",
     "tags": [
       "인터넷",
       "통신 프로토콜"
@@ -1559,7 +1559,7 @@
     ],
     "answerIndex": 2,
     "explanation": "iCalendar는 행사, 할 일, 일지 항목과 여유 시간 정보를 특정 달력 서비스나 프로토콜에 관계없이 나타내고 교환하는 데이터 형식입니다.",
-    "difficulty": "easy",
+    "difficulty": "normal",
     "tags": [
       "데이터 형식",
       "일정"
@@ -1613,7 +1613,7 @@
     ],
     "answerIndex": 0,
     "explanation": "Content-Disposition 응답 헤더는 응답 본문의 처리 방법에 관한 정보를 전달하며, 저장할 파일 이름 같은 메타데이터도 붙일 수 있습니다.",
-    "difficulty": "easy",
+    "difficulty": "normal",
     "tags": [
       "HTTP",
       "웹 표준"
@@ -1649,7 +1649,7 @@
     ],
     "answerIndex": 1,
     "explanation": "GeoJSON은 지리 데이터 구조를 중괄호 객체와 대괄호 배열로 인코딩합니다. 지오메트리, Feature, FeatureCollection을 표현할 수 있습니다.",
-    "difficulty": "easy",
+    "difficulty": "normal",
     "tags": [
       "지리정보",
       "JSON"
@@ -1865,7 +1865,7 @@
     ],
     "answerIndex": 0,
     "explanation": "EPUB은 HTML·CSS·SVG 같은 웹 콘텐츠를 표현·포장해 하나의 파일 컨테이너로 배포하는 디지털 출판 형식입니다.",
-    "difficulty": "easy",
+    "difficulty": "normal",
     "tags": [
       "전자출판",
       "웹표준"

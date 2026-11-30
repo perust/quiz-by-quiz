@@ -195,6 +195,66 @@ test('다시 붙으려다 «내보냈다»를 들으면 화면에 알리고 같�
   }
 });
 
+test('다시 붙으려다 «이 방 사람이 아니다»를 들으면 방장 탓 없이 알리고 그만 붙는다', async () => {
+  FakeWebSocket.instances.length = 0;
+  let tickets = 0;
+  const rooms = await store(async (input) => {
+    const url = String(input);
+    if (url.endsWith('/v1/session')) return json({ playerId: identity.id });
+    if (url.endsWith('/ws-ticket')) {
+      tickets += 1;
+      return json({ detail: { code: 'not-member', message: '서버의 말' } }, 403);
+    }
+    throw new Error(`unexpected request: ${url}`);
+  });
+  rooms.setPlayer({ nickname: '퀴즈왕', characterId: 'slime-blue' });
+  const { REMOVED_BY_HOST_MESSAGES } = await import('../js/online/rules.js');
+
+  const events = [];
+  const unsubscribe = rooms.subscribe('ABC234', (event) => events.push(event));
+  try {
+    for (let i = 0; i < 20 && events.length === 0; i += 1) await tick();
+    assert.deepEqual(events, [{ type: 'removed', kind: 'gone' }]);
+    assert.doesNotMatch(REMOVED_BY_HOST_MESSAGES.gone, /방장/);
+    await new Promise((resolve) => setTimeout(resolve, 1_100));
+    assert.equal(tickets, 1);
+  } finally {
+    unsubscribe();
+  }
+});
+
+test('스스로 나가는 중에 «이 방 사람이 아니다»를 들으면 아무 말 없이 그만 붙는다', async () => {
+  FakeWebSocket.instances.length = 0;
+  let tickets = 0;
+  let finishLeave;
+  const rooms = await store(async (input) => {
+    const url = String(input);
+    if (url.endsWith('/v1/session')) return json({ playerId: identity.id });
+    if (url.endsWith('/members/me')) return new Promise((resolve) => { finishLeave = () => resolve(json(null, 204)); });
+    if (url.endsWith('/ws-ticket')) {
+      tickets += 1;
+      return json({ detail: { code: 'not-member', message: '서버의 말' } }, 403);
+    }
+    throw new Error(`unexpected request: ${url}`);
+  });
+  rooms.setPlayer({ nickname: '퀴즈왕', characterId: 'slime-blue' });
+
+  const events = [];
+  const leaving = rooms.leaveRoom({ code: 'ABC234' });
+  const unsubscribe = rooms.subscribe('ABC234', (event) => events.push(event));
+  try {
+    for (let i = 0; i < 20 && tickets === 0; i += 1) await tick();
+    await new Promise((resolve) => setTimeout(resolve, 1_100));
+    assert.deepEqual(events, [], '내가 나간 것이라 «더는 들어와 있지 않아요»를 띄우지 않는다');
+    assert.equal(tickets, 1);
+  } finally {
+    for (let i = 0; i < 20 && !finishLeave; i += 1) await tick();
+    finishLeave?.();
+    await leaving;
+    unsubscribe();
+  }
+});
+
 /** 붙인 리스너를 부를 수 있는 가짜 소켓. 서버가 보낸 글과 닫힘을 흉내 낸다 */
 class ListeningWebSocket {
   static instances = [];

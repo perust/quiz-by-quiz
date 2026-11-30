@@ -20,8 +20,9 @@
     "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true,
 
-    // 주석은 이 프로젝트에서 «왜 그렇게 했는지»를 담은 본문이다. 지우지 않는다.
-    "removeComments": false,
+    // 주석은 «왜 그렇게 했는지»를 담은 본문이라 src/*.ts에 그대로 둔다. 배포되는 js/에서만 뺀다 —
+    // 소스맵이 함께 올린 src/를 가리켜 개발자 도구에서는 주석까지 보이고, 받는 JS는 gzip 299KB → 141KB다.
+    "removeComments": true,
     // 브라우저 개발자 도구에서 .ts 원본을 그대로 볼 수 있게 한다
     "sourceMap": true,
     "declaration": false,

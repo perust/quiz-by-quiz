@@ -8,7 +8,7 @@
 // 저장 데이터가 깨져도 앱을 죽이지 않고 빈 값으로 되돌린다 (PRD 8).
 
 import { RANKING_TOP_N, ROOM_CODE_LENGTH, TIME_LIMIT_CHOICES, TIME_LIMIT_MS } from '../constants.js';
-import { safeStorage } from './safe-storage.js';
+import { isPersistent, safeStorage } from './safe-storage.js';
 import { bestScore, placeRecord, selectRanking, isSameRanking } from '../core/ranking.js';
 import type {
   CategoryId, QuestionResult, RankingTarget, RoundMode, ScoreRecord, Settings, TimeLimitChoice,
@@ -283,7 +283,7 @@ export function createLocalRankingStore(): RankingStore {
       const others = all.filter((item) => !isSameRanking(item, record));
       const stored = writeJson(KEYS.rankings, [...others, ...ranking]);
 
-      return { record, rank, kept: kept && stored, stored };
+      return { record, rank, kept: kept && stored, stored, durable: isPersistent };
     },
 
     /** 한 랭킹의 상위 10개를 정렬된 순서로 돌려준다 (FR-6.3, FR-6.4) */

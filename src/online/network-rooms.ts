@@ -107,6 +107,9 @@ const CODE_PATTERN = /^[A-Z0-9]{6}$/;
 const REQUEST_TIMEOUT_MS = 10_000;
 const PING_INTERVAL_MS = 25_000;
 const RECONNECT_DELAY_MS = 1_000;
+/** 연달아 실패하면 1·2·4…초로 늘려 이 값에서 멈춘다 — 같은 실패에 요청 한도를 태우지 않는다 (N01) */
+const RECONNECT_MAX_DELAY_MS = 30_000;
+const RECONNECT_JITTER_MS = 500;
 const WEBSOCKET_PROTOCOL = 'qbb.v1';
 const WEBSOCKET_TICKET_PREFIX = 'qbb.ticket.';
 /** 서버 프로세스의 판 번호 묶음 이름. 다시 띄우면 바뀐다 — 다른 묶음의 번호끼리는 견주지 않는다 */
@@ -917,6 +920,9 @@ export function createNetworkRoomStore(options: NetworkRoomStoreOptions): RoomSt
   const sleep = options.sleep
     ?? ((delayMs: number) => new Promise<void>((resolve) => { setTimeout(resolve, delayMs); }));
   const random = options.random ?? Math.random;
+  // 스스로 나가는 중인 방. 서버가 나가기를 끝내기 전에 소켓을 먼저 닫으므로, 그사이 다시 붙으려다 들은
+  // «이 방 사람이 아니다»는 내가 나간 것이다 — «더는 들어와 있지 않아요»를 띄우지 않는다
+  const leavingCodes = new Set<string>();
   let identity = readIdentity(options.storage, identityFactory);
   let playerProfile: PlayerInfo = {
     nickname: '손님',
@@ -1501,6 +1507,8 @@ export function createNetworkRoomStore(options: NetworkRoomStoreOptions): RoomSt
     let halted = false;
     let socket: WebSocketLike | null = null;
     let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+    // 소켓이 열린 뒤로 잇달아 실패한 재연결 수. 열리면 0으로 돌아간다
+    let reconnectFailures = 0;
     let pingTimer: ReturnType<typeof setInterval> | null = null;
     let generation = 0;
     let latestDeliveredRoomGeneration = 0;
@@ -1550,12 +1558,18 @@ export function createNetworkRoomStore(options: NetworkRoomStoreOptions): RoomSt
       pingTimer = null;
     }
 
-    function scheduleReconnect(): void {
+    function scheduleReconnect(hintedDelayMs: number | null = null): void {
       if (stopped || halted || reconnectTimer !== null) return;
+      // 열려 있던 소켓이 끊긴 첫 재연결은 1초 그대로, 그 뒤 실패부터 늘리고 흩뜨린다
+      const backoff = reconnectFailures === 0
+        ? RECONNECT_DELAY_MS
+        : Math.min(RECONNECT_MAX_DELAY_MS, RECONNECT_DELAY_MS * 2 ** reconnectFailures)
+          + Math.round(random() * RECONNECT_JITTER_MS);
+      reconnectFailures += 1;
       reconnectTimer = setTimeout(() => {
         reconnectTimer = null;
         void connect();
-      }, RECONNECT_DELAY_MS);
+      }, Math.max(backoff, hintedDelayMs ?? 0));
     }
 
     /**
@@ -1857,6 +1871,7 @@ export function createNetworkRoomStore(options: NetworkRoomStoreOptions): RoomSt
         connected.addEventListener('open', () => {
           if (stopped || connected !== socket) return;
           clearTimers();
+          reconnectFailures = 0;
           setStandingDeliverable(movementChannel.supportsStandingAnswer);
           const latest = movementPayload(movementChannel);
           if (latest && connected.readyState === 1) {
@@ -1902,9 +1917,22 @@ export function createNetworkRoomStore(options: NetworkRoomStoreOptions): RoomSt
           removedFromRoom(connectionGeneration, kind);
           return;
         }
+        // 더는 이 방의 사람이 아니거나 방이 없다 — 다른 탭에서 나갔거나 정리됐다. 다시 붙어도 같다
+        if (
+          error instanceof ApiFailure
+          && (error.status === 404 || (error.status === 403 && error.code === 'not-member'))
+        ) {
+          if (leavingCodes.has(code)) {
+            halted = true;
+            clearTimers();
+            return;
+          }
+          removedFromRoom(connectionGeneration, 'gone');
+          return;
+        }
         // 티켓을 받지 못해 붙지 못했다. 다시 붙을 때까지 초안은 서버에 닿지 않는다
         if (connectionGeneration === generation) setStandingDeliverable(false);
-        scheduleReconnect();
+        scheduleReconnect(rateLimitRetryDelayMs(error, random));
       }
     }
 
@@ -1948,6 +1976,7 @@ export function createNetworkRoomStore(options: NetworkRoomStoreOptions): RoomSt
       const normalized = normalizeCode(code);
       if (CODE_PATTERN.test(normalized)) {
         const requestGeneration = beginRoomSnapshotRequest();
+        leavingCodes.add(normalized);
         try {
           await request(`/v1/rooms/${encodeURIComponent(normalized)}/members/me`, {
             method: 'DELETE',
@@ -1958,6 +1987,8 @@ export function createNetworkRoomStore(options: NetworkRoomStoreOptions): RoomSt
             throw new LeaveRoomRejected('game-in-progress');
           }
           if (!(error instanceof ApiFailure) || error.status !== 404) throw error;
+        } finally {
+          leavingCodes.delete(normalized);
         }
         commitRoomMutation(normalized, requestGeneration);
       }

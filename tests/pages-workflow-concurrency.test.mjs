@@ -59,7 +59,10 @@ test('workflow isolates PRs and checks authoritative main immediately before pub
   assert.notEqual(jobsIndex, -1);
 
   const workflowHeader = workflow.slice(0, jobsIndex);
+  const buildStart = workflow.indexOf('\n  build:');
   const deployStart = workflow.indexOf('\n  deploy:');
+  assert.ok(buildStart !== -1 && buildStart < deployStart);
+  const buildJob = workflow.slice(buildStart, deployStart);
   const deployJob = workflow.slice(deployStart);
 
   assert.match(workflowHeader, /\nconcurrency:\s*\n/);
@@ -77,11 +80,14 @@ test('workflow isolates PRs and checks authoritative main immediately before pub
   );
   assert.doesNotMatch(deployJob, /\n    concurrency:\s*\n/);
 
-  const uploadIndex = deployJob.indexOf('uses: actions/upload-pages-artifact@v3');
+  // 올리기는 build job에, 공개는 그 뒤의 deploy job에 있다 — deploy만 다시 돌려도 artifact가 하나다
+  assert.ok(buildJob.includes('uses: actions/upload-pages-artifact@v3'));
+  assert.doesNotMatch(deployJob, /upload-pages-artifact/);
+  assert.match(deployJob, /\n    needs: build\n/);
   const fetchIndex = deployJob.indexOf('git fetch --no-tags origin');
   const gateIndex = deployJob.indexOf('node tools/check-pages-head.mjs "$GITHUB_SHA" "$head_sha"');
   const publishIndex = deployJob.indexOf('uses: actions/deploy-pages@v4');
-  assert.ok(uploadIndex >= 0 && uploadIndex < fetchIndex);
+  assert.ok(fetchIndex >= 0);
   assert.ok(fetchIndex < gateIndex && gateIndex < publishIndex);
   assert.doesNotMatch(deployJob.slice(gateIndex, publishIndex), /\n\s+- uses:/);
 });
