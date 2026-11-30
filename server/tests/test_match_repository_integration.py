@@ -175,7 +175,7 @@ async def _exercise_reveal_review_and_rematch() -> None:
         running = (await repository.get_match(player_ids[0], room.code)).match
         assert running is not None and running.state == "running"
         # 아직 고르는 중에는 누구의 정오도 없다 (U30)
-        assert {score.last_answer_correct for score in running.scores} == {None}
+        assert running.scores == ()
         assert running.review == ()
 
         await repository.submit_answer(player_ids[0], room.code, position=1, choice_index=0)

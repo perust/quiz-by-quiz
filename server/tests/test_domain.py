@@ -162,3 +162,22 @@ def test_normalize_code_accepts_human_separators_but_requires_six_characters() -
     with pytest.raises(DomainError) as caught:
         normalize_code("abc")
     assert caught.value.code == "invalid-code"
+
+
+def test_names_drop_invisible_and_direction_characters() -> None:
+    # 공개 랭킹에 보이지 않는 이름이 서거나, 방향 뒤집기가 옆의 점수까지 거꾸로 그리지 않게 한다
+    assert validate_player("\u202etihs", "slime-blue").nickname == "tihs"
+    assert validate_player("\u200b", "slime-blue").nickname == "손님"
+    assert validate_player("ab\ncd", "slime-blue").nickname == "abcd"
+    room = validate_room(
+        name="\u202e방\u200b", category_id=None, capacity=4, is_public=True, password=None
+    )
+    assert room.name == "방"
+    # 결합 문자는 이름의 일부다 — 👩‍💻·ZWNJ·깃발 태그를 쪼개지 않는다
+    for kept in ("개발자\U0001f469\u200d\U0001f4bb", "می\u200cخواهم"):
+        assert validate_player(kept, "slime-blue").nickname == kept
+    flag = "\U0001f3f4\U000e0067\U000e0062\U000e0065\U000e006e\U000e0067\U000e007f"
+    assert validate_room(
+        name=flag, category_id=None, capacity=4, is_public=True, password=None
+    ).name == flag
+    assert validate_player("\u200d\u200d", "slime-blue").nickname == "손님"

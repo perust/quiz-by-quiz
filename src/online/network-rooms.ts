@@ -111,6 +111,8 @@ const RECONNECT_DELAY_MS = 1_000;
 const RECONNECT_MAX_DELAY_MS = 30_000;
 const RECONNECT_JITTER_MS = 500;
 const WEBSOCKET_PROTOCOL = 'qbb.v1';
+/** 서버가 ping에 pong으로 답하는가 (티켓의 `pong`). 답하는 서버에서만 «아무것도 오지 않음»을 끊김으로 본다 */
+const PONG_CAPABILITY = 'pong-v1';
 const WEBSOCKET_TICKET_PREFIX = 'qbb.ticket.';
 /** 서버 프로세스의 판 번호 묶음 이름. 다시 띄우면 바뀐다 — 다른 묶음의 번호끼리는 견주지 않는다 */
 const ROOM_EPOCH_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
@@ -200,6 +202,8 @@ export interface NetworkRoomStoreOptions {
   /** 요청 한도(429)에 걸린 방 재조회를 다시 보내기 전의 기다림과 jitter (N01). 테스트가 가짜 시계를 넣는다 */
   sleep?: (delayMs: number) => Promise<void>;
   random?: () => number;
+  /** 소켓 ping 간격. 테스트가 줄인다 */
+  pingIntervalMs?: number;
 }
 
 /** 서버가 이유를 말하지 않았거나(5xx·형식 밖 응답) 그 말이 개발 용어일 때 플레이어가 보는 말 (U40) */
@@ -920,6 +924,7 @@ export function createNetworkRoomStore(options: NetworkRoomStoreOptions): RoomSt
   const sleep = options.sleep
     ?? ((delayMs: number) => new Promise<void>((resolve) => { setTimeout(resolve, delayMs); }));
   const random = options.random ?? Math.random;
+  const pingIntervalMs = options.pingIntervalMs ?? PING_INTERVAL_MS;
   // 스스로 나가는 중인 방. 서버가 나가기를 끝내기 전에 소켓을 먼저 닫으므로, 그사이 다시 붙으려다 들은
   // «이 방 사람이 아니다»는 내가 나간 것이다 — «더는 들어와 있지 않아요»를 띄우지 않는다
   const leavingCodes = new Set<string>();
@@ -1858,6 +1863,13 @@ export function createNetworkRoomStore(options: NetworkRoomStoreOptions): RoomSt
           && ticketBody.movementStage === MOVEMENT_STAGE_CAPABILITY;
         // 모르는 메시지를 버리기만 하는 이전 API에도 초안은 보내지 않는다 (U13)
         movementChannel.supportsStandingAnswer = ticketBody.standingAnswer === STANDING_ANSWER_CAPABILITY;
+        // 와이파이↔LTE 전환·잠든 폰처럼 FIN 없이 끊긴 소켓은 브라우저가 몇 분이나 열린 채로 둔다. 그동안
+        // «서 있는 칸이 답»을 약속하며 초안을 버렸다 (U13). pong을 주는 서버면 보낸 ping에 다음 ping
+        // 때까지 아무것도 오지 않을 때 끊긴 것으로 보고 다시 붙는다. 마지막 수신부터 재지 않는다 — 숨은
+        // 탭의 타이머를 크롬이 1분에 한 번으로 미루면 답을 받은 멀쩡한 소켓도 끊겼다
+        const supportsPong = ticketBody.pong === PONG_CAPABILITY;
+        let awaitingReplySince: number | null = null;
+        let abandoned = false;
 
         const url = new URL(endpoint(`/v1/rooms/${encodeURIComponent(code)}/events`));
         url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -1889,12 +1901,34 @@ export function createNetworkRoomStore(options: NetworkRoomStoreOptions): RoomSt
           // A reconnect may have missed a match transition. Send only an invalidation;
           // the controller must obtain its own authorized REST snapshot.
           handler({ type: 'match', phase: 'invalidated', matchId: null });
+          awaitingReplySince = null;
           pingTimer = setInterval(() => {
-            if (connected.readyState === 1) connected.send('{"type":"ping"}');
-          }, PING_INTERVAL_MS);
+            if (
+              supportsPong
+              && awaitingReplySince !== null
+              && Date.now() - awaitingReplySince >= pingIntervalMs
+            ) {
+              // 닫힘 핸드셰이크도 끊긴 길에서는 한참 걸린다 — close 이벤트를 기다리지 않고 지금 정리한다
+              abandoned = true;
+              detach();
+              connected.close();
+              return;
+            }
+            if (connected.readyState === 1) {
+              connected.send('{"type":"ping"}');
+              awaitingReplySince ??= Date.now();
+            }
+          }, pingIntervalMs);
         });
-        connected.addEventListener('message', (event) => receive(event.data, connectionGeneration));
+        connected.addEventListener('message', (event) => {
+          awaitingReplySince = null;
+          receive(event.data, connectionGeneration);
+        });
         connected.addEventListener('close', () => {
+          // 이미 버린 소켓이다. 그사이 새 소켓이 붙었을 수 있으니 다시 붙지 않는다
+          if (!abandoned) detach();
+        });
+        function detach(): void {
           if (connected === socket) socket = null;
           if (movementChannel.socket === connected) {
             movementChannel.socket = null;
@@ -1908,7 +1942,7 @@ export function createNetworkRoomStore(options: NetworkRoomStoreOptions): RoomSt
           if (pingTimer !== null) clearInterval(pingTimer);
           pingTimer = null;
           scheduleReconnect();
-        });
+        }
         connected.addEventListener('error', () => connected.close());
       } catch (error) {
         // 서버가 «방장이 내보냈다»고 했다. 같은 티켓 요청을 되풀이하지 않는다 (U24)

@@ -1475,6 +1475,23 @@ def test_websocket_inbound_rate_limit_closes_a_flooding_connection() -> None:
     assert disconnected.value.code == 4429
 
 
+def test_websocket_answers_ping_with_pong_and_ignores_binary_frames() -> None:
+    repository = FakeRepository()
+    repository.member = True
+    with make_client(repository) as client:
+        register(client)
+        response = client.post(f"/v1/rooms/{repository.room.code}/ws-ticket", headers=HEADERS)
+        # 화면은 이 값이 있을 때만 답을 기다린다 — 답하지 않는 예전 API에서 소켓을 끊지 않게
+        assert response.json()["pong"] == "pong-v1"
+        with client.websocket_connect(
+            f"/v1/rooms/{repository.room.code}/events",
+            subprotocols=ws_protocols(response.json()["ticket"]),
+        ) as websocket:
+            websocket.send_bytes(b"\x00binary")
+            websocket.send_text('{"type":"ping"}')
+            assert websocket.receive_text() == '{"type":"pong"}'
+
+
 class FakeClock:
     def __init__(self) -> None:
         self.now = 5_000.0

@@ -101,48 +101,6 @@ class AtomicMultiWindowLimiter:
             return len(self._attempts)
 
 
-class SlidingWindowLimiter:
-    def __init__(
-        self,
-        *,
-        limit: int,
-        window_seconds: float,
-        clock: Callable[[], float] = time.monotonic,
-    ) -> None:
-        if limit < 1 or window_seconds <= 0:
-            raise ValueError("rate limit and window must be positive")
-        self._limit = limit
-        self._window = window_seconds
-        self._clock = clock
-        self._attempts: dict[str, deque[float]] = {}
-        self._lock = threading.Lock()
-
-    def _prune(self, now: float) -> None:
-        cutoff = now - self._window
-        for stale_key, attempts in tuple(self._attempts.items()):
-            while attempts and attempts[0] <= cutoff:
-                attempts.popleft()
-            if not attempts:
-                del self._attempts[stale_key]
-
-    def allow(self, key: str) -> bool:
-        now = self._clock()
-        with self._lock:
-            self._prune(now)
-            attempts = self._attempts.setdefault(key, deque())
-            if len(attempts) >= self._limit:
-                return False
-            attempts.append(now)
-            return True
-
-    @property
-    def retained_key_count(self) -> int:
-        now = self._clock()
-        with self._lock:
-            self._prune(now)
-            return len(self._attempts)
-
-
 class MinimumIntervalGate:
     """Permits the first event, then one event per minimum interval."""
 

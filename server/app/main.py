@@ -15,6 +15,7 @@ from itertools import count
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
+import psycopg
 from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatchError
 from fastapi import (
     Depends,
@@ -30,6 +31,7 @@ from fastapi import (
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.requests import HTTPConnection
 
 from . import ops_log
 from .config import Settings, is_public_pages_question_bank
@@ -112,6 +114,13 @@ MOVEMENT_STAGE_IDS = frozenset({"lounge", "arena"})
 # 모르는 메시지를 버리기만 하지만(아래 receive 루프), 화면은 티켓이 이 값을 줄 때만 보낸다 —
 # 소켓마다 다시 묻는다.
 STANDING_ANSWER_CAPABILITY = "standing-answer-v1"
+# 소켓의 `{"type":"ping"}`에 `{"type":"pong"}`으로 답한다. 화면은 티켓이 이 값을 줄 때만 답을
+# 기다린다 — 답하지 않던 API에 붙은 화면이 50초마다 멀쩡한 소켓을 끊지 않게. 와이파이↔LTE 전환처럼
+# FIN 없이 끊긴 소켓은 브라우저가 몇 분이나 열린 채로 두어, 그동안 «서 있는 칸이 답»의 초안이
+# 사라졌다 (U13)
+PONG_CAPABILITY = "pong-v1"
+_PING_MESSAGE = '{"type":"ping"}'
+_PONG_MESSAGE = '{"type":"pong"}'
 # 초안을 기억하는 시간. 문항은 길어야 40초라 그보다 오래된 초안은 쓸 데가 없다. 마감 sweep이 잠깐
 # 실패해도 다음 sweep이 쓸 수 있게 여유를 둔다(그보다 늦으면 예전처럼 시간 초과가 된다).
 STANDING_ANSWER_RECORD_SECONDS = 90.0
@@ -466,6 +475,12 @@ class EventHub:
         self._max_actor_room = max_actor_room
         self._max_room = max_room
         self._max_total = max_total
+        # 한 주소의 몫 (N01의 REST 몫과 같은 비율). 없으면 한 주소가 값싼 세션 몇 개로 256칸을 다
+        # 채워, 다른 모든 방의 소켓이 4429로 닫히고 60초 뒤 «자리에 없음»이 됐다. 교실 하나(36명 ×
+        # 탭 2)는 들어간다
+        self._max_client = max(1, max_total // ENDPOINT_CLIENT_SHARE_DIVISOR)
+        self._client_of: dict[WebSocket, str] = {}
+        self._client_counts: dict[str, int] = defaultdict(int)
         self._send_timeout_seconds = send_timeout_seconds
         self._rooms: dict[str, set[WebSocket]] = defaultdict(set)
         self._connections: dict[WebSocket, tuple[str, UUID]] = {}
@@ -484,7 +499,13 @@ class EventHub:
         # sweep이 이 방을 알리고, 그때까지 준비 토글은 고칠 거리를 싣지 않는다.
         self._presence_dirty: set[str] = set()
 
-    def reserve(self, code: str, actor_id: UUID, websocket: WebSocket) -> bool:
+    def reserve(
+        self,
+        code: str,
+        actor_id: UUID,
+        websocket: WebSocket,
+        client: str | None = None,
+    ) -> bool:
         if not self._accepting:
             return False
         existing = self._connections.get(websocket)
@@ -495,11 +516,15 @@ class EventHub:
             len(self._connections) >= self._max_total
             or self._room_counts.get(code, 0) >= self._max_room
             or self._actor_room_counts.get(actor_room, 0) >= self._max_actor_room
+            or (client is not None and self._client_counts.get(client, 0) >= self._max_client)
         ):
             return False
         self._connections[websocket] = actor_room
         self._room_counts[code] += 1
         self._actor_room_counts[actor_room] += 1
+        if client is not None:
+            self._client_of[websocket] = client
+            self._client_counts[client] += 1
         return True
 
     def activate(self, code: str, actor_id: UUID, websocket: WebSocket) -> bool:
@@ -538,6 +563,13 @@ class EventHub:
         connection = self._connections.pop(websocket, None)
         if connection is None:
             return
+        client = self._client_of.pop(websocket, None)
+        if client is not None:
+            client_count = self._client_counts.get(client, 0)
+            if client_count > 1:
+                self._client_counts[client] = client_count - 1
+            else:
+                self._client_counts.pop(client, None)
         connected_code, actor_id = connection
         sockets = self._rooms.get(connected_code)
         was_live = sockets is not None and websocket in sockets
@@ -1370,7 +1402,7 @@ def _ended_solo_payload(ended: EndedSoloMatch) -> dict[str, object]:
     }
 
 
-def _client_key(request: Request) -> str:
+def _client_key(request: HTTPConnection) -> str:
     # API 컨테이너에는 외부 포트가 없고 Caddy만 접근한다. Caddy가 붙인 첫 주소를 쓴다.
     forwarded = request.headers.get("x-forwarded-for", "").split(",", 1)[0].strip()
     if forwarded:
@@ -2312,6 +2344,13 @@ def create_app(
                             limit=10,
                             window_seconds=60,
                         ),
+                        # 주소의 몫 (N01). 없으면 한 주소가 잠긴 방 12곳에 10번씩 보내 프로세스
+                        # 몫을 다 쓰고, 그동안 서비스의 모든 잠긴 방 입장이 429가 됐다
+                        RateLimitClaim(
+                            key=f"password-join:client:{client_key}",
+                            limit=120 // ENDPOINT_CLIENT_SHARE_DIVISOR,
+                            window_seconds=60,
+                        ),
                         RateLimitClaim(
                             key="password-join:process",
                             limit=120,
@@ -2839,6 +2878,7 @@ def create_app(
             "movementSeat": WAITING_ROOM_SEAT_CAPABILITY,
             "movementStage": MOVEMENT_STAGE_CAPABILITY,
             "standingAnswer": STANDING_ANSWER_CAPABILITY,
+            "pong": PONG_CAPABILITY,
         }
 
     @app.websocket("/v1/rooms/{raw_code}/events")
@@ -2856,7 +2896,7 @@ def create_app(
         if actor_id is None:
             await websocket.close(code=4403)
             return
-        if not hub.reserve(code, actor_id, websocket):
+        if not hub.reserve(code, actor_id, websocket, client=_client_key(websocket)):
             await websocket.close(code=4429)
             return
         try:
@@ -2870,10 +2910,22 @@ def create_app(
                 await websocket.close(code=1012)
                 return
             touch_gate = MinimumIntervalGate(interval_seconds=15)
-            if touch_gate.allow():
-                await repo.touch_member(actor_id, code)
+
+            async def touch() -> None:
+                # last_seen은 놓쳐도 15초 뒤에 다시 쓴다. DB가 잠깐 흔들렸다고 살아 있는 소켓을
+                # 닫지 않는다
+                if touch_gate.allow():
+                    try:
+                        await repo.touch_member(actor_id, code)
+                    except psycopg.Error:
+                        pass
+
+            await touch()
             while True:
-                message = await websocket.receive_text()
+                frame = await websocket.receive()
+                if frame["type"] == "websocket.disconnect":
+                    break
+                # 넘치게 보내는 사람만 닫는다
                 if not websocket_inbound_limiter.allow(
                     (
                         RateLimitClaim(
@@ -2886,6 +2938,24 @@ def create_app(
                             limit=1_200,
                             window_seconds=60,
                         ),
+                    )
+                ):
+                    await websocket.close(code=4429)
+                    return
+                # 글 프로토콜이다. 이진 프레임은 버린다 (receive_text는 KeyError로 소켓을
+                # 떨어뜨렸다)
+                message = frame.get("text")
+                # ping은 프로세스 몫을 거치지 않는다 — 25초에 하나뿐이고, 버리면 화면이 멀쩡한
+                # 소켓을 끊긴 것으로 보고 다시 붙는다
+                if message == _PING_MESSAGE:
+                    await touch()
+                    await websocket.send_text(_PONG_MESSAGE)
+                    continue
+                # 프로세스 몫이 찼으면 그 프레임만 버린다. 닫으면 다음에 보낸 아무 소켓(조용히 서
+                # 있던 사람의 heartbeat까지)이 끊기고, 다시 붙느라 티켓·DB 일만 늘었다. 움직임은
+                # 잃어도 되는 값이다
+                if not websocket_inbound_limiter.allow(
+                    (
                         RateLimitClaim(
                             key="websocket-inbound",
                             limit=15_000,
@@ -2893,10 +2963,10 @@ def create_app(
                         ),
                     )
                 ):
-                    await websocket.close(code=4429)
-                    return
-                if touch_gate.allow():
-                    await repo.touch_member(actor_id, code)
+                    continue
+                await touch()
+                if message is None:
+                    continue
                 standing_answer = _standing_answer_message(message)
                 if standing_answer is not None:
                     # 방송하지 않는다 — 남의 발밑 칸은 아직 고르는 사람에게 보이지 않는다(PRD 2.1).

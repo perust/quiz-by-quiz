@@ -74,9 +74,14 @@ CORS exposes `Retry-After` so the cross-origin Pages client can read it.
 Rejected attempts consume nothing, so an early retry cannot deepen a limit.
 
 The in-process event hub admits at most two sockets per actor+room, 32 per room,
-and 256 total. Movement and heartbeat frames share an actor+room budget of 30 per
-second and 1,200 per minute, plus a process-wide budget of 15,000 per minute;
-excess closes with 4429. The browser coalesces movement to eight frames per second
+128 per client address (half the total, as for the REST shares), and 256 total.
+Movement and heartbeat frames share an actor+room budget of 30 per second and
+1,200 per minute; exceeding it closes with 4429. A process-wide budget of 15,000
+frames per minute drops frames once full but closes no socket, so a quiet player
+is never disconnected by someone else's traffic. The socket answers the client's
+`{"type":"ping"}` with `{"type":"pong"}` (ticket capability `pong: "pong-v1"`), so
+the browser can notice a half-open socket and reconnect; binary frames are
+ignored. The browser coalesces movement to eight frames per second
 and sends standing positions every two seconds for reconnect recovery. Broadcast
 sends run concurrently with a two-second per-socket deadline. Leaving a room closes
 that actor's sockets immediately, and the
