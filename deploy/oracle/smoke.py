@@ -930,7 +930,8 @@ class Smoke:
         for attempt in (1, 2):
             reply = self.call("POST", f"/v1/rooms/{code}/ws-ticket")
             expect_status(reply, 201, what="ws-ticket")
-            ticket = reply.json_object().get("ticket")
+            ticket_body = reply.json_object()
+            ticket = ticket_body.get("ticket")
             if not isinstance(ticket, str) or not _TICKET.fullmatch(ticket):
                 raise Failure("ws-ticket: ticket is missing or malformed")
             self.report.keep_secret(ticket)
@@ -974,6 +975,11 @@ class Smoke:
             # 움직임을 방 전체에 — 보낸 사람에게도 — 되돌린다. 내 움직임이 돌아오면 셋이 모두 섰다.
             channel.send_text(json.dumps(PROBE_MOVEMENT, separators=(",", ":")))
             self._await_frame(channel, "movement echo", self._is_my_movement)
+            # 티켓이 pong을 알리면 화면이 그 답으로 끊긴 소켓을 가린다 — 실제로 오는지 본다
+            pong = ticket_body.get("pong") == "pong-v1"
+            if pong:
+                channel.send_text('{"type":"ping"}')
+                self._await_frame(channel, "pong", _is_pong)
             channel.send_close(CLOSE_NORMAL)
             closing = self._await_frame(channel, "close reply", _is_close)
             if close_code(closing) != CLOSE_NORMAL:
@@ -982,7 +988,7 @@ class Smoke:
             channel.close()
         return (
             f"HTTP 101 protocol {WEBSOCKET_PROTOCOL}{retried}, movement echoed, "
-            f"closed {CLOSE_NORMAL}"
+            f"{'pong answered, ' if pong else ''}closed {CLOSE_NORMAL}"
         )
 
     def solo(self) -> str:
@@ -1180,6 +1186,10 @@ class Smoke:
 def _failure_text(error: Exception) -> str:
     # Failure는 이미 사람이 읽을 이유다. 그 밖의 오류(네트워크·TLS·HTTP)는 클래스 이름을 붙인다
     return str(error) if isinstance(error, Failure) else _describe(error)
+
+
+def _is_pong(frame: Frame) -> bool:
+    return frame.opcode == OPCODE_TEXT and frame.payload == b'{"type":"pong"}'
 
 
 def _is_close(frame: Frame) -> bool:

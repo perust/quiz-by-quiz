@@ -424,3 +424,81 @@ test('로컬 방장도 접속 중인 사람으로 보고 확인한 내보내기�
     unsubscribe();
   }
 });
+
+async function pingStore(fetchImpl) {
+  const { createNetworkRoomStore } = await import('../js/online/network-rooms.js');
+  const rooms = createNetworkRoomStore({
+    baseUrl: 'https://quiz-api.example.test',
+    storage: memoryStorage(),
+    fetchImpl,
+    newIdentity: () => identity,
+    webSocketFactory: (url, protocols) => new ListeningWebSocket(url, protocols),
+    pingIntervalMs: 20,
+  });
+  rooms.setPlayer({ nickname: '퀴즈왕', characterId: 'slime-blue' });
+  return rooms;
+}
+
+for (const pong of [true, false]) {
+  test(pong
+    ? 'pong을 주는 서버에서 ping 두 번 동안 아무것도 오지 않으면 끊긴 소켓으로 보고 다시 붙는다'
+    : 'pong을 모르는 예전 서버에서는 조용해도 소켓을 끊지 않는다', async () => {
+    ListeningWebSocket.instances.length = 0;
+    let tickets = 0;
+    const rooms = await pingStore(async (input) => {
+      const url = String(input);
+      if (url.endsWith('/v1/session')) return json({ playerId: identity.id });
+      if (url.endsWith('/ws-ticket')) {
+        tickets += 1;
+        return json({ ticket: 't'.repeat(40), ...(pong ? { pong: 'pong-v1' } : {}) }, 201);
+      }
+      if (url.endsWith('/v1/rooms/ABC234')) return json(room());
+      throw new Error(`unexpected request: ${url}`);
+    });
+    const unsubscribe = rooms.subscribe('ABC234', () => undefined);
+    try {
+      for (let i = 0; i < 20 && ListeningWebSocket.instances.length === 0; i += 1) await tick();
+      const [socket] = ListeningWebSocket.instances;
+      socket.readyState = 1;
+      socket.emit('open');
+      await new Promise((resolve) => setTimeout(resolve, 120));
+      if (!pong) {
+        assert.equal(socket.readyState, 1);
+        return;
+      }
+      assert.equal(socket.readyState, 3, '끊긴 소켓을 놓는다');
+      await new Promise((resolve) => setTimeout(resolve, 1_100));
+      assert.equal(tickets, 2, '다시 붙는다');
+      assert.equal(ListeningWebSocket.instances.length, 2, '버린 소켓의 close가 재연결을 겹치지 않는다');
+    } finally {
+      unsubscribe();
+    }
+  });
+}
+
+test('보낸 ping마다 pong이 오면 오래 조용해도 소켓을 끊지 않는다', async () => {
+  ListeningWebSocket.instances.length = 0;
+  const rooms = await pingStore(async (input) => {
+    const url = String(input);
+    if (url.endsWith('/v1/session')) return json({ playerId: identity.id });
+    if (url.endsWith('/ws-ticket')) return json({ ticket: 't'.repeat(40), pong: 'pong-v1' }, 201);
+    if (url.endsWith('/v1/rooms/ABC234')) return json(room());
+    throw new Error(`unexpected request: ${url}`);
+  });
+  const unsubscribe = rooms.subscribe('ABC234', () => undefined);
+  try {
+    for (let i = 0; i < 20 && ListeningWebSocket.instances.length === 0; i += 1) await tick();
+    const [socket] = ListeningWebSocket.instances;
+    // 서버처럼 ping마다 곧바로 pong을 돌려준다
+    socket.send = (text) => {
+      if (text === '{"type":"ping"}') setTimeout(() => socket.emit('message', { data: '{"type":"pong"}' }), 1);
+    };
+    socket.readyState = 1;
+    socket.emit('open');
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    assert.equal(socket.readyState, 1);
+    assert.equal(ListeningWebSocket.instances.length, 1);
+  } finally {
+    unsubscribe();
+  }
+});

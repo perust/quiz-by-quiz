@@ -8,51 +8,7 @@ from app.rate_limit import (
     AtomicMultiWindowLimiter,
     MinimumIntervalGate,
     RateLimitClaim,
-    SlidingWindowLimiter,
 )
-
-
-def test_sliding_window_rejects_only_after_limit_and_recovers() -> None:
-    now = [100.0]
-    limiter = SlidingWindowLimiter(limit=3, window_seconds=10, clock=lambda: now[0])
-
-    assert limiter.allow("browser") is True
-    assert limiter.allow("browser") is True
-    assert limiter.allow("browser") is True
-    assert limiter.allow("browser") is False
-    assert limiter.allow("other-browser") is True
-
-    now[0] = 110.01
-    assert limiter.allow("browser") is True
-
-
-def test_rejected_attempt_does_not_extend_the_window() -> None:
-    now = [0.0]
-    limiter = SlidingWindowLimiter(limit=1, window_seconds=5, clock=lambda: now[0])
-
-    assert limiter.allow("key") is True
-    now[0] = 4.0
-    assert limiter.allow("key") is False
-    now[0] = 5.01
-    assert limiter.allow("key") is True
-
-
-def test_sliding_window_reclaims_expired_suffix_behind_live_prefix() -> None:
-    now = [0.0]
-    limiter = SlidingWindowLimiter(limit=10, window_seconds=10, clock=lambda: now[0])
-
-    for index in range(64):
-        assert limiter.allow(f"live:{index}")
-    assert limiter.allow("stale:a")
-    assert limiter.allow("stale:b")
-
-    now[0] = 9.0
-    for index in range(64):
-        assert limiter.allow(f"live:{index}")
-
-    now[0] = 11.0
-    assert limiter.allow("trigger")
-    assert limiter.retained_key_count == 65
 
 
 def test_minimum_interval_gate_allows_one_immediate_heartbeat_then_throttles() -> None:

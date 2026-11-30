@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass
 
 from .nickname_filter import nickname_problem
@@ -86,7 +87,7 @@ def validate_room(
     game_mode: bool = True,
     question_time_ms: int = DEFAULT_QUESTION_TIME_MS,
 ) -> ValidatedRoom:
-    normalized_name = str(name or "").strip()
+    normalized_name = _visible_text(name)
     if not normalized_name or _utf16_units(normalized_name) > ROOM_NAME_MAX_UNITS:
         raise DomainError("invalid-name", "방 이름은 1자 이상 16자 이하여야 해요.")
 
@@ -152,8 +153,28 @@ NICKNAME_PROFANITY_CODE = "nickname-profanity"
 NICKNAME_PERSONAL_INFO_CODE = "nickname-personal-info"
 
 
+# 이름에서 뺄 글자: 제어(Cc)·줄·문단 구분자와, 서식(Cf) 가운데 방향을 바꾸거나 폭이 없는 것.
+# 남기면 공개 랭킹에 보이지 않는 이름이 서고, 닫히지 않은 방향 뒤집기가 이름 옆의 점수·날짜까지
+# 거꾸로 그렸다. 서식 전부를 빼지는 않는다 — ZWJ(👩‍💻)·ZWNJ·깃발 태그는 이름의 일부다.
+# 거절하지 않고 빼므로 금칙어 검사(compact가 이미 무시한다)와 화면 규칙은 그대로다
+_STRIPPED_CATEGORIES = frozenset({"Cc", "Zl", "Zp"})
+_STRIPPED_FORMAT = frozenset(
+    "\u061c\u200b\u200e\u200f\u2060\ufeff"
+    "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
+)
+
+
+def _visible_text(value: str | None) -> str:
+    text = "".join(
+        char for char in str(value or "")
+        if char not in _STRIPPED_FORMAT and unicodedata.category(char) not in _STRIPPED_CATEGORIES
+    ).strip()
+    # 결합 문자만 남았으면 보이는 글자가 없다
+    return text if any(unicodedata.category(char) != "Cf" for char in text) else ""
+
+
 def validate_player(nickname: str | None, character_id: str | None) -> ValidatedPlayer:
-    normalized_nickname = str(nickname or "").strip() or "손님"
+    normalized_nickname = _visible_text(nickname) or "손님"
     normalized_nickname = _truncate_utf16(normalized_nickname, NICKNAME_MAX_UNITS)
     problem = nickname_problem(normalized_nickname)
     if problem == "profanity":

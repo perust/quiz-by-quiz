@@ -2320,9 +2320,9 @@ class PostgresRoomsRepository:
         match = await cursor.fetchone()
         if match is None:
             return None
-        # 참가자별 «방금 문항을 맞혔나»는 공개 중에만 읽는다 (U30).
-        # 아직 답을 고르는 running에는 없다.
-        scores = await self._score_views(
+        # 참가자별 «방금 문항을 맞혔나»는 공개 중에만 읽는다 (U30). 아직 답을 고르는 running에는
+        # 점수를 싣지 않으므로(응답이 비운다) 판 잠금을 쥔 채 집계하지도 않는다
+        scores = () if match["state"] == "running" else await self._score_views(
             connection,
             match_id,
             reveal_position=(
@@ -2625,15 +2625,26 @@ class PostgresRoomsRepository:
                 )
                 orphaned_hosts = await connection.execute(_TRANSFER_ORPHANED_HOSTS_SQL)
                 empty_rooms = await connection.execute(_DELETE_EMPTY_ROOMS_SQL)
-                expired_players = await connection.execute(_DELETE_EXPIRED_PLAYERS_SQL)
-                counts = CleanupCounts(
-                    rooms_deleted=_affected(expired_rooms) + _affected(empty_rooms),
-                    members_removed=_affected(stale_members),
-                    hosts_transferred=_affected(orphaned_hosts),
-                    matches_deleted=int(matches_row["deleted"] or 0) if matches_row else 0,
-                    players_deleted=_affected(expired_players),
-                    solo_matches_abandoned=_affected(idle_untimed),
-                )
+            # 플레이어를 지울 때마다 RESTRICT 검사가 match_players·rooms를 훑는다(그 열에는 색인이
+            # 없다). 위에서 잡은 방 잠금을 쥔 채 그 검사를 돌지 않게, 방 정리를 먼저 커밋한다
+            # 이것이 실패해도 위의 커밋된 방 정리는 그대로 알린다 — 던지면 부른 쪽이 방 판 번호
+            # 올리기와 소켓 재확인을 건너뛰어, 지워진 멤버가 화면과 hub에 남았다. 지울 플레이어는
+            # 다음 차례에 다시 본다
+            players_deleted = 0
+            try:
+                async with connection.transaction():
+                    expired_players = await connection.execute(_DELETE_EXPIRED_PLAYERS_SQL)
+                players_deleted = _affected(expired_players)
+            except errors.Error:
+                _logger.warning("expired player sweep failed", exc_info=True)
+            counts = CleanupCounts(
+                rooms_deleted=_affected(expired_rooms) + _affected(empty_rooms),
+                members_removed=_affected(stale_members),
+                hosts_transferred=_affected(orphaned_hosts),
+                matches_deleted=int(matches_row["deleted"] or 0) if matches_row else 0,
+                players_deleted=players_deleted,
+                solo_matches_abandoned=_affected(idle_untimed),
+            )
             # 랭킹 보존 기간 정리(최근 8주 + 판마다 전체 상위 100, 저장 한도 250,000줄, migration
             # 012의 함수). 방 정리와 따로 돈다 — 이것이 실패해도 방 정리와 그 뒤의 멤버십 재확인은
             # 이번 차례에 그대로 선다.

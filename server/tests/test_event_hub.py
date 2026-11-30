@@ -364,3 +364,19 @@ def test_event_hub_retains_presence_only_for_current_members() -> None:
 def test_event_hub_rejects_a_non_positive_presence_grace() -> None:
     with pytest.raises(ValueError, match="presence grace"):
         EventHub(presence_grace_seconds=0)
+
+
+def test_event_hub_caps_one_client_address_and_frees_it_on_disconnect() -> None:
+    # 한 주소가 값싼 세션으로 전체 칸을 채우지 못한다 — 프로세스 몫의 절반까지다 (N01과 같은 비율)
+    hub = EventHub(max_actor_room=1, max_room=8, max_total=4)
+    sockets = [FakeWebSocket() for _ in range(3)]
+    actors = [UUID(f"{index:08d}-1111-4111-8111-111111111111") for index in range(3)]
+
+    assert hub.reserve("ABC234", actors[0], sockets[0], client="203.0.113.7")
+    assert hub.reserve("ABC234", actors[1], sockets[1], client="203.0.113.7")
+    assert not hub.reserve("ABC234", actors[2], sockets[2], client="203.0.113.7")
+    assert hub.reserve("ABC234", actors[2], sockets[2], client="198.51.100.9")
+
+    hub.disconnect("ABC234", sockets[0])
+    other = FakeWebSocket()
+    assert hub.reserve("XYZ789", actors[0], other, client="203.0.113.7")
