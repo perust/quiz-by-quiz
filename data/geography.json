@@ -215,7 +215,7 @@
     "question": "서울 한가운데를 동서로 지나 서해로 흘러드는 강은?",
     "choices": ["금강", "낙동강", "한강", "영산강"],
     "answerIndex": 2,
-    "explanation": "강원도 태백에서 시작해 남한강과 북한강이 양평 부근에서 만난 뒤 서울을 지납니다.",
+    "explanation": "강원도 산지에서 흘러내린 남한강과 북한강이 양평 부근에서 만난 뒤 서울을 지납니다.",
     "difficulty": "easy",
     "tags": ["한국지리", "강"]
   },
@@ -233,9 +233,9 @@
     "id": "geography-024",
     "category": "geography",
     "question": "대한민국의 광역자치단체 가운데 면적이 가장 넓은 곳은?",
-    "choices": ["강원특별자치도", "경기도", "전라남도", "경상북도"],
+    "choices": ["강원특별자치도", "경기도", "충청남도", "경상북도"],
     "answerIndex": 3,
-    "explanation": "1만 9천 제곱킬로미터가 넘어 전 국토의 5분의 1에 가깝습니다. 강원도가 더 넓다고 여기기 쉽지만 2천 제곱킬로미터 넘게 좁습니다.",
+    "explanation": "약 1만 8천 4백 제곱킬로미터로 전 국토의 5분의 1에 조금 못 미칩니다. 강원특별자치도가 더 넓다고 여기기 쉽지만 1천5백 제곱킬로미터 남짓 좁습니다.",
     "difficulty": "normal",
     "tags": ["한국지리", "행정구역"]
   },
@@ -302,10 +302,10 @@
   {
     "id": "geography-031",
     "category": "geography",
-    "question": "대한민국의 광역시는 모두 몇 곳인가?",
-    "choices": ["4곳", "5곳", "6곳", "8곳"],
+    "question": "2026년 7월 1일 광주광역시와 전라남도를 하나로 합쳐 출범한 광역자치단체는?",
+    "choices": ["광주전남특별자치도", "호남통합특별시", "전남광주통합특별시", "남도광역특별시"],
     "answerIndex": 2,
-    "explanation": "부산·대구·인천·광주·대전·울산입니다. 서울은 특별시, 세종은 특별자치시로 따로 둡니다.",
+    "explanation": "1986년 광주가 직할시로 승격하며 전라남도에서 떨어져 나간 지 40년 만의 재통합으로, 우리나라 첫 광역자치단체 행정 통합입니다.",
     "difficulty": "normal",
     "tags": ["한국지리", "행정구역"]
   },
@@ -315,7 +315,7 @@
     "question": "남한에서 해발 고도가 가장 높은 산은?",
     "choices": ["지리산", "한라산", "설악산", "덕유산"],
     "answerIndex": 1,
-    "explanation": "1,947미터이며 꼭대기에 백록담이라는 화구호가 있습니다. 북한까지 넣으면 2,744미터의 백두산이 더 높습니다.",
+    "explanation": "1,947미터로 제주도 한가운데에 솟은 화산입니다. 북한까지 넣으면 2,744미터의 백두산이 더 높습니다.",
     "difficulty": "normal",
     "tags": ["한국지리", "산"]
   },
@@ -365,7 +365,7 @@
     "question": "영남 지방을 가로질러 부산 부근에서 남해로 흘러드는 강은?",
     "choices": ["금강", "낙동강", "영산강", "섬진강"],
     "answerIndex": 1,
-    "explanation": "길이가 500킬로미터를 넘어 남한에서는 가장 깁니다. 하구에 넓은 삼각주가 발달해 김해평야를 이룹니다.",
+    "explanation": "길이가 500킬로미터를 넘어 남한에서는 가장 깁니다. 하구의 을숙도 일대는 철새 도래지로 이름났습니다.",
     "difficulty": "normal",
     "tags": ["한국지리", "강"]
   },
@@ -795,7 +795,7 @@
     "question": "화산이 분출한 뒤 꺼져 내린 자리에 물이 고여 만들어진 호수를 무엇이라 하는가?",
     "choices": ["석호", "우각호", "칼데라호", "빙하호"],
     "answerIndex": 2,
-    "explanation": "백두산 천지와 한라산 백록담이 여기에 듭니다. 석호는 바다가 모래에 막혀 갇힌 호수입니다.",
+    "explanation": "백두산 천지가 대표적인 예입니다. 석호는 바다가 모래에 막혀 갇힌 호수입니다.",
     "difficulty": "hard",
     "tags": ["세계지리", "호수"]
   },
@@ -833,7 +833,7 @@
     "id": "geography-084",
     "category": "geography",
     "question": "대한민국의 도 가운데 바다에 전혀 닿지 않은 곳은?",
-    "choices": ["충청북도", "충청남도", "전라북도", "경상북도"],
+    "choices": ["충청북도", "충청남도", "전북특별자치도", "경상북도"],
     "answerIndex": 0,
     "explanation": "도청 소재지는 청주이며, 소백산맥과 차령산맥 사이에 자리해 예부터 교통의 길목 노릇을 했습니다.",
     "difficulty": "hard",
@@ -845,7 +845,7 @@
     "question": "1967년 우리나라에서 첫 번째 국립공원으로 지정된 산은?",
     "choices": ["설악산", "북한산", "한라산", "지리산"],
     "answerIndex": 3,
-    "explanation": "전남·전북·경남 세 지역에 걸쳐 있어 국립공원 가운데 육지 면적이 가장 넓습니다.",
+    "explanation": "호남과 경남에 걸쳐 있어 국립공원 가운데 육지 면적이 가장 넓습니다.",
     "difficulty": "hard",
     "tags": ["한국지리", "산"]
   },
@@ -872,7 +872,7 @@
   {
     "id": "geography-088",
     "category": "geography",
-    "question": "만경강과 동진강이 흘러 우리나라 대표적인 곡창지대를 이룬 전라북도의 평야는?",
+    "question": "만경강과 동진강이 흘러 우리나라 대표적인 곡창지대를 이룬 전북 지역의 평야는?",
     "choices": ["나주평야", "김포평야", "호남평야", "김해평야"],
     "answerIndex": 2,
     "explanation": "너른 들이 펼쳐져 예부터 쌀 생산이 많았고, 일제강점기에는 그만큼 수탈이 심했던 곳이기도 합니다.",
@@ -2939,7 +2939,7 @@
   {
     "id": "geography-226",
     "category": "geography",
-    "question": "전라북도 장수의 뜬봉샘에서 시작해 대전 부근과 공주·부여를 거쳐 군산 부근에서 서해로 흘러드는 강은?",
+    "question": "전북 장수의 뜬봉샘에서 시작해 대전 부근과 공주·부여를 거쳐 군산 부근에서 서해로 흘러드는 강은?",
     "choices": [
       "금강",
       "만경강",
@@ -2957,7 +2957,7 @@
   {
     "id": "geography-227",
     "category": "geography",
-    "question": "담양에서 시작해 광주·나주를 지나 목포 앞 서해로 흘러드는 전라남도의 강은?",
+    "question": "담양에서 시작해 광주·나주를 지나 목포 앞 서해로 흘러드는 강은?",
     "choices": [
       "섬진강",
       "탐진강",
@@ -2983,7 +2983,7 @@
       "높새바람"
     ],
     "answerIndex": 3,
-    "explanation": "동해 쪽 습한 공기가 산맥을 넘으며 비를 뿌린 뒤 메마른 상태로 내려오는 바람으로, 이때 영서 지방에 푄 현상이 나타나기도 합니다.",
+    "explanation": "동해 쪽 습한 공기가 산맥을 넘으며 비를 뿌린 뒤 메마른 상태로 내려오는 바람으로, 이때 영서 지방은 기온이 오르고 건조해집니다.",
     "difficulty": "normal",
     "tags": [
       "한국지리",
@@ -3011,7 +3011,7 @@
   {
     "id": "geography-230",
     "category": "geography",
-    "question": "전라북도 군산과 부안 앞바다를 가로질러 쌓아, 2010년 기네스 세계 기록에 가장 긴 방조제로 오른 것은?",
+    "question": "전북 군산과 부안 앞바다를 가로질러 쌓아, 2010년 기네스 세계 기록에 가장 긴 방조제로 오른 것은?",
     "choices": [
       "시화 방조제",
       "새만금 방조제",
@@ -3204,6 +3204,1825 @@
     "tags": [
       "세계지리",
       "강"
+    ]
+  },
+  {
+    "id": "geography-241",
+    "category": "geography",
+    "question": "겨울철 우리나라에서 사흘쯤 춥고 나흘쯤 포근한 날씨가 번갈아 나타나는 현상을 이르는 말은?",
+    "choices": [
+      "꽃샘추위",
+      "높새바람",
+      "삼한사온",
+      "열대야"
+    ],
+    "answerIndex": 2,
+    "explanation": "시베리아 고기압의 세력이 커졌다 작아졌다 하면서 생기는 기온 변화로, 대륙에 찬 공기가 다시 쌓이는 데 며칠이 걸려 이런 주기가 나타납니다.",
+    "difficulty": "easy",
+    "tags": [
+      "기후",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-242",
+    "category": "geography",
+    "question": "겨울철 시베리아 고기압에서 불어와 우리나라에 춥고 건조한 날씨를 가져오는 바람은?",
+    "choices": [
+      "남동 계절풍",
+      "북서 계절풍",
+      "남서 계절풍",
+      "북동 무역풍"
+    ],
+    "answerIndex": 1,
+    "explanation": "대륙 안쪽에 발달한 한랭 건조한 고기압에서 한반도로 불어오는 바람이라, 겨울 날씨를 춥고 건조하게 만듭니다.",
+    "difficulty": "easy",
+    "tags": [
+      "기후",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-243",
+    "category": "geography",
+    "question": "한라산 정상의 화구에 물이 고여 생긴 호수는?",
+    "choices": [
+      "천지",
+      "경포호",
+      "백록담",
+      "산정호수"
+    ],
+    "answerIndex": 2,
+    "explanation": "화산인 한라산 꼭대기에 있는 둥근 화구 안에 물이 고여 이루어진 호수로, 제주특별자치도의 대표 명소입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "산",
+      "호수",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-244",
+    "category": "geography",
+    "question": "2012년 7월 1일 출범해 우리나라 17번째 광역자치단체가 된, 행정중심복합도시가 들어선 도시는?",
+    "choices": [
+      "청주시",
+      "세종시",
+      "천안시",
+      "공주시"
+    ],
+    "answerIndex": 1,
+    "explanation": "정식 이름은 세종특별자치시이며, 다른 광역자치단체와 달리 그 아래에 기초자치단체를 두지 않는 단층제로 운영됩니다.",
+    "difficulty": "easy",
+    "tags": [
+      "행정구역",
+      "도시",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-245",
+    "category": "geography",
+    "question": "천연기념물로 지정된 우리나라 토종개 '진돗개'의 고향으로 알려진 섬은?",
+    "choices": [
+      "진도",
+      "강화도",
+      "거제도",
+      "완도"
+    ],
+    "answerIndex": 0,
+    "explanation": "진돗개는 이 섬 일대에서 오래도록 길러 온 우리나라 특산 개 품종으로, '진도의 진도개'라는 이름으로 천연기념물에 지정되어 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "섬",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-246",
+    "category": "geography",
+    "question": "독도가 행정구역상 속해 있는 군은?",
+    "choices": [
+      "울진군",
+      "영덕군",
+      "고성군",
+      "울릉군"
+    ],
+    "answerIndex": 3,
+    "explanation": "독도의 주소는 울릉읍 독도리이며, 울릉도에서 동남쪽으로 약 87킬로미터 떨어져 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "섬",
+      "행정구역",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-247",
+    "category": "geography",
+    "question": "산지로 둘러싸인 분지 지형에 자리해 여름이 무덥기로 이름난 영남 내륙의 대도시는?",
+    "choices": [
+      "부산",
+      "울산",
+      "창원",
+      "대구"
+    ],
+    "answerIndex": 3,
+    "explanation": "낙동강 중·상류의 내륙 분지에 자리해 바다의 영향을 덜 받으므로, 여름과 겨울의 기온 차가 큰 대륙성 기후가 나타납니다.",
+    "difficulty": "easy",
+    "tags": [
+      "도시",
+      "기후",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-248",
+    "category": "geography",
+    "question": "황허 등 중국의 강이 실어 온 누런 흙 때문에 물빛이 누렇게 보여 이름이 붙은, 한반도와 중국 사이의 바다는?",
+    "choices": [
+      "황해",
+      "동해",
+      "오호츠크해",
+      "동중국해"
+    ],
+    "answerIndex": 0,
+    "explanation": "'누런 바다'라는 뜻으로, 우리나라에서는 서해라고도 부릅니다. 평균 수심이 수십 미터에 불과한 얕은 대륙붕 바다입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "해안 지형",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-249",
+    "category": "geography",
+    "question": "'섬이 많은 바다'라는 뜻으로, 목포에서 여수에 이르는 남해 바다처럼 섬이 흩어진 바다를 부르는 말은?",
+    "choices": [
+      "연안해",
+      "다도해",
+      "내해",
+      "외해"
+    ],
+    "answerIndex": 1,
+    "explanation": "우리나라에서는 서해 남부와 남해 서부에 수많은 섬이 흩어져 있어 이런 바다가 넓게 펼쳐집니다.",
+    "difficulty": "easy",
+    "tags": [
+      "섬",
+      "해안 지형",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-250",
+    "category": "geography",
+    "question": "한반도 육지의 남쪽 끝을 알리는 '땅끝'이 있는 군은?",
+    "choices": [
+      "완도군",
+      "강진군",
+      "해남군",
+      "장흥군"
+    ],
+    "answerIndex": 2,
+    "explanation": "송지면 갈두산 사자봉 아래 해안이 그 자리로, 사자봉 정상에는 땅끝전망대가, 그 아래 해안에는 땅끝탑이 세워져 관광지가 되었습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "행정구역",
+      "해안 지형",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-251",
+    "category": "geography",
+    "question": "우리말 지명 '한밭'을 한자로 옮겨 이름이 된 도시는?",
+    "choices": [
+      "광주",
+      "대전",
+      "대구",
+      "수원"
+    ],
+    "answerIndex": 1,
+    "explanation": "'한'은 크다는 뜻이라 大로, '밭'은 田으로 옮겼으니 '큰 밭', 곧 넓은 들판이라는 뜻을 지닌 이름입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "도시",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-252",
+    "category": "geography",
+    "question": "2024년 1월 18일 특별자치도로 출범하며 이름이 바뀐 도는?",
+    "choices": [
+      "충청북도",
+      "경상북도",
+      "충청남도",
+      "전라북도"
+    ],
+    "answerIndex": 3,
+    "explanation": "'전북특별자치도 설치 등에 관한 특별법'이 이날 시행되면서 도의 이름이 전북특별자치도로 바뀌었습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "행정구역",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-253",
+    "category": "geography",
+    "question": "우리나라의 우주발사체 발사기지인 나로우주센터가 자리한 군은?",
+    "choices": [
+      "고흥군",
+      "보성군",
+      "장흥군",
+      "무안군"
+    ],
+    "answerIndex": 0,
+    "explanation": "고흥군 봉래면에 딸린 섬인 외나로도에 세워진 발사기지로, 우리 땅에서 우주발사체를 쏘아 올리는 곳입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "행정구역",
+      "섬",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-254",
+    "category": "geography",
+    "question": "1968년 우리나라 첫 해상 국립공원으로 지정되어 거제에서 여수까지 남해안 바닷길을 아우르는 국립공원은?",
+    "choices": [
+      "다도해해상국립공원",
+      "태안해안국립공원",
+      "한려해상국립공원",
+      "변산반도국립공원"
+    ],
+    "answerIndex": 2,
+    "explanation": "한산도에서 여수에 이르는 물길인 한려수도를 중심으로 하며, 지리산에 이어 1968년 경주·계룡산과 함께 국립공원으로 지정되었습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "해안 지형",
+      "섬",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-255",
+    "category": "geography",
+    "question": "하동 화개장터 옆을 흐르며, 하류에서 경상남도와 전라도 지역의 경계를 이루는 강은?",
+    "choices": [
+      "낙동강",
+      "영산강",
+      "남강",
+      "섬진강"
+    ],
+    "answerIndex": 3,
+    "explanation": "화개는 지리산 남쪽, 이 강의 동쪽에 자리한 하동 땅으로, 이 근처부터 강이 경상남도와 전라도 지역의 경계를 이룹니다.",
+    "difficulty": "normal",
+    "tags": [
+      "강",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-256",
+    "category": "geography",
+    "question": "태백산 부근에서 남서쪽으로 뻗어 영남 지방과 호남·중부 지방을 가르는 산맥은?",
+    "choices": [
+      "차령산맥",
+      "소백산맥",
+      "낭림산맥",
+      "함경산맥"
+    ],
+    "answerIndex": 1,
+    "explanation": "이 산맥은 오랫동안 영남과 중부·호남 사이의 교통을 가로막아, 죽령·조령 같은 고개가 중요한 길목이 되었습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "산",
+      "지형",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-257",
+    "category": "geography",
+    "question": "김천과 영동 사이에 있으며 경부선 철도와 경부고속도로가 넘어가는 고개는?",
+    "choices": [
+      "대관령",
+      "한계령",
+      "미시령",
+      "추풍령"
+    ],
+    "answerIndex": 3,
+    "explanation": "국도 4호선도 함께 지나는 고개로, 예부터 영남 지방과 중부 지방을 잇는 교통의 요충지였습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "교통",
+      "산",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-258",
+    "category": "geography",
+    "question": "한반도를 호랑이에 빗댈 때 꼬리에 해당한다는, 포항 영일만 동쪽 끝의 곶은?",
+    "choices": [
+      "호미곶",
+      "간절곶",
+      "장산곶",
+      "월곶"
+    ],
+    "answerIndex": 0,
+    "explanation": "한반도의 동쪽 끝 지역에 있어 해 뜨는 모습을 보러 많은 사람이 찾는 해맞이 명소로 이름났습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "해안 지형",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-259",
+    "category": "geography",
+    "question": "한강의 발원지 검룡소와 낙동강의 발원지 황지연못이 함께 있는 강원특별자치도의 도시는?",
+    "choices": [
+      "삼척시",
+      "강릉시",
+      "태백시",
+      "원주시"
+    ],
+    "answerIndex": 2,
+    "explanation": "높은 산지에 둘러싸인 고원 지대에 자리한 도시로, 우리나라의 두 큰 강이 모두 이곳에서 물길을 시작합니다.",
+    "difficulty": "normal",
+    "tags": [
+      "강",
+      "도시",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-260",
+    "category": "geography",
+    "question": "낙동강 하류의 삼각주에 발달한 퇴적 평야는?",
+    "choices": [
+      "김포평야",
+      "나주평야",
+      "논산평야",
+      "김해평야"
+    ],
+    "answerIndex": 3,
+    "explanation": "강물이 실어 온 흙과 모래가 강어귀에 쌓여 생긴 땅으로, 채소·화훼 같은 원예 농업이 이루어집니다.",
+    "difficulty": "normal",
+    "tags": [
+      "하천지형",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-261",
+    "category": "geography",
+    "question": "1980년 도립공원으로 지정되었다가 2023년 우리나라 23번째 국립공원으로 승격된 산은?",
+    "choices": [
+      "팔공산",
+      "태백산",
+      "무등산",
+      "금오산"
+    ],
+    "answerIndex": 0,
+    "explanation": "대구와 경북에 걸쳐 있는 산으로, 무등산과 태백산에 이어 새로 국립공원이 되었습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "산",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-262",
+    "category": "geography",
+    "question": "신생대에 흘러내린 현무암 용암이 넓은 용암대지를 이루고 그 위에 평야가 펼쳐진 강원특별자치도 북부의 군은?",
+    "choices": [
+      "화천군",
+      "인제군",
+      "철원군",
+      "고성군"
+    ],
+    "answerIndex": 2,
+    "explanation": "신생대 화산 활동으로 분출한 용암이 굳어 생긴 땅이라, 이 일대에는 현무암이 풍화된 검은 토양이 나타납니다.",
+    "difficulty": "hard",
+    "tags": [
+      "지형",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-263",
+    "category": "geography",
+    "question": "6·25 전쟁 때 '펀치볼'이라는 별명이 붙은 해안분지가 있는 강원특별자치도의 군은?",
+    "choices": [
+      "인제군",
+      "양구군",
+      "화천군",
+      "홍천군"
+    ],
+    "answerIndex": 1,
+    "explanation": "높은 산들에 둘러싸인 침식 분지로, 1951년 이곳을 차지하려는 치열한 전투가 벌어졌습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "지형",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-264",
+    "category": "geography",
+    "question": "소백산맥 서쪽의 무주·진안·장수 일대에 펼쳐진 고원은?",
+    "choices": [
+      "진안고원",
+      "백무고원",
+      "평북고원",
+      "운봉고원"
+    ],
+    "answerIndex": 0,
+    "explanation": "고원 곳곳이 하천에 깎여 산간 분지들이 생겼고, 지대가 높아 고랭지 채소 같은 고랭지 농업이 활발합니다.",
+    "difficulty": "hard",
+    "tags": [
+      "지형",
+      "산",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-265",
+    "category": "geography",
+    "question": "함경산맥 너머 한반도 북동부 내륙에 넓게 펼쳐져 높고 험한 산지의 중심을 이루는 고원은?",
+    "choices": [
+      "평북고원",
+      "백무고원",
+      "개마고원",
+      "운봉고원"
+    ],
+    "answerIndex": 2,
+    "explanation": "이 고원을 흐르는 허천강·장진강·부전강의 물은 유역 변경식 수력 발전에 쓰여 왔습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "지형",
+      "산",
+      "한국지리"
+    ]
+  },
+  {
+    "id": "geography-266",
+    "category": "geography",
+    "question": "캐나다 퀘벡주가 주의 공용어로 정한 언어는?",
+    "choices": [
+      "영어",
+      "프랑스어",
+      "스페인어",
+      "독일어"
+    ],
+    "answerIndex": 1,
+    "explanation": "퀘벡 주 정부는 프랑스어 헌장을 두어 행정 기관부터 이 언어를 앞장서 쓰도록 하고 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "문화"
+    ]
+  },
+  {
+    "id": "geography-267",
+    "category": "geography",
+    "question": "하카라는 전통 춤으로 잘 알려진 뉴질랜드의 민족은?",
+    "choices": [
+      "줄루족",
+      "사미족",
+      "마오리족",
+      "마사이족"
+    ],
+    "answerIndex": 2,
+    "explanation": "전쟁에 나서기 전에 추던 춤으로 알려졌지만, 손님을 맞거나 큰일을 기리는 자리에서도 추며 이 민족 정체성의 상징으로 여겨집니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "문화"
+    ]
+  },
+  {
+    "id": "geography-268",
+    "category": "geography",
+    "question": "태국 국민 대다수가 믿는 종교는?",
+    "choices": [
+      "이슬람교",
+      "힌두교",
+      "가톨릭",
+      "불교"
+    ],
+    "answerIndex": 3,
+    "explanation": "인구의 열에 아홉 명꼴이 이 종교의 신자이며, 그 밖에 이슬람교·기독교를 믿는 소수 공동체가 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "문화"
+    ]
+  },
+  {
+    "id": "geography-269",
+    "category": "geography",
+    "question": "초고층 건물 부르즈 할리파가 자리한 아랍에미리트의 도시는?",
+    "choices": [
+      "아부다비",
+      "두바이",
+      "도하",
+      "무스카트"
+    ],
+    "answerIndex": 1,
+    "explanation": "부르즈 할리파는 2010년 공식 개장한 높이 828미터의 건물로, 이 도시를 찾는 사람이라면 꼭 들르는 명소가 됐습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "도시"
+    ]
+  },
+  {
+    "id": "geography-270",
+    "category": "geography",
+    "question": "이집트 헌법이 공용어로 정한 언어는?",
+    "choices": [
+      "아랍어",
+      "페르시아어",
+      "히브리어",
+      "튀르키예어"
+    ],
+    "answerIndex": 0,
+    "explanation": "이집트 헌법은 이 언어를 나라의 공용어로 정하고 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "문화"
+    ]
+  },
+  {
+    "id": "geography-271",
+    "category": "geography",
+    "question": "영화 산업의 중심지 할리우드가 속한 미국의 도시는?",
+    "choices": [
+      "샌프란시스코",
+      "샌디에이고",
+      "로스앤젤레스",
+      "라스베이거스"
+    ],
+    "answerIndex": 2,
+    "explanation": "할리우드는 이 도시의 한 지역으로, 20세기 초 영화 제작사들이 옮겨 오면서 미국 영화 산업의 중심지가 됐습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "도시"
+    ]
+  },
+  {
+    "id": "geography-272",
+    "category": "geography",
+    "question": "반도체 기업이 모여들며 붙은 이름으로, 미국 캘리포니아 북부 샌타클래라 밸리 일대를 이르는 말은?",
+    "choices": [
+      "러스트벨트",
+      "실리콘밸리",
+      "선벨트",
+      "월스트리트"
+    ],
+    "answerIndex": 1,
+    "explanation": "반도체의 재료인 실리콘(규소)에서 따온 이름으로, 1971년 업계 주간지 기사 제목에 처음 인쇄되어 널리 쓰이게 됐습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "도시"
+    ]
+  },
+  {
+    "id": "geography-273",
+    "category": "geography",
+    "question": "러시아의 모스크바와 태평양 연안의 항구 블라디보스토크를 잇는 철도는?",
+    "choices": [
+      "바이칼-아무르 철도",
+      "오리엔트 특급",
+      "칭짱 철도",
+      "시베리아 횡단 철도"
+    ],
+    "answerIndex": 3,
+    "explanation": "1891년 공사를 시작해 1916년 완성된 노선으로, 전체 길이가 약 9,288킬로미터에 이릅니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "교통"
+    ]
+  },
+  {
+    "id": "geography-274",
+    "category": "geography",
+    "question": "알래스카·캐나다 북부·그린란드 같은 북극 지방에 사는 원주민은?",
+    "choices": [
+      "이누이트",
+      "베두인",
+      "아이누족",
+      "마사이족"
+    ],
+    "answerIndex": 0,
+    "explanation": "북극의 대표적인 원주민 집단으로, 오늘날 알래스카·캐나다·그린란드와 러시아의 추코트카에 걸쳐 삽니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "문화"
+    ]
+  },
+  {
+    "id": "geography-275",
+    "category": "geography",
+    "question": "미국 자동차 산업의 중심지로 성장해 '모터 시티'라는 별명이 붙은 도시는?",
+    "choices": [
+      "디트로이트",
+      "클리블랜드",
+      "필라델피아",
+      "피츠버그"
+    ],
+    "answerIndex": 0,
+    "explanation": "미시간주의 이 도시는 자동차 공업으로 크게 성장해 이런 별명을 얻었습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "도시"
+    ]
+  },
+  {
+    "id": "geography-276",
+    "category": "geography",
+    "question": "미국 시카고에 붙은 별명은?",
+    "choices": [
+      "빅 애플",
+      "신 시티",
+      "에메랄드 시티",
+      "윈디 시티"
+    ],
+    "answerIndex": 3,
+    "explanation": "'바람의 도시'라는 뜻으로, 시카고 공식 관광청도 이 도시의 별명으로 소개합니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "도시"
+    ]
+  },
+  {
+    "id": "geography-277",
+    "category": "geography",
+    "question": "'영원한 도시'라는 별칭으로 불리는, 테베레강 가에 자리한 도시는?",
+    "choices": [
+      "아테네",
+      "로마",
+      "이스탄불",
+      "예루살렘"
+    ],
+    "answerIndex": 1,
+    "explanation": "테베레강을 끼고 발달한 이 도시는 오늘날에도 이탈리아의 수도이며, 백과사전과 여행 안내서에서 흔히 이 별칭으로 소개됩니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "도시"
+    ]
+  },
+  {
+    "id": "geography-278",
+    "category": "geography",
+    "question": "북해와 발트해를 잇는 독일 북부의 운하는?",
+    "choices": [
+      "코린트 운하",
+      "미디 운하",
+      "킬 운하",
+      "이리 운하"
+    ],
+    "answerIndex": 2,
+    "explanation": "1895년 개통한 길이 약 98킬로미터의 운하로, 두 바다 사이를 오가는 배의 항로를 평균 250해리가량 줄여 줍니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "교통"
+    ]
+  },
+  {
+    "id": "geography-279",
+    "category": "geography",
+    "question": "1991년 라고스를 대신해 나이지리아의 수도가 된 도시는?",
+    "choices": [
+      "아부자",
+      "아크라",
+      "나이로비",
+      "다카르"
+    ],
+    "answerIndex": 0,
+    "explanation": "나이지리아 정부는 1991년까지 정부 기능 대부분을 라고스에서 이 새 수도로 옮겼습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "수도"
+    ]
+  },
+  {
+    "id": "geography-280",
+    "category": "geography",
+    "question": "북부는 네덜란드어, 남부는 프랑스어를 주로 쓰는 서유럽의 나라는?",
+    "choices": [
+      "스위스",
+      "벨기에",
+      "룩셈부르크",
+      "네덜란드"
+    ],
+    "answerIndex": 1,
+    "explanation": "북부 플란데런 지역은 네덜란드어(플라망어), 남부 왈롱 지역은 프랑스어를 쓰며, 독일어까지 세 언어가 공용어입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "국가",
+      "문화"
+    ]
+  },
+  {
+    "id": "geography-281",
+    "category": "geography",
+    "question": "유럽연합(EU)의 행정부 격인 유럽연합 집행위원회의 본부가 있는 도시는?",
+    "choices": [
+      "스트라스부르",
+      "룩셈부르크",
+      "브뤼셀",
+      "제네바"
+    ],
+    "answerIndex": 2,
+    "explanation": "벨기에의 수도로, 유럽연합의 주요 기관이 모여 있는 행정 중심지입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "도시"
+    ]
+  },
+  {
+    "id": "geography-282",
+    "category": "geography",
+    "question": "에스파냐의 오랜 식민 지배를 받아 국민 대다수가 가톨릭을 믿는 동남아시아의 섬나라는?",
+    "choices": [
+      "인도네시아",
+      "말레이시아",
+      "브루나이",
+      "필리핀"
+    ],
+    "answerIndex": 3,
+    "explanation": "인구의 약 80퍼센트가 로마 가톨릭 신자이며, 이 다수 신앙은 에스파냐 식민지 시절에 뿌리를 둡니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "국가",
+      "문화"
+    ]
+  },
+  {
+    "id": "geography-283",
+    "category": "geography",
+    "question": "미국 텍사스주와 멕시코 사이에서 두 나라의 국경을 이루는 강은?",
+    "choices": [
+      "콜로라도강",
+      "리오그란데강",
+      "미시시피강",
+      "서스쿼해나강"
+    ],
+    "answerIndex": 1,
+    "explanation": "재는 방법에 따라 다르지만 약 2,000킬로미터에 걸쳐 두 나라의 국경을 이루며, 멕시코에서는 '리오브라보'라고도 부릅니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "국가"
+    ]
+  },
+  {
+    "id": "geography-284",
+    "category": "geography",
+    "question": "이스탄불을 가로지르며 흑해와 마르마라해를 잇는 해협은?",
+    "choices": [
+      "다르다넬스 해협",
+      "케르치 해협",
+      "오트란토 해협",
+      "보스포루스 해협"
+    ],
+    "answerIndex": 3,
+    "explanation": "유럽과 아시아를 가르는 해협으로, 흑해의 배는 이 해협과 다르다넬스 해협을 거쳐 지중해로 나갑니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "교통",
+      "바다"
+    ]
+  },
+  {
+    "id": "geography-285",
+    "category": "geography",
+    "question": "인도 헌법이 연방의 공용어로 정한, 데바나가리 문자로 쓰는 언어는?",
+    "choices": [
+      "힌디어",
+      "벵골어",
+      "타밀어",
+      "우르두어"
+    ],
+    "answerIndex": 0,
+    "explanation": "헌법이 이 언어를 연방 공용어로 정했으며, 실제로는 영어도 함께 공용어로 쓰입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "문화"
+    ]
+  },
+  {
+    "id": "geography-286",
+    "category": "geography",
+    "question": "헌법에서 이슬람교 시아파의 열두 이맘파(자파리파)를 공식 종교로 정한 나라는?",
+    "choices": [
+      "사우디아라비아",
+      "튀르키예",
+      "이란",
+      "이집트"
+    ],
+    "answerIndex": 2,
+    "explanation": "헌법에 이 원칙을 담았으며, 국민 대부분이 이슬람교도입니다.",
+    "difficulty": "hard",
+    "tags": [
+      "세계지리",
+      "국가",
+      "문화"
+    ]
+  },
+  {
+    "id": "geography-287",
+    "category": "geography",
+    "question": "1959년 개통해 오대호와 대서양 사이를 큰 배가 오갈 수 있게 한, 갑문과 운하로 이루어진 뱃길은?",
+    "choices": [
+      "이리 운하",
+      "리도 운하",
+      "세인트로렌스 수로",
+      "일리노이 수로"
+    ],
+    "answerIndex": 2,
+    "explanation": "세인트로렌스강을 따라 갑문을 여럿 두어, 바다를 오가는 큰 배가 오대호 깊숙이까지 들어갈 수 있게 했습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "세계지리",
+      "교통"
+    ]
+  },
+  {
+    "id": "geography-288",
+    "category": "geography",
+    "question": "파라과이가 헌법에서 에스파냐어와 함께 공용어로 정한 원주민 언어는?",
+    "choices": [
+      "케추아어",
+      "아이마라어",
+      "나우아틀어",
+      "과라니어"
+    ],
+    "answerIndex": 3,
+    "explanation": "파라과이 헌법은 나라를 '다문화·이중 언어 국가'로 규정하고 에스파냐어(카스티야어)와 이 언어를 공용어로 정했습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "세계지리",
+      "문화"
+    ]
+  },
+  {
+    "id": "geography-289",
+    "category": "geography",
+    "question": "스위스 헌법이 독일어·프랑스어·이탈리아어와 함께 국어로 정한 넷째 언어는?",
+    "choices": [
+      "로망슈어",
+      "프리지아어",
+      "플라망어",
+      "오크어"
+    ],
+    "answerIndex": 0,
+    "explanation": "스위스 헌법은 이 언어를 쓰는 사람과 소통할 때 이 언어를 연방의 공용어로도 쓰도록 정하고 있습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "세계지리",
+      "문화"
+    ]
+  },
+  {
+    "id": "geography-290",
+    "category": "geography",
+    "question": "프랑스와 에스파냐 사이의 작은 나라 안도라가 헌법에서 공용어로 정한 언어는?",
+    "choices": [
+      "바스크어",
+      "갈리시아어",
+      "오크어",
+      "카탈루냐어"
+    ],
+    "answerIndex": 3,
+    "explanation": "안도라 헌법은 이 언어를 국가의 공용어로 정하고 있습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "세계지리",
+      "국가",
+      "문화"
+    ]
+  },
+  {
+    "id": "geography-291",
+    "category": "geography",
+    "question": "인도네시아·말레이시아·브루나이 세 나라가 땅을 나누어 가진 동남아시아의 섬은?",
+    "choices": [
+      "수마트라섬",
+      "보르네오섬",
+      "술라웨시섬",
+      "자바섬"
+    ],
+    "answerIndex": 1,
+    "explanation": "면적으로 세계에서 세 번째로 큰 섬이며, 덥고 습한 기후 탓에 대부분이 열대 우림으로 덮여 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "섬"
+    ]
+  },
+  {
+    "id": "geography-292",
+    "category": "geography",
+    "question": "중국 서남부에 펼쳐져 있으며, 면적으로 세계에서 가장 넓은 고원은?",
+    "choices": [
+      "이란고원",
+      "몽골고원",
+      "티베트고원",
+      "아나톨리아고원"
+    ],
+    "answerIndex": 2,
+    "explanation": "해발 4,000미터가 넘는 산과 고지가 얽혀 이어지는 고원으로, 높이로도 세계에서 손꼽힙니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "지형"
+    ]
+  },
+  {
+    "id": "geography-293",
+    "category": "geography",
+    "question": "유라시아 대륙 중위도의 건조한 내륙에 넓게 펼쳐진 온대 초원은?",
+    "choices": [
+      "사바나",
+      "툰드라",
+      "팜파스",
+      "스텝"
+    ],
+    "answerIndex": 3,
+    "explanation": "나무나 키 큰 풀이 자라기에는 비가 모자라, 키 작은 풀이 주로 자라는 건조한 초원입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "기후"
+    ]
+  },
+  {
+    "id": "geography-294",
+    "category": "geography",
+    "question": "태평양 서부에 있으며, 지구의 바다에서 가장 깊은 곳이 자리한 해구는?",
+    "choices": [
+      "마리아나 해구",
+      "일본 해구",
+      "쿠릴 해구",
+      "이즈·오가사와라 해구"
+    ],
+    "answerIndex": 0,
+    "explanation": "마리아나 제도를 따라 이어진 해구로, 가장 깊은 곳은 깊이가 1만 미터를 훌쩍 넘습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "바다"
+    ]
+  },
+  {
+    "id": "geography-295",
+    "category": "geography",
+    "question": "아프리카와 아시아 두 대륙을 이어 주는 삼각형 모양의 반도는?",
+    "choices": [
+      "아라비아반도",
+      "시나이반도",
+      "아나톨리아반도",
+      "소말리반도"
+    ],
+    "answerIndex": 1,
+    "explanation": "남쪽 끝은 홍해로 뻗어 있고, 동쪽으로는 아라비아반도와 마주 보고 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "지형"
+    ]
+  },
+  {
+    "id": "geography-296",
+    "category": "geography",
+    "question": "서남아시아에 자리한, 면적으로 세계에서 가장 큰 반도는?",
+    "choices": [
+      "이베리아반도",
+      "인도차이나반도",
+      "스칸디나비아반도",
+      "아라비아반도"
+    ],
+    "answerIndex": 3,
+    "explanation": "대부분이 아라비아판 위에 놓인 땅으로, 이 판이 아프리카판에서 갈라져 나가며 그 사이에 홍해가 생겼습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "지형"
+    ]
+  },
+  {
+    "id": "geography-297",
+    "category": "geography",
+    "question": "고대 도시 모헨조다로의 유적이 유역에 남아 있는, 파키스탄을 흐르는 큰 강은?",
+    "choices": [
+      "갠지스강",
+      "브라마푸트라강",
+      "인더스강",
+      "이라와디강"
+    ],
+    "answerIndex": 2,
+    "explanation": "이 강 유역은 고대 문명의 발상지로 꼽히며, 모헨조다로는 그 문명이 남긴 큰 도시 유적입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "강"
+    ]
+  },
+  {
+    "id": "geography-298",
+    "category": "geography",
+    "question": "인도 대륙을 실은 판이 북쪽으로 움직여 유라시아판과 부딪치면서 솟아오른 산맥은?",
+    "choices": [
+      "히말라야산맥",
+      "우랄산맥",
+      "알프스산맥",
+      "아틀라스산맥"
+    ],
+    "answerIndex": 0,
+    "explanation": "두 땅덩어리가 맞부딪치기 시작한 것은 약 5천만 년 전이며, 충돌이 아직 이어져 산맥은 지금도 조금씩 높아지고 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "산"
+    ]
+  },
+  {
+    "id": "geography-299",
+    "category": "geography",
+    "question": "인도 남부의 대부분을 차지하는 넓은 고원은?",
+    "choices": [
+      "이란고원",
+      "파미르고원",
+      "아나톨리아고원",
+      "데칸고원"
+    ],
+    "answerIndex": 3,
+    "explanation": "고원의 동쪽과 서쪽 끝을 따라 각각 산맥이 뻗어 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "지형"
+    ]
+  },
+  {
+    "id": "geography-300",
+    "category": "geography",
+    "question": "중국 본토와 타이완섬 사이를 가르는 해협은?",
+    "choices": [
+      "대한 해협",
+      "타이완 해협",
+      "말라카 해협",
+      "루손 해협"
+    ],
+    "answerIndex": 1,
+    "explanation": "‘대만 해협’이라고도 부르는 바닷길로, 중국 대륙 남동부 해안과 타이완섬을 갈라 놓습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "바다"
+    ]
+  },
+  {
+    "id": "geography-301",
+    "category": "geography",
+    "question": "보츠와나와 남아프리카공화국에 걸쳐 모래로 덮인 넓은 평원을 이루는 아프리카 남부의 사막은?",
+    "choices": [
+      "나미브 사막",
+      "사하라 사막",
+      "칼라하리 사막",
+      "그레이트빅토리아 사막"
+    ],
+    "answerIndex": 2,
+    "explanation": "비가 조금 내려 북동부에는 사바나 경관도 나타나는 반건조 지대이지만, 흔히 사막이라 부릅니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "사막"
+    ]
+  },
+  {
+    "id": "geography-302",
+    "category": "geography",
+    "question": "인도·방글라데시·스리랑카·미얀마의 해안에 둘러싸인 인도양 북동부의 큰 만은?",
+    "choices": [
+      "벵골만",
+      "아덴만",
+      "페르시아만",
+      "타이만"
+    ],
+    "answerIndex": 0,
+    "explanation": "갠지스강과 브라마푸트라강 같은 큰 강이 흘러들어, 바닷가에 넓은 삼각주가 펼쳐집니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "바다"
+    ]
+  },
+  {
+    "id": "geography-303",
+    "category": "geography",
+    "question": "중국 신장 웨이우얼 자치구 남부에 펼쳐진 큰 사막은?",
+    "choices": [
+      "카라쿰 사막",
+      "타르 사막",
+      "그레이트샌디 사막",
+      "타클라마칸 사막"
+    ],
+    "answerIndex": 3,
+    "explanation": "타림 분지에 펼쳐진 사막으로, 세계에서 손꼽히게 큰 모래사막입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "사막"
+    ]
+  },
+  {
+    "id": "geography-304",
+    "category": "geography",
+    "question": "탄자니아와 콩고민주공화국 사이에 있으며, 부룬디·잠비아도 호숫가를 함께 나누어 가진 아프리카의 호수는?",
+    "choices": [
+      "빅토리아호",
+      "탕가니카호",
+      "말라위호",
+      "키부호"
+    ],
+    "answerIndex": 1,
+    "explanation": "세계에서 두 번째로 깊은 담수호로, 이보다 깊은 호수는 바이칼호뿐입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "호수"
+    ]
+  },
+  {
+    "id": "geography-305",
+    "category": "geography",
+    "question": "사하라 사막 남쪽 가장자리에서 차드·니제르·나이지리아·카메룬이 함께 둘러싼 호수는?",
+    "choices": [
+      "볼타호",
+      "나세르호",
+      "차드호",
+      "말라위호"
+    ],
+    "answerIndex": 2,
+    "explanation": "계절에 따라 수심이 크게 바뀌는 얕은 호수로, 가뭄과 사막화로 물과 주변 습지가 줄어들어 왔습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "호수"
+    ]
+  },
+  {
+    "id": "geography-306",
+    "category": "geography",
+    "question": "적도 가까운 동아프리카에 솟은 해발 5,199미터의 화산은?",
+    "choices": [
+      "케냐산",
+      "킬리만자로산",
+      "엘곤산",
+      "메루산"
+    ],
+    "answerIndex": 0,
+    "explanation": "높이가 5천 미터를 넘어 적도 근처인데도 꼭대기에 빙하가 있었지만, 기후 변화로 빠르게 녹아 거의 사라져 가고 있습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "산"
+    ]
+  },
+  {
+    "id": "geography-307",
+    "category": "geography",
+    "question": "달링강과 합류하며, 단일 하천으로는 오스트레일리아에서 가장 긴 강은?",
+    "choices": [
+      "플린더스강",
+      "스완강",
+      "피츠로이강",
+      "머리강"
+    ],
+    "answerIndex": 3,
+    "explanation": "오스트레일리아 동남부를 흐르며, 강 하나만 따지면 길이가 2,500킬로미터를 넘습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "강"
+    ]
+  },
+  {
+    "id": "geography-308",
+    "category": "geography",
+    "question": "갠지스강과 브라마푸트라강이 벵골만에 만든 삼각주에 펼쳐진 거대한 맹그로브 숲은?",
+    "choices": [
+      "메콩 삼각주",
+      "순다르반스",
+      "이라와디 삼각주",
+      "카카두"
+    ],
+    "answerIndex": 1,
+    "explanation": "밀물과 썰물이 드나드는 물길과 갯벌 사이로 숲이 이어지며, 벵골호랑이가 사는 곳으로 유명합니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "지형"
+    ]
+  },
+  {
+    "id": "geography-309",
+    "category": "geography",
+    "question": "사우디아라비아 남동부에서 예멘·오만·아랍에미리트까지 펼쳐진, 하나로 이어진 모래사막으로는 세계에서 가장 넓은 곳은?",
+    "choices": [
+      "네푸드 사막",
+      "다슈테카비르 사막",
+      "룹알할리 사막",
+      "루트 사막"
+    ],
+    "answerIndex": 2,
+    "explanation": "사람이 거의 살지 않아 ‘빈 구역(Empty Quarter)’이라는 별명으로 불립니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "사막"
+    ]
+  },
+  {
+    "id": "geography-310",
+    "category": "geography",
+    "question": "케냐와 에티오피아에 걸친 소금기 있는 호수로, 나일악어와 하마가 번식하는 곳은?",
+    "choices": [
+      "투르카나호",
+      "나세르호",
+      "타나호",
+      "키부호"
+    ],
+    "answerIndex": 0,
+    "explanation": "아프리카의 큰 호수 가운데 소금기가 많은 함수호로 꼽힙니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "호수"
+    ]
+  },
+  {
+    "id": "geography-311",
+    "category": "geography",
+    "question": "우간다와 콩고민주공화국 국경에 솟아 있으며, 최고봉 마르게리타산의 높이가 5,109미터인 산맥은?",
+    "choices": [
+      "아틀라스산맥",
+      "드라켄즈버그산맥",
+      "시미엔산맥",
+      "루웬조리산맥"
+    ],
+    "answerIndex": 3,
+    "explanation": "높이 5천 미터 안팎의 봉우리 여럿에 빙하가 남아 있는 산지입니다.",
+    "difficulty": "hard",
+    "tags": [
+      "세계지리",
+      "산"
+    ]
+  },
+  {
+    "id": "geography-312",
+    "category": "geography",
+    "question": "높이 2,228미터로, 오스트레일리아 본토에서 으뜸가는 높이의 산은?",
+    "choices": [
+      "타운센드산",
+      "코지어스코산",
+      "오사산",
+      "쿡산"
+    ],
+    "answerIndex": 1,
+    "explanation": "오스트레일리아 남동부의 높은 산지에 솟아 있는 산입니다.",
+    "difficulty": "hard",
+    "tags": [
+      "세계지리",
+      "산"
+    ]
+  },
+  {
+    "id": "geography-313",
+    "category": "geography",
+    "question": "보르네오섬 북부 말레이시아 사바주에 솟은, 말레이시아에서 가장 높은 산은?",
+    "choices": [
+      "아포산",
+      "린자니산",
+      "키나발루산",
+      "브로모산"
+    ],
+    "answerIndex": 2,
+    "explanation": "높이가 4,000미터를 조금 넘는 산으로, 보르네오섬 북쪽 끝 가까이에 솟아 있습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "세계지리",
+      "산"
+    ]
+  },
+  {
+    "id": "geography-314",
+    "category": "geography",
+    "question": "인도반도 서해안에서 조금 안쪽으로 해안과 나란히 뻗은 산맥은?",
+    "choices": [
+      "동고츠산맥",
+      "아라발리산맥",
+      "사트푸라산맥",
+      "서고츠산맥"
+    ],
+    "answerIndex": 3,
+    "explanation": "바다에서 불어오는 계절풍이 이 산맥에 부딪쳐 해안 쪽에는 비가 많이 오고, 산맥 너머 내륙은 비가 적습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "세계지리",
+      "산",
+      "기후"
+    ]
+  },
+  {
+    "id": "geography-315",
+    "category": "geography",
+    "question": "오스트레일리아 사우스오스트레일리아주의 건조한 내륙에 있어, 가뭄이 들면 물이 말라 바닥이 드러나는 큰 호수는?",
+    "choices": [
+      "에어호",
+      "아마데우스호",
+      "고든호",
+      "벌리그리핀호"
+    ],
+    "answerIndex": 0,
+    "explanation": "물이 차면 면적이 9,000제곱킬로미터를 넘는 큰 호수이지만, 메마른 기후 탓에 물이 빠진 채로 있는 때가 많습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "세계지리",
+      "호수"
+    ]
+  },
+  {
+    "id": "geography-316",
+    "category": "geography",
+    "question": "미국과 캐나다 국경에 있으며, 고트섬을 사이에 두고 미국 쪽 폭포와 캐나다 쪽 '말굽 폭포'로 나뉘는 폭포는?",
+    "choices": [
+      "이과수 폭포",
+      "나이아가라 폭포",
+      "빅토리아 폭포",
+      "앙헬 폭포"
+    ],
+    "answerIndex": 1,
+    "explanation": "마지막 빙하기 끝 무렵 빙하가 물러나면서 생겨난 폭포입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "자연지리"
+    ]
+  },
+  {
+    "id": "geography-317",
+    "category": "geography",
+    "question": "프랑스와 에스파냐의 국경을 따라 길게 뻗어 두 나라를 자연스럽게 가르는 산맥은?",
+    "choices": [
+      "알프스산맥",
+      "아펜니노산맥",
+      "카르파티아산맥",
+      "피레네산맥"
+    ],
+    "answerIndex": 3,
+    "explanation": "석회암 지형과 깊은 협곡이 발달했으며, 두 나라 국경에 걸친 몽페르뒤(페르디도산) 일대는 유네스코 세계유산에 올라 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "산"
+    ]
+  },
+  {
+    "id": "geography-318",
+    "category": "geography",
+    "question": "북쪽을 0도로 하여 시계 방향으로 잰 각도로 방향을 나타낸 것은?",
+    "choices": [
+      "방위각",
+      "위도",
+      "경도",
+      "고도"
+    ],
+    "answerIndex": 0,
+    "explanation": "지도와 나침반에서 방향을 나타낼 때 쓰며, 동쪽은 90도, 남쪽은 180도, 서쪽은 270도입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "지리일반",
+      "좌표"
+    ]
+  },
+  {
+    "id": "geography-319",
+    "category": "geography",
+    "question": "지구가 약 24시간에 한 바퀴(360도) 자전하므로, 경도가 몇 도 차이 날 때마다 대략 1시간의 시차가 생기는가?",
+    "choices": [
+      "10도",
+      "12도",
+      "15도",
+      "30도"
+    ],
+    "answerIndex": 2,
+    "explanation": "360을 24로 나눈 값이라, 세계를 24개 시간대로 나눌 때 한 시간대의 폭을 경도 15도로 잡습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "지리일반",
+      "시간"
+    ]
+  },
+  {
+    "id": "geography-320",
+    "category": "geography",
+    "question": "북극해 위를 떠다니는 얼음처럼, 육지가 아니라 바닷물이 얼어서 생긴 얼음을 무엇이라 하는가?",
+    "choices": [
+      "빙상",
+      "빙산",
+      "빙하",
+      "해빙"
+    ],
+    "answerIndex": 3,
+    "explanation": "빙산·빙하·빙붕은 바다에 떠 있더라도 육지의 얼음에서 비롯되지만, 해빙은 바다에서 생기고 자라고 녹습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "지리일반",
+      "바다"
+    ]
+  },
+  {
+    "id": "geography-321",
+    "category": "geography",
+    "question": "지구 표면에서 바다와 육지가 차지하는 넓이의 비(바다 : 육지)는 대략 얼마인가?",
+    "choices": [
+      "5 : 5",
+      "7 : 3",
+      "3 : 7",
+      "9 : 1"
+    ],
+    "answerIndex": 1,
+    "explanation": "바다가 지구 표면의 약 71퍼센트를 덮고 있으며, 지구에 있는 물의 약 97퍼센트도 바다에 담겨 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "지리일반",
+      "바다"
+    ]
+  },
+  {
+    "id": "geography-322",
+    "category": "geography",
+    "question": "대륙 가장자리에서 바다 쪽으로 이어진, 수심이 얕고 경사가 아주 완만한 해저 지형은?",
+    "choices": [
+      "대륙붕",
+      "대륙사면",
+      "해구",
+      "해령"
+    ],
+    "answerIndex": 0,
+    "explanation": "끝부분의 수심이 대개 수백 미터를 넘지 않으며, 그 끝에서부터 깊은 바다 쪽으로 경사가 급한 대륙사면이 이어집니다.",
+    "difficulty": "easy",
+    "tags": [
+      "지리일반",
+      "바다"
+    ]
+  },
+  {
+    "id": "geography-323",
+    "category": "geography",
+    "question": "1872년 미국 최초의 국립공원으로 지정되었으며, 세계에서 간헐천이 가장 많이 모여 있는 곳은?",
+    "choices": [
+      "요세미티 국립공원",
+      "그랜드캐니언 국립공원",
+      "옐로스톤 국립공원",
+      "글레이셔 국립공원"
+    ],
+    "answerIndex": 2,
+    "explanation": "공원의 대부분이 와이오밍주에 있으며, 온천·간헐천 같은 열수 지형이 1만 개 넘게 모여 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "자연지리"
+    ]
+  },
+  {
+    "id": "geography-324",
+    "category": "geography",
+    "question": "스위스 알프스에서 시작해 독일 서부를 지나 네덜란드로 흘러가는 중부 유럽의 큰 강은?",
+    "choices": [
+      "라인강",
+      "엘베강",
+      "센강",
+      "다뉴브강"
+    ],
+    "answerIndex": 0,
+    "explanation": "많은 배가 오가는 뱃길로 쓰여, 유럽의 내륙 수운과 교역에서 손꼽히게 중요한 강입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "강"
+    ]
+  },
+  {
+    "id": "geography-325",
+    "category": "geography",
+    "question": "아르헨티나와 브라질의 국경에 걸쳐 있으며, 수많은 물줄기가 반원 모양으로 늘어서 쏟아지는 폭포는?",
+    "choices": [
+      "앙헬 폭포",
+      "카이에투르 폭포",
+      "빅토리아 폭포",
+      "이과수 폭포"
+    ],
+    "answerIndex": 3,
+    "explanation": "폭포를 둘러싼 아열대 우림은 아르헨티나와 브라질의 국립공원으로 함께 보호되며, 두 공원 모두 유네스코 세계유산입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세계지리",
+      "자연지리"
+    ]
+  },
+  {
+    "id": "geography-326",
+    "category": "geography",
+    "question": "오대호 가운데 담고 있는 물의 양(부피)이 가장 많은 호수는?",
+    "choices": [
+      "미시간호",
+      "휴런호",
+      "슈피리어호",
+      "이리호"
+    ],
+    "answerIndex": 2,
+    "explanation": "미국과 캐나다 국경에 걸친 호수로, 담고 있는 물이 약 1만 2천 세제곱킬로미터에 이릅니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "호수"
+    ]
+  },
+  {
+    "id": "geography-327",
+    "category": "geography",
+    "question": "산맥을 넘은 공기가 바람이 불어 가는 쪽 비탈을 내려오며 덥고 건조해지는 바람으로, 알프스산맥·로키산맥에서 흔히 나타나는 것은?",
+    "choices": [
+      "시로코",
+      "미스트랄",
+      "블리자드",
+      "푄"
+    ],
+    "answerIndex": 3,
+    "explanation": "공기가 비탈을 내려오며 압축되어 데워지기 때문이며, 북아메리카 로키산맥에서는 이런 바람을 치누크라고도 부릅니다.",
+    "difficulty": "normal",
+    "tags": [
+      "지리일반",
+      "기후"
+    ]
+  },
+  {
+    "id": "geography-328",
+    "category": "geography",
+    "question": "천천히 흘러내리는 빙하의 표면이 깊게 갈라져 생긴 틈을 무엇이라 하는가?",
+    "choices": [
+      "크레바스",
+      "세락",
+      "모레인",
+      "권곡"
+    ],
+    "answerIndex": 0,
+    "explanation": "흐르는 빙하가 곳곳에서 서로 다른 힘을 받아 표면이 찢어지며 생기며, 바닥 암반의 경사가 바뀌거나 골짜기가 굽는 곳에서 잘 생깁니다.",
+    "difficulty": "normal",
+    "tags": [
+      "빙하 지형",
+      "지형"
+    ]
+  },
+  {
+    "id": "geography-329",
+    "category": "geography",
+    "question": "북위 약 66.5도에 그어져, 그보다 북쪽에서는 해가 하루 종일 지지 않는 날과 뜨지 않는 날이 생기는 위선은?",
+    "choices": [
+      "북회귀선",
+      "북극권",
+      "남회귀선",
+      "남극권"
+    ],
+    "answerIndex": 1,
+    "explanation": "남반구의 같은 위도에는 남극권이 그어져 있으며, 두 선 안쪽으로 들어갈수록 해가 지지 않거나 뜨지 않는 기간이 길어집니다.",
+    "difficulty": "normal",
+    "tags": [
+      "지리일반",
+      "좌표"
+    ]
+  },
+  {
+    "id": "geography-330",
+    "category": "geography",
+    "question": "바다로 흘려보내는 물의 양(유량)을 기준으로 세계에서 가장 큰 강은?",
+    "choices": [
+      "나일강",
+      "아마존강",
+      "미시시피강",
+      "창장"
+    ],
+    "answerIndex": 1,
+    "explanation": "남아메리카를 가로질러 대서양으로 흘러들며, 1초에 평균 약 20만 세제곱미터의 물을 바다로 내보냅니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "강"
+    ]
+  },
+  {
+    "id": "geography-331",
+    "category": "geography",
+    "question": "볼리비아 안데스산맥의 알티플라노 고원에 있으며, 세계에서 가장 넓은 소금 평원은?",
+    "choices": [
+      "우유니 소금사막",
+      "아타카마 사막",
+      "파타고니아 고원",
+      "그란차코 평원"
+    ],
+    "answerIndex": 0,
+    "explanation": "선사 시대의 큰 호수가 말라붙으며 소금이 남아 생겼고, 면적이 1만 제곱킬로미터가 넘습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "자연지리"
+    ]
+  },
+  {
+    "id": "geography-332",
+    "category": "geography",
+    "question": "플로리다반도 끝에서 시작해 미국 동해안을 따라 북쪽으로 흐른 뒤 대서양을 건너 유럽 쪽으로 향하는 따뜻한 해류는?",
+    "choices": [
+      "캘리포니아 해류",
+      "멕시코 만류",
+      "래브라도 해류",
+      "쿠로시오 해류"
+    ],
+    "answerIndex": 1,
+    "explanation": "이 해류가 실어 나르는 따뜻한 바닷물 덕분에 서유럽은 이 해류가 없을 때보다 기후가 훨씬 따뜻합니다.",
+    "difficulty": "normal",
+    "tags": [
+      "바다",
+      "기후"
+    ]
+  },
+  {
+    "id": "geography-333",
+    "category": "geography",
+    "question": "남극 대륙을 둘러싸고 있으며, 미국을 비롯한 여러 나라가 다섯째 대양으로 인정하는 바다는?",
+    "choices": [
+      "북극해",
+      "인도양",
+      "남극해",
+      "웨들해"
+    ],
+    "answerIndex": 2,
+    "explanation": "미국 지명위원회는 남극 대륙 해안에서 남위 60도 선까지를 이 바다로 정하고 있습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "바다",
+      "세계지리"
+    ]
+  },
+  {
+    "id": "geography-334",
+    "category": "geography",
+    "question": "미국 유타주 북부에 있으며, 바다로 빠져나가는 물길이 없어 보통 바닷물보다 3~5배 짠 호수는?",
+    "choices": [
+      "그레이트솔트호",
+      "타호호",
+      "크레이터호",
+      "미드호"
+    ],
+    "answerIndex": 0,
+    "explanation": "물이 증발로만 빠져나가 강물이 실어 온 소금이 고스란히 남기 때문이며, 물고기가 살지 못할 만큼 짭니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "호수"
+    ]
+  },
+  {
+    "id": "geography-335",
+    "category": "geography",
+    "question": "미국 캘리포니아주 시에라네바다산맥에 있으며, 빙하가 깎아 낸 화강암 골짜기와 폭포로 이름난 국립공원은?",
+    "choices": [
+      "옐로스톤 국립공원",
+      "요세미티 국립공원",
+      "그랜드캐니언 국립공원",
+      "데스밸리 국립공원"
+    ],
+    "answerIndex": 1,
+    "explanation": "매끈하게 닳은 화강암 돔과 현곡·U자곡 같은 빙하 지형을 두루 볼 수 있어 유네스코 세계유산에 올라 있습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세계지리",
+      "빙하 지형"
+    ]
+  },
+  {
+    "id": "geography-336",
+    "category": "geography",
+    "question": "식생 분포를 바탕으로 기온과 강수량 기준을 세워 세계의 기후를 열대(A)부터 한대(E)까지 다섯 기후대로 나눈 학자는?",
+    "choices": [
+      "베게너",
+      "훔볼트",
+      "쾨펜",
+      "메르카토르"
+    ],
+    "answerIndex": 2,
+    "explanation": "러시아 태생의 독일 기후학자로 1900년대 초 첫 기후 지도를 냈으며, 그의 구분은 고쳐 다듬어지며 오늘날에도 널리 쓰입니다.",
+    "difficulty": "hard",
+    "tags": [
+      "지리일반",
+      "기후"
+    ]
+  },
+  {
+    "id": "geography-337",
+    "category": "geography",
+    "question": "2004년 GPS 측량으로 높이가 약 4,892미터로 확인된, 남극 대륙에서 가장 높은 산은?",
+    "choices": [
+      "에러버스산",
+      "커크패트릭산",
+      "시들리산",
+      "빈슨산"
+    ],
+    "answerIndex": 3,
+    "explanation": "엘스워스산맥의 센티널산맥에 있으며, 1966~1967년 남반구의 여름에 처음 정상에 올랐습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "세계지리",
+      "산"
+    ]
+  },
+  {
+    "id": "geography-338",
+    "category": "geography",
+    "question": "대륙의 넓은 땅을 두껍게 덮은 거대한 빙하로, 오늘날에는 남극 대륙과 그린란드에서만 볼 수 있는 것은?",
+    "choices": [
+      "빙붕",
+      "곡빙하",
+      "빙상",
+      "빙원"
+    ],
+    "answerIndex": 2,
+    "explanation": "대륙 빙하라고도 하며, 플라이스토세 빙하기에는 유럽과 북아메리카에도 넓게 발달했습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "빙하 지형",
+      "자연지리"
+    ]
+  },
+  {
+    "id": "geography-339",
+    "category": "geography",
+    "question": "1963년부터 1967년까지 이어진 바닷속 화산 분화로 아이슬란드 남쪽 바다에 새로 생겨난 화산섬은?",
+    "choices": [
+      "헤이마에이섬",
+      "그림세이섬",
+      "얀마옌섬",
+      "쉬르트세이섬"
+    ],
+    "answerIndex": 3,
+    "explanation": "태어날 때부터 사람의 출입을 엄격히 막아, 생물이 새 땅에 자리 잡는 과정을 보여 주는 자연 실험실로 유네스코 세계유산에 올랐습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "섬",
+      "자연지리"
+    ]
+  },
+  {
+    "id": "geography-340",
+    "category": "geography",
+    "question": "미국 켄터키주에 있으며, 알려진 동굴 가운데 세계에서 가장 긴 동굴계로 꼽히는 곳은?",
+    "choices": [
+      "매머드 동굴",
+      "루레이 동굴",
+      "윈드 동굴",
+      "칼즈배드 동굴"
+    ],
+    "answerIndex": 0,
+    "explanation": "석회암 지대의 카르스트 지형에 발달한 동굴로, 국립공원이자 유네스코 세계유산으로 보호되고 있습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "세계지리",
+      "지형"
     ]
   }
 ]

@@ -2805,5 +2805,1802 @@
     "explanation": "간수 같은 응고제를 넣으면 콩물 속 단백질이 엉겨 굳습니다.",
     "difficulty": "easy",
     "tags": ["음식", "생활"]
+  },
+  {
+    "id": "general-241",
+    "category": "general",
+    "question": "상품과 서비스의 가격 수준이 전반적으로, 그리고 지속적으로 하락하는 현상은?",
+    "choices": [
+      "인플레이션",
+      "스태그플레이션",
+      "디플레이션",
+      "하이퍼인플레이션"
+    ],
+    "answerIndex": 2,
+    "explanation": "물가상승률이 마이너스로 떨어진 상태가 이어지는 것으로, 물가가 오르는 인플레이션과 반대되는 현상입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "경제",
+      "지표"
+    ]
+  },
+  {
+    "id": "general-242",
+    "category": "general",
+    "question": "국가가 나라 살림에 필요한 재정 자금을 마련하려고 발행하는 채권은?",
+    "choices": [
+      "회사채",
+      "지방채",
+      "금융채",
+      "국채"
+    ],
+    "answerIndex": 3,
+    "explanation": "세입이 모자랄 때 이를 메우는 등 국가가 돈을 빌리는 수단으로, 민간 기업이 발행하는 회사채와 구별됩니다.",
+    "difficulty": "easy",
+    "tags": [
+      "금융",
+      "투자"
+    ]
+  },
+  {
+    "id": "general-243",
+    "category": "general",
+    "question": "국방이나 도로처럼 대가를 내지 않은 사람도 함께 이용할 수 있어 시장에서 공급되기 어려운 재화는?",
+    "choices": [
+      "공공재",
+      "사치재",
+      "열등재",
+      "보완재"
+    ],
+    "answerIndex": 0,
+    "explanation": "한 사람이 이용해도 다른 사람의 몫이 줄지 않는 비경합성과, 값을 내지 않은 사람을 이용에서 막을 수 없는 비배제성을 지닙니다.",
+    "difficulty": "easy",
+    "tags": [
+      "경제"
+    ]
+  },
+  {
+    "id": "general-244",
+    "category": "general",
+    "question": "결함이 발견된 제품을 거두어들여 수리·교환·환급 등으로 소비자 피해를 막는 제도는?",
+    "choices": [
+      "리퍼브",
+      "렌털",
+      "리셀",
+      "리콜"
+    ],
+    "answerIndex": 3,
+    "explanation": "제품 결함으로 소비자의 신체나 재산에 위해가 생기거나 생길 우려가 있을 때 피해를 미리 막으려고 실시합니다.",
+    "difficulty": "easy",
+    "tags": [
+      "생활",
+      "제도"
+    ]
+  },
+  {
+    "id": "general-245",
+    "category": "general",
+    "question": "『국부론』에서 시장 가격이 자원을 알아서 배분하는 작용을 ‘보이지 않는 손’에 빗댄 경제학자는?",
+    "choices": [
+      "카를 마르크스",
+      "애덤 스미스",
+      "존 메이너드 케인스",
+      "밀턴 프리드먼"
+    ],
+    "answerIndex": 1,
+    "explanation": "자기 이익만 꾀하는 개인이 ‘보이지 않는 손’에 이끌려 의도하지 않은 사회 전체의 이익을 북돋운다고 썼습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "경제"
+    ]
+  },
+  {
+    "id": "general-246",
+    "category": "general",
+    "question": "주식회사 같은 법인이 사업에서 벌어들인 소득에 매기는 세금은?",
+    "choices": [
+      "취득세",
+      "재산세",
+      "증여세",
+      "법인세"
+    ],
+    "answerIndex": 3,
+    "explanation": "개인의 소득에 소득세가 매겨지는 것처럼, 법인에 귀속되는 소득에 매기는 국세입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세금"
+    ]
+  },
+  {
+    "id": "general-247",
+    "category": "general",
+    "question": "협정을 맺은 나라끼리 관세와 무역 장벽을 없애 서로 무역 특혜를 주는 협정은?",
+    "choices": [
+      "이중과세방지협정",
+      "자유무역협정",
+      "통화스와프협정",
+      "투자보장협정"
+    ],
+    "answerIndex": 1,
+    "explanation": "인접 국가나 특정 지역을 중심으로 맺는 경우가 많아 지역무역협정(RTA)의 한 형태로 꼽힙니다.",
+    "difficulty": "easy",
+    "tags": [
+      "경제",
+      "제도"
+    ]
+  },
+  {
+    "id": "general-248",
+    "category": "general",
+    "question": "금융회사가 파산 등으로 예금을 돌려주지 못할 때 공적 기관이 그 금융회사를 대신해 일정 한도까지 예금을 지급하는 제도는?",
+    "choices": [
+      "지급준비제도",
+      "신용보증제도",
+      "예금보험제도",
+      "금융실명제"
+    ],
+    "answerIndex": 2,
+    "explanation": "우리나라에서는 예금보험공사가 맡으며, 보험에 든 금융회사가 평소 보험료를 내 두는 공적 보험으로 금융 제도의 안정도 지킵니다.",
+    "difficulty": "easy",
+    "tags": [
+      "금융",
+      "제도",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-249",
+    "category": "general",
+    "question": "한국은행 금융통화위원회가 결정하며, 한국은행과 금융기관 사이 자금 거래의 기준이 되는 정책금리는?",
+    "choices": [
+      "우대금리",
+      "가산금리",
+      "대출금리",
+      "기준금리"
+    ],
+    "answerIndex": 3,
+    "explanation": "한국은행은 2008년 3월부터 정책금리를 예전의 콜금리 목표 대신 이 금리로 바꾸어 운용하고 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "금융",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-250",
+    "category": "general",
+    "question": "세금을 내는 사람과 실제로 그 부담을 지는 사람이 같아 부담이 남에게 넘어가지 않는 세금은?",
+    "choices": [
+      "간접세",
+      "직접세",
+      "목적세",
+      "지방세"
+    ],
+    "answerIndex": 1,
+    "explanation": "소득세·법인세·상속세처럼 소득이나 재산에 매기는 세금이 이에 해당하며, 부가가치세처럼 부담이 소비자에게 넘어가는 세금은 간접세입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "세금"
+    ]
+  },
+  {
+    "id": "general-251",
+    "category": "general",
+    "question": "은행이 위험하다는 불안이 퍼져 예금자들이 한꺼번에 몰려와 예금을 찾으려는 사태는?",
+    "choices": [
+      "디폴트",
+      "모라토리엄",
+      "뱅크런",
+      "마진콜"
+    ],
+    "answerIndex": 2,
+    "explanation": "예금이 한꺼번에 빠져나가면 은행이 돌려줄 돈이 모자라 혼란에 빠질 수 있어, 예금보험공사가 일정 금액까지 예금을 보호해 이를 막으려 합니다.",
+    "difficulty": "normal",
+    "tags": [
+      "금융"
+    ]
+  },
+  {
+    "id": "general-252",
+    "category": "general",
+    "question": "이미 지출해서 앞으로 어떤 선택을 하더라도 되찾을 수 없는 비용은?",
+    "choices": [
+      "매몰비용",
+      "기회비용",
+      "거래비용",
+      "한계비용"
+    ],
+    "answerIndex": 0,
+    "explanation": "과거에 써 버려 돌이킬 수 없으므로 지금의 결정에는 영향을 주지 않아야 하는 비용입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "경제"
+    ]
+  },
+  {
+    "id": "general-253",
+    "category": "general",
+    "question": "공장의 매연처럼 어떤 경제 활동이 남에게 의도하지 않은 손해나 이익을 주면서도 그 대가를 주고받지 않는 현상은?",
+    "choices": [
+      "승수효과",
+      "낙수효과",
+      "전시효과",
+      "외부효과"
+    ],
+    "answerIndex": 3,
+    "explanation": "남에게 손해를 주는 쪽을 외부불경제, 이익을 주는 쪽을 외부경제라고 나누어 부릅니다.",
+    "difficulty": "normal",
+    "tags": [
+      "경제"
+    ]
+  },
+  {
+    "id": "general-254",
+    "category": "general",
+    "question": "기업이 자기 나라 시장에서 받는 값보다 낮은 값으로 상품을 수출하는 행위는?",
+    "choices": [
+      "쿼터",
+      "덤핑",
+      "세이프가드",
+      "리쇼어링"
+    ],
+    "answerIndex": 1,
+    "explanation": "세계무역기구(WTO)는 반덤핑협정을 두어 각국 정부가 이런 행위에 어떻게 대응할 수 있는지를 정해 두었습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "경제"
+    ]
+  },
+  {
+    "id": "general-255",
+    "category": "general",
+    "question": "소득을 지급하는 회사 등이 받는 사람이 낼 세금을 미리 떼어 국가에 대신 내는 제도는?",
+    "choices": [
+      "연말정산",
+      "분리과세",
+      "원천징수",
+      "세액공제"
+    ],
+    "answerIndex": 2,
+    "explanation": "소득자가 세금을 직접 내지 않는 방식으로, 회사가 월급을 줄 때 근로소득에 대한 세금을 떼는 것이 대표적인 예입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "세금",
+      "제도"
+    ]
+  },
+  {
+    "id": "general-256",
+    "category": "general",
+    "question": "나라마다 맥도날드 빅맥 값을 비교해 각국 통화의 구매력과 환율 수준을 가늠하는 빅맥지수를 1986년부터 발표해 온 매체는?",
+    "choices": [
+      "이코노미스트",
+      "파이낸셜타임스",
+      "월스트리트저널",
+      "포브스"
+    ],
+    "answerIndex": 0,
+    "explanation": "영국의 경제 주간지로, 빅맥 값이 미국과 같아지게 하는 환율을 실제 환율과 견주어 통화가 고평가됐는지 저평가됐는지 가늠합니다.",
+    "difficulty": "normal",
+    "tags": [
+      "경제",
+      "지표"
+    ]
+  },
+  {
+    "id": "general-257",
+    "category": "general",
+    "question": "주식회사가 주식을 불특정 다수의 투자자에게 처음으로 팔고 증권시장에 상장하는 것은?",
+    "choices": [
+      "유상증자",
+      "액면분할",
+      "자사주 매입",
+      "기업공개"
+    ],
+    "answerIndex": 3,
+    "explanation": "영어 약자로 IPO라고 하며, 기업은 이를 통해 일반 투자자에게서 자금을 조달할 수 있습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "투자",
+      "금융"
+    ]
+  },
+  {
+    "id": "general-258",
+    "category": "general",
+    "question": "같은 업종의 기업들이 서로 짜고 가격이나 생산량을 함께 정해 경쟁을 줄이는 행위는?",
+    "choices": [
+      "인수합병",
+      "담합",
+      "아웃소싱",
+      "프랜차이즈"
+    ],
+    "answerIndex": 1,
+    "explanation": "카르텔이라고도 하며, 시장 질서를 해치고 소비자에게 피해를 주므로 우리나라 공정거래법은 부당한 공동행위로 규제합니다.",
+    "difficulty": "normal",
+    "tags": [
+      "경제",
+      "제도"
+    ]
+  },
+  {
+    "id": "general-259",
+    "category": "general",
+    "question": "어떤 자산을 가치를 잃지 않고 현금으로 바꿀 수 있는 정도를 나타내는 말은?",
+    "choices": [
+      "수익성",
+      "안정성",
+      "유동성",
+      "레버리지"
+    ],
+    "answerIndex": 2,
+    "explanation": "필요할 때 손실 없이 빨리 화폐로 바꿀 수 있는 자산일수록 이 정도가 높다고 말합니다.",
+    "difficulty": "normal",
+    "tags": [
+      "금융"
+    ]
+  },
+  {
+    "id": "general-260",
+    "category": "general",
+    "question": "같은 재화를 한 단위씩 더 소비할수록 추가로 얻는 만족감이 점점 줄어든다는 법칙은?",
+    "choices": [
+      "한계효용 체감의 법칙",
+      "수요의 법칙",
+      "세이의 법칙",
+      "엥겔의 법칙"
+    ],
+    "answerIndex": 0,
+    "explanation": "소비량이 늘면 전체 만족감인 총효용은 커지지만, 새로 더한 한 단위가 주는 만족감은 작아진다는 뜻입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "경제"
+    ]
+  },
+  {
+    "id": "general-261",
+    "category": "general",
+    "question": "소재 가치가 다른 두 화폐가 같은 액면 가치로 함께 쓰이면 좋은 화폐는 사라지고 나쁜 화폐만 돈다는 법칙은?",
+    "choices": [
+      "그레셤의 법칙",
+      "세이의 법칙",
+      "엥겔의 법칙",
+      "파킨슨의 법칙"
+    ],
+    "answerIndex": 0,
+    "explanation": "‘악화가 양화를 구축한다’는 말로 알려져 있으며, 좋은 화폐는 사람들이 쌓아 두고 내놓지 않기 때문에 일어납니다. 영국의 토머스 그레셤의 이름에서 왔습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "경제",
+      "금융"
+    ]
+  },
+  {
+    "id": "general-262",
+    "category": "general",
+    "question": "판매자가 구매자보다 상품 품질을 훨씬 잘 알아 결국 품질 낮은 상품만 남게 되는 시장을 이르는 말은?",
+    "choices": [
+      "피치시장",
+      "레몬시장",
+      "블루오션",
+      "틈새시장"
+    ],
+    "answerIndex": 1,
+    "explanation": "중고차 시장이 대표적인 예이며, 조지 애컬로프는 1970년 이를 분석한 논문 등 정보 비대칭 연구로 2001년 노벨 경제학상을 함께 받았습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "경제"
+    ]
+  },
+  {
+    "id": "general-263",
+    "category": "general",
+    "question": "실업률과 물가상승률 사이의 상충 관계를 나타낸 곡선은?",
+    "choices": [
+      "로렌츠 곡선",
+      "무차별 곡선",
+      "필립스 곡선",
+      "수요 곡선"
+    ],
+    "answerIndex": 2,
+    "explanation": "1958년 뉴질랜드 출신 경제학자 필립스가 영국 통계를 분석한 데서 비롯한 곡선으로, 실업률이 낮으면 물가상승률이 높아지는 관계를 보여 줍니다.",
+    "difficulty": "hard",
+    "tags": [
+      "경제",
+      "지표"
+    ]
+  },
+  {
+    "id": "general-264",
+    "category": "general",
+    "question": "세율이 일정 수준을 넘으면 오히려 세수가 줄어든다는, 세율과 조세 수입의 관계를 나타낸 곡선은?",
+    "choices": [
+      "래퍼 곡선",
+      "J 곡선",
+      "엥겔 곡선",
+      "로렌츠 곡선"
+    ],
+    "answerIndex": 0,
+    "explanation": "미국 경제학자 래퍼가 제시한 곡선으로, 미국 레이건 정부의 감세 정책을 뒷받침하는 이론적 근거로 쓰였습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "세금",
+      "경제"
+    ]
+  },
+  {
+    "id": "general-265",
+    "category": "general",
+    "question": "모든 상품을 더 싸게 만드는 나라라도 상대적으로 더 효율적인 상품에 특화해 교역하면 양쪽 모두 이득이라는 비교우위론을 내놓은 경제학자는?",
+    "choices": [
+      "토머스 맬서스",
+      "존 메이너드 케인스",
+      "앨프리드 마셜",
+      "데이비드 리카도"
+    ],
+    "answerIndex": 3,
+    "explanation": "이 이론은 자유무역이 교역하는 나라 모두에게 유리하다는 주장의 이론적 기반이 되었습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "경제"
+    ]
+  },
+  {
+    "id": "general-266",
+    "category": "general",
+    "question": "다음 가운데 대한민국 헌법이 임기를 4년으로 정한 자리는?",
+    "choices": [
+      "대통령",
+      "국회의원",
+      "대법관",
+      "헌법재판소 재판관"
+    ],
+    "answerIndex": 1,
+    "explanation": "헌법 제42조에 정해진 임기이며, 대통령은 5년, 대법관과 헌법재판소 재판관은 6년입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "정치",
+      "법",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-267",
+    "category": "general",
+    "question": "다음 가운데 대한민국 헌법이 국민의 의무로 정하지 않은 것은?",
+    "choices": [
+      "납세의 의무",
+      "국방의 의무",
+      "투표의 의무",
+      "근로의 의무"
+    ],
+    "answerIndex": 2,
+    "explanation": "헌법은 납세·국방·근로와 자녀에게 교육을 받게 할 의무를 국민의 의무로 두고, 선거는 제24조에서 국민의 권리(선거권)로 정합니다.",
+    "difficulty": "easy",
+    "tags": [
+      "법",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-268",
+    "category": "general",
+    "question": "대한민국에서 국무회의의 의장을 맡는 사람은?",
+    "choices": [
+      "국무총리",
+      "국회의장",
+      "대법원장",
+      "대통령"
+    ],
+    "answerIndex": 3,
+    "explanation": "국무회의는 정부의 중요한 정책을 심의하는 기관이며, 국무총리는 부의장이 됩니다(헌법 제88조).",
+    "difficulty": "easy",
+    "tags": [
+      "정치",
+      "제도",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-269",
+    "category": "general",
+    "question": "지방자치단체가 법령의 범위 안에서 지방의회의 의결을 거쳐 만드는 자치 법규는?",
+    "choices": [
+      "조례",
+      "시행령",
+      "훈령",
+      "판례"
+    ],
+    "answerIndex": 0,
+    "explanation": "헌법 제117조가 지방자치단체에 자치에 관한 규정을 만들 권한을 주며, 이 법규는 그 지방자치단체의 구역 안에서만 효력을 가집니다.",
+    "difficulty": "easy",
+    "tags": [
+      "법",
+      "제도",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-270",
+    "category": "general",
+    "question": "각 정당이 얻은 표의 비율에 따라 의석을 나누어 주는 선거 제도는?",
+    "choices": [
+      "다수대표제",
+      "결선투표제",
+      "간접선거제",
+      "비례대표제"
+    ],
+    "answerIndex": 3,
+    "explanation": "죽은 표(사표)를 줄이고 작은 정당에도 의회에 들어갈 기회를 준다는 장점이 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "정치",
+      "제도"
+    ]
+  },
+  {
+    "id": "general-271",
+    "category": "general",
+    "question": "국민이 국가기관에 문서로 바라는 바를 요청할 수 있는 헌법상의 권리는?",
+    "choices": [
+      "청원권",
+      "저항권",
+      "재판청구권",
+      "환경권"
+    ],
+    "answerIndex": 0,
+    "explanation": "헌법 제26조가 보장하는 권리이며, 국가는 이렇게 낸 요청을 심사할 의무를 집니다.",
+    "difficulty": "easy",
+    "tags": [
+      "법",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-272",
+    "category": "general",
+    "question": "근로자가 근로조건을 높이려고 갖는 헌법상의 근로3권에 들지 않는 것은?",
+    "choices": [
+      "단결권",
+      "단체교섭권",
+      "단체행동권",
+      "경영참가권"
+    ],
+    "answerIndex": 3,
+    "explanation": "헌법 제33조 제1항은 근로자에게 단결권·단체교섭권·단체행동권을 보장하며, 이를 묶어 근로3권(노동3권)이라 부릅니다.",
+    "difficulty": "easy",
+    "tags": [
+      "법",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-273",
+    "category": "general",
+    "question": "대한민국의 주권은 국민에게 있고 모든 권력은 국민으로부터 나온다는 헌법의 기본 원리는?",
+    "choices": [
+      "법치주의",
+      "국민주권주의",
+      "입헌주의",
+      "평화통일주의"
+    ],
+    "answerIndex": 1,
+    "explanation": "헌법 제1조 제2항에 담긴 원리로, 국민은 선거로 대표를 뽑거나 국민투표에 참여하는 방식으로 이 권력을 행사합니다.",
+    "difficulty": "easy",
+    "tags": [
+      "법",
+      "정치",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-274",
+    "category": "general",
+    "question": "대한민국 대통령이 궐위되거나 사고로 직무를 수행할 수 없을 때 가장 먼저 그 권한을 대행하는 사람은?",
+    "choices": [
+      "국무총리",
+      "국회의장",
+      "대법원장",
+      "헌법재판소장"
+    ],
+    "answerIndex": 0,
+    "explanation": "헌법 제71조가 정한 순서이며, 그다음은 법률이 정한 국무위원의 순서로 권한을 대행합니다.",
+    "difficulty": "easy",
+    "tags": [
+      "정치",
+      "법",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-275",
+    "category": "general",
+    "question": "선거권·공무담임권·국민투표권처럼 국민이 나라의 정치에 직접 또는 간접으로 참여하는 권리를 묶어 이르는 말은?",
+    "choices": [
+      "자유권",
+      "사회권",
+      "참정권",
+      "청구권"
+    ],
+    "answerIndex": 2,
+    "explanation": "헌법은 제24조에 선거권, 제25조에 공무담임권, 제72조와 제130조에 국민투표권을 두어 이 권리를 보장합니다.",
+    "difficulty": "easy",
+    "tags": [
+      "법",
+      "정치"
+    ]
+  },
+  {
+    "id": "general-276",
+    "category": "general",
+    "question": "대한민국 헌법상 대통령으로 선거될 수 있으려면 선거일 현재 몇 세에 이르러야 하는가?",
+    "choices": [
+      "25세",
+      "30세",
+      "35세",
+      "40세"
+    ],
+    "answerIndex": 3,
+    "explanation": "헌법 제67조는 국회의원의 피선거권이 있으면서 선거일 현재 그 나이에 이른 사람만 대통령으로 선거될 수 있다고 정합니다.",
+    "difficulty": "normal",
+    "tags": [
+      "정치",
+      "법",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-277",
+    "category": "general",
+    "question": "대한민국 헌법에 따른 대법원장의 임기는?",
+    "choices": [
+      "4년",
+      "5년",
+      "6년",
+      "10년"
+    ],
+    "answerIndex": 2,
+    "explanation": "대법원장은 국회의 동의를 얻어 대통령이 임명하며, 헌법 제105조에 따라 중임할 수 없습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "법",
+      "제도",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-278",
+    "category": "general",
+    "question": "국회의원이 국회에서 직무상 한 발언과 표결에 대해 국회 밖에서 책임을 지지 않는 특권은?",
+    "choices": [
+      "불체포특권",
+      "면책특권",
+      "불소추특권",
+      "치외법권"
+    ],
+    "answerIndex": 1,
+    "explanation": "헌법 제45조에 근거하며, 회기 중 국회의 동의 없이 체포되지 않는 제44조의 특권과 함께 국회의원의 대표적 특권으로 꼽힙니다.",
+    "difficulty": "normal",
+    "tags": [
+      "정치",
+      "법",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-279",
+    "category": "general",
+    "question": "자기 정당에 유리하도록 선거구를 바꾸는 일을 이르는 말은?",
+    "choices": [
+      "포퓰리즘",
+      "캐스팅보트",
+      "로그롤링",
+      "게리맨더링"
+    ],
+    "answerIndex": 3,
+    "explanation": "1812년 미국 매사추세츠 주지사 게리 때 고친 선거구 모양이 도롱뇽(샐러맨더)을 닮았다며 반대당이 ‘게리맨더’라고 야유한 데서 나온 말입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "정치",
+      "제도"
+    ]
+  },
+  {
+    "id": "general-280",
+    "category": "general",
+    "question": "국회의원이 본회의 안건에 대해 시간 제한을 받지 않고 하는 토론, 이른바 '필리버스터'를 국회법에서 부르는 이름은?",
+    "choices": [
+      "무제한토론",
+      "긴급현안질문",
+      "대정부질문",
+      "교차토론"
+    ],
+    "answerIndex": 0,
+    "explanation": "국회법 제106조의2에 따라 재적의원 3분의 1 이상이 서명한 요구서를 국회의장에게 내야 시작할 수 있습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "정치",
+      "제도",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-281",
+    "category": "general",
+    "question": "판결이 확정된 사건은 다시 공소를 제기할 수 없고 같은 범죄로 거듭 처벌하지 않는다는 원칙은?",
+    "choices": [
+      "무죄추정의 원칙",
+      "불고불리의 원칙",
+      "죄형법정주의",
+      "일사부재리의 원칙"
+    ],
+    "answerIndex": 3,
+    "explanation": "헌법 제13조 제1항이 '동일한 범죄에 대하여 거듭 처벌받지 아니한다'고 정해 이 원칙을 명문화하고 있습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "법"
+    ]
+  },
+  {
+    "id": "general-282",
+    "category": "general",
+    "question": "북대서양조약기구(NATO)의 본부가 있는 도시는?",
+    "choices": [
+      "브뤼셀",
+      "제네바",
+      "빈",
+      "스트라스부르"
+    ],
+    "answerIndex": 0,
+    "explanation": "벨기에에 자리한 동맹의 정치·행정 중심지로, 회원국들이 이곳에 대표부를 두고 늘 협의합니다.",
+    "difficulty": "normal",
+    "tags": [
+      "국제기구",
+      "국제"
+    ]
+  },
+  {
+    "id": "general-283",
+    "category": "general",
+    "question": "인천 송도에 본부를 두고 2013년 12월 문을 연, 개발도상국의 기후변화 대응을 돕는 국제기구는?",
+    "choices": [
+      "세계은행(WB)",
+      "아시아개발은행(ADB)",
+      "국제통화기금(IMF)",
+      "녹색기후기금(GCF)"
+    ],
+    "answerIndex": 3,
+    "explanation": "2010년 유엔기후변화협약(UNFCCC) 당사국총회의 결정으로 세워졌고, 여러 나라가 참여한 유치 경쟁 끝에 이사회가 송도를 본부 도시로 골랐습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "국제기구",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-284",
+    "category": "general",
+    "question": "주민이 투표로 임기 중인 지방자치단체장이나 지역구 지방의원을 물러나게 할 수 있는 제도는?",
+    "choices": [
+      "주민소환제",
+      "주민발안제",
+      "주민감사청구제",
+      "주민참여예산제"
+    ],
+    "answerIndex": 0,
+    "explanation": "지방자치법 제25조가 정한 주민의 권리이며, 비례대표 지방의원은 소환 대상에서 빠집니다.",
+    "difficulty": "normal",
+    "tags": [
+      "제도",
+      "정치",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-285",
+    "category": "general",
+    "question": "대한민국 헌법은 국회의원의 수를 법률로 정하되 몇 명 이상으로 하도록 정하는가?",
+    "choices": [
+      "100명",
+      "150명",
+      "200명",
+      "300명"
+    ],
+    "answerIndex": 2,
+    "explanation": "헌법 제41조는 하한만 두고, 구체적인 의원 수와 선거구·비례대표제에 관한 사항은 법률로 정하도록 했습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "정치",
+      "법",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-286",
+    "category": "general",
+    "question": "대한민국 국회가 대통령에 대한 탄핵소추를 의결하려면 필요한 찬성은?",
+    "choices": [
+      "재적의원 과반수",
+      "재적의원 3분의 2 이상",
+      "출석의원 과반수",
+      "출석의원 3분의 2 이상"
+    ],
+    "answerIndex": 1,
+    "explanation": "다른 공무원은 재적의원 과반수의 찬성으로 의결되지만, 대통령은 발의부터 재적의원 과반수가 필요하고 의결 기준도 더 높습니다(헌법 제65조).",
+    "difficulty": "hard",
+    "tags": [
+      "정치",
+      "법",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-287",
+    "category": "general",
+    "question": "대한민국 헌법재판소가 법률의 위헌결정이나 탄핵 결정을 할 때 필요한 정족수는?",
+    "choices": [
+      "재판관 5명 이상 찬성",
+      "재판관 6명 이상 찬성",
+      "재판관 7명 이상 찬성",
+      "재판관 전원 찬성"
+    ],
+    "answerIndex": 1,
+    "explanation": "헌법 제113조 제1항에 따라 정당해산 결정과 헌법소원 인용결정에도 같은 기준이 적용됩니다.",
+    "difficulty": "hard",
+    "tags": [
+      "법",
+      "제도",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-288",
+    "category": "general",
+    "question": "국회법에 따르면 국회에서 하나의 교섭단체가 되려면 정당의 소속 의원이 몇 명 이상이어야 하는가?",
+    "choices": [
+      "10명",
+      "15명",
+      "20명",
+      "30명"
+    ],
+    "answerIndex": 2,
+    "explanation": "국회법 제33조의 기준으로, 다른 교섭단체에 속하지 않은 의원들도 그 수 이상 모이면 따로 교섭단체를 꾸릴 수 있습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "정치",
+      "제도",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-289",
+    "category": "general",
+    "question": "지방자치법에 따르면 지방자치단체의 장은 몇 기까지 계속 재임할 수 있는가?",
+    "choices": [
+      "2기",
+      "3기",
+      "4기",
+      "제한 없음"
+    ],
+    "answerIndex": 1,
+    "explanation": "지방자치법 제108조는 지방자치단체장의 임기를 4년으로 하고 계속 재임에 이 한도를 두었습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "제도",
+      "법",
+      "한국"
+    ]
+  },
+  {
+    "id": "general-290",
+    "category": "general",
+    "question": "1945년 국제연합(UN) 헌장을 채택하고 서명한 회의가 열린 미국 도시는?",
+    "choices": [
+      "워싱턴",
+      "뉴욕",
+      "샌프란시스코",
+      "보스턴"
+    ],
+    "answerIndex": 2,
+    "explanation": "이 도시에서 열린 국제기구에 관한 연합국 회의에서 헌장이 채택되었고, 회의를 마치며 각국 대표가 서명했습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "국제기구",
+      "국제"
+    ]
+  },
+  {
+    "id": "general-291",
+    "category": "general",
+    "question": "1896년에 제1회 근대 올림픽이 열린 도시는?",
+    "choices": [
+      "파리",
+      "아테네",
+      "런던",
+      "스톡홀름"
+    ],
+    "answerIndex": 1,
+    "explanation": "고대 올림피아 제전을 되살리자는 쿠베르탱의 제안에 따라 그리스의 수도에서 첫 대회가 열렸습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "올림픽",
+      "스포츠"
+    ]
+  },
+  {
+    "id": "general-292",
+    "category": "general",
+    "question": "정식 바둑판에는 가로와 세로로 각각 몇 줄이 그어져 있는가?",
+    "choices": [
+      "15줄",
+      "17줄",
+      "19줄",
+      "21줄"
+    ],
+    "answerIndex": 2,
+    "explanation": "가로줄과 세로줄이 엇갈려 생기는 361개의 교차점 위에 흑돌과 백돌을 놓으며 겨룹니다.",
+    "difficulty": "easy",
+    "tags": [
+      "스포츠",
+      "생활"
+    ]
+  },
+  {
+    "id": "general-293",
+    "category": "general",
+    "question": "무를 작고 네모나게 썰어 소금에 절인 뒤 고춧가루 양념에 버무려 담근 김치는?",
+    "choices": [
+      "깍두기",
+      "나박김치",
+      "동치미",
+      "총각김치"
+    ],
+    "answerIndex": 0,
+    "explanation": "배추가 아니라 무를 주재료로 하며, 썬 무 조각이 작고 모가 난 것이 특징입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "음식",
+      "생활"
+    ]
+  },
+  {
+    "id": "general-294",
+    "category": "general",
+    "question": "배드민턴에서 라켓으로 치고받는, 둥근 코르크에 깃털을 꽂아 만든 공은?",
+    "choices": [
+      "퍽",
+      "스펀지볼",
+      "테니스공",
+      "셔틀콕"
+    ],
+    "answerIndex": 3,
+    "explanation": "네트를 사이에 두고 라켓으로 이 공을 서로 치고받아 겨루는 경기가 배드민턴입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "스포츠"
+    ]
+  },
+  {
+    "id": "general-295",
+    "category": "general",
+    "question": "한 선수가 수영·사이클·달리기를 쉬지 않고 차례로 이어서 겨루는 경기는?",
+    "choices": [
+      "바이애슬론",
+      "근대 5종 경기",
+      "트라이애슬론",
+      "펜타슬론"
+    ],
+    "answerIndex": 2,
+    "explanation": "우리말로 철인 3종 경기라고도 하며, 2000년 시드니 대회부터 올림픽 정식 종목이 되었습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "스포츠",
+      "올림픽"
+    ]
+  },
+  {
+    "id": "general-296",
+    "category": "general",
+    "question": "혈액 속에서 산소를 나르는 헤모글로빈을 만드는 데 꼭 필요해, 모자라면 빈혈이 생기기 쉬운 무기질은?",
+    "choices": [
+      "칼륨",
+      "철",
+      "나트륨",
+      "아연"
+    ],
+    "answerIndex": 1,
+    "explanation": "오랫동안 모자라면 적혈구가 몸 곳곳에 산소를 충분히 나르지 못하는 철결핍빈혈로 이어질 수 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "건강"
+    ]
+  },
+  {
+    "id": "general-297",
+    "category": "general",
+    "question": "건물에 불이 나 아래층으로 대피할 때 이용하면 안 되는 것은?",
+    "choices": [
+      "비상계단",
+      "피난 사다리",
+      "옥외 비상구",
+      "엘리베이터"
+    ],
+    "answerIndex": 3,
+    "explanation": "대피할 때는 계단을 이용하고, 연기를 들이마시지 않도록 자세를 낮추어 움직입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "안전"
+    ]
+  },
+  {
+    "id": "general-298",
+    "category": "general",
+    "question": "엿기름을 우린 물에 밥을 넣고 삭혀 단맛을 낸 우리 전통 음료는?",
+    "choices": [
+      "식혜",
+      "화채",
+      "오미자차",
+      "미숫가루"
+    ],
+    "answerIndex": 0,
+    "explanation": "삭은 밥알이 동동 떠오르면 끓여서 차게 식힌 뒤 밥알을 띄워 마십니다.",
+    "difficulty": "easy",
+    "tags": [
+      "음식",
+      "생활"
+    ]
+  },
+  {
+    "id": "general-299",
+    "category": "general",
+    "question": "어린 닭의 배 속에 인삼·대추·찹쌀 등을 넣고 푹 고아 만드는 보양 음식은?",
+    "choices": [
+      "닭개장",
+      "삼계탕",
+      "닭볶음탕",
+      "닭칼국수"
+    ],
+    "answerIndex": 1,
+    "explanation": "여름철 기운을 돋우는 음식으로, 초복·중복·말복 같은 복날에 즐겨 먹습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "음식",
+      "생활"
+    ]
+  },
+  {
+    "id": "general-300",
+    "category": "general",
+    "question": "뼈에 쌓이는 무기질의 재료가 되어 뼈를 튼튼하게 하며, 우유 같은 유제품에 많이 든 영양소는?",
+    "choices": [
+      "나트륨",
+      "칼륨",
+      "칼슘",
+      "아연"
+    ],
+    "answerIndex": 2,
+    "explanation": "뼈를 만들고 유지하는 데 꼭 필요하며, 오랫동안 모자라면 골다공증이 생기기 쉽습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "건강",
+      "음식"
+    ]
+  },
+  {
+    "id": "general-301",
+    "category": "general",
+    "question": "생강과 계피를 달인 물에 꿀이나 설탕을 타고 곶감과 잣을 띄워 마시는 우리 전통 음료는?",
+    "choices": [
+      "화채",
+      "유자차",
+      "미숫가루",
+      "수정과"
+    ],
+    "answerIndex": 3,
+    "explanation": "생강과 계피의 맵고 향긋한 맛이 우러난 물을 차게 식혀 곶감의 단맛과 함께 즐깁니다.",
+    "difficulty": "normal",
+    "tags": [
+      "음식",
+      "생활"
+    ]
+  },
+  {
+    "id": "general-302",
+    "category": "general",
+    "question": "맨살이 햇빛을 받으면 피부에서 만들어지며, 모자라면 뼈가 약해질 수 있는 비타민은?",
+    "choices": [
+      "비타민 A",
+      "비타민 C",
+      "비타민 D",
+      "비타민 K"
+    ],
+    "answerIndex": 2,
+    "explanation": "장에서 칼슘이 잘 흡수되도록 도와 뼈를 건강하게 지키는 데 중요한 역할을 합니다.",
+    "difficulty": "normal",
+    "tags": [
+      "건강",
+      "과학상식"
+    ]
+  },
+  {
+    "id": "general-303",
+    "category": "general",
+    "question": "성인에게 심폐소생술을 할 때 가슴 압박은 1분에 몇 번 정도의 빠르기로 하도록 권고하는가?",
+    "choices": [
+      "100~120회",
+      "60~80회",
+      "40~60회",
+      "150~180회"
+    ],
+    "answerIndex": 0,
+    "explanation": "한 손바닥 위에 다른 손을 포개어 가슴 한가운데를 약 5센티미터 깊이로 누르는 동작을 되풀이합니다.",
+    "difficulty": "normal",
+    "tags": [
+      "건강",
+      "안전"
+    ]
+  },
+  {
+    "id": "general-304",
+    "category": "general",
+    "question": "1930년에 제1회 국제축구연맹(FIFA) 월드컵이 열린 나라는?",
+    "choices": [
+      "브라질",
+      "이탈리아",
+      "잉글랜드",
+      "우루과이"
+    ],
+    "answerIndex": 3,
+    "explanation": "개최국이 몬테비데오에서 열린 결승에서 아르헨티나를 4 대 2로 꺾고 첫 우승을 차지했습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "축구",
+      "스포츠"
+    ]
+  },
+  {
+    "id": "general-305",
+    "category": "general",
+    "question": "싹이 난 부분이나 초록색으로 변한 부분에 많아, 감자를 먹기 전에 도려내야 하는 독성 물질은?",
+    "choices": [
+      "솔라닌",
+      "아플라톡신",
+      "히스타민",
+      "니코틴"
+    ],
+    "answerIndex": 0,
+    "explanation": "감자 식물 곳곳에 들어 있지만 특히 새싹과 초록빛을 띠는 곳에 몰려 있어, 이런 부분을 잘라 내야 안전합니다.",
+    "difficulty": "normal",
+    "tags": [
+      "음식",
+      "건강",
+      "안전"
+    ]
+  },
+  {
+    "id": "general-306",
+    "category": "general",
+    "question": "몸의 중심 체온이 섭씨 몇 도 아래로 떨어진 상태를 저체온증이라고 하는가?",
+    "choices": [
+      "37℃",
+      "35℃",
+      "33℃",
+      "30℃"
+    ],
+    "answerIndex": 1,
+    "explanation": "몸이 정상 체온을 유지하지 못해 체온이 위험할 만큼 낮아진 상태를 가리킵니다.",
+    "difficulty": "normal",
+    "tags": [
+      "건강",
+      "안전"
+    ]
+  },
+  {
+    "id": "general-307",
+    "category": "general",
+    "question": "온열질환 가운데 체온을 조절하는 기능이 망가져 체온이 40℃ 넘게 오르고 의식이 흐려지는 것은?",
+    "choices": [
+      "열경련",
+      "열탈진",
+      "열실신",
+      "열사병"
+    ],
+    "answerIndex": 3,
+    "explanation": "땀이 멎어 피부가 뜨겁고 마를 수 있으며, 목숨을 위협하는 응급 상황이라 곧바로 119에 알려야 합니다.",
+    "difficulty": "normal",
+    "tags": [
+      "건강",
+      "안전"
+    ]
+  },
+  {
+    "id": "general-308",
+    "category": "general",
+    "question": "1891년 미국 매사추세츠주 스프링필드에서 농구를 고안한 사람은?",
+    "choices": [
+      "제임스 네이스미스",
+      "윌리엄 모건",
+      "피에르 드 쿠베르탱",
+      "에브너 더블데이"
+    ],
+    "answerIndex": 0,
+    "explanation": "그가 경기의 기본 규칙을 직접 써서 새로운 구기 경기를 내놓았습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "스포츠"
+    ]
+  },
+  {
+    "id": "general-309",
+    "category": "general",
+    "question": "장기를 두는 장기판에 그어진 줄의 수로 옳은 것은?",
+    "choices": [
+      "가로 8줄, 세로 8줄",
+      "가로 10줄, 세로 9줄",
+      "가로 12줄, 세로 11줄",
+      "가로 19줄, 세로 19줄"
+    ],
+    "answerIndex": 1,
+    "explanation": "가로세로 19줄씩인 바둑판보다 줄이 적으며, 이 판 위에 두 사람이 말을 벌여 놓고 겨룹니다.",
+    "difficulty": "normal",
+    "tags": [
+      "스포츠",
+      "생활"
+    ]
+  },
+  {
+    "id": "general-310",
+    "category": "general",
+    "question": "탄수화물과 단백질은 1그램에 약 4킬로칼로리의 열량을 내는데, 지방은 1그램에 약 몇 킬로칼로리를 내는가?",
+    "choices": [
+      "5킬로칼로리",
+      "7킬로칼로리",
+      "9킬로칼로리",
+      "12킬로칼로리"
+    ],
+    "answerIndex": 2,
+    "explanation": "같은 무게라면 탄수화물이나 단백질보다 두 배 넘게 많은 열량을 내는 셈입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "건강",
+      "음식"
+    ]
+  },
+  {
+    "id": "general-311",
+    "category": "general",
+    "question": "샤모니에서 1924년에 첫 동계 올림픽을 개최한 나라는?",
+    "choices": [
+      "스위스",
+      "노르웨이",
+      "오스트리아",
+      "프랑스"
+    ],
+    "answerIndex": 3,
+    "explanation": "이 대회부터 겨울 종목이 하계 대회에서 떨어져 나와 따로 독립된 올림픽으로 치러지게 되었습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "올림픽",
+      "스포츠"
+    ]
+  },
+  {
+    "id": "general-312",
+    "category": "general",
+    "question": "그리스에서 채화한 성화를 주자들이 이어 달려 개최지까지 옮기는 성화 봉송이 처음 시작된 올림픽은?",
+    "choices": [
+      "1928년 암스테르담 대회",
+      "1932년 로스앤젤레스 대회",
+      "1936년 베를린 대회",
+      "1948년 런던 대회"
+    ],
+    "answerIndex": 2,
+    "explanation": "그리스의 신전에서 불을 붙여 개회식장의 성화대까지 옮겨 오는 의식이 이 대회에서 처음 열려 이후 올림픽의 전통이 되었습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "올림픽",
+      "스포츠"
+    ]
+  },
+  {
+    "id": "general-313",
+    "category": "general",
+    "question": "1948년 영국 스토크맨더빌 병원에서 척수 장애인 체육 대회를 열어 패럴림픽의 출발점을 만든 의사는?",
+    "choices": [
+      "루트비히 구트만",
+      "피에르 드 쿠베르탱",
+      "카를 디엠",
+      "에이버리 브런디지"
+    ],
+    "answerIndex": 0,
+    "explanation": "이 대회가 국제 대회로 커지면서 오늘날 장애인 올림픽인 패럴림픽으로 발전했습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "올림픽",
+      "스포츠"
+    ]
+  },
+  {
+    "id": "general-314",
+    "category": "general",
+    "question": "일본의 전통 무술인 유술을 체계화해 1882년 유도를 창시한 사람은?",
+    "choices": [
+      "후나코시 기친",
+      "가노 지고로",
+      "우에시바 모리헤이",
+      "미야모토 무사시"
+    ],
+    "answerIndex": 1,
+    "explanation": "그가 정리한 유도는 1964년 도쿄 올림픽에서 처음으로 올림픽 종목이 되었습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "스포츠",
+      "올림픽"
+    ]
+  },
+  {
+    "id": "general-315",
+    "category": "general",
+    "question": "복어의 알·간·껍질 같은 부위에 들어 있는 강한 독소는?",
+    "choices": [
+      "시구아톡신",
+      "히스타민",
+      "보툴리눔 독소",
+      "테트로도톡신"
+    ],
+    "answerIndex": 3,
+    "explanation": "특히 난소와 간에 많이 몰려 있는 매우 강한 독이어서, 복어는 반드시 이런 부위를 떼어 낸 뒤 먹어야 합니다.",
+    "difficulty": "hard",
+    "tags": [
+      "음식",
+      "안전"
+    ]
+  },
+  {
+    "id": "general-316",
+    "category": "general",
+    "question": "'시험을 망쳤는데 이제 ___?'처럼 걱정할 때 쓰는 말의 바른 표기는?",
+    "choices": [
+      "어떡해",
+      "어떻해",
+      "어떡케",
+      "어떻케"
+    ],
+    "answerIndex": 0,
+    "explanation": "'어떠하게 하다'가 줄어든 말인 '어떡하다'를 활용한 꼴이므로 '어떡해'로 적습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "언어",
+      "맞춤법"
+    ]
+  },
+  {
+    "id": "general-317",
+    "category": "general",
+    "question": "한 가지 일을 해서 동시에 두 가지 이득을 봄을 이르는 사자성어는?",
+    "choices": [
+      "일편단심",
+      "일취월장",
+      "일석이조",
+      "일장춘몽"
+    ],
+    "answerIndex": 2,
+    "explanation": "돌 하나로 새 두 마리를 잡는다는 뜻의 한자어(一石二鳥)에서 나온 말입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "언어",
+      "사자성어"
+    ]
+  },
+  {
+    "id": "general-318",
+    "category": "general",
+    "question": "사이버 공간에서 활동하는 사람을 가리키는 '네티즌'과 같은 뜻으로 쓰는 우리말은?",
+    "choices": [
+      "누리꾼",
+      "지킴이",
+      "도우미",
+      "길잡이"
+    ],
+    "answerIndex": 0,
+    "explanation": "통신망으로 연결된 가상 공간의 구성원을 뜻하며, 국어사전에 '네티즌'과 같은 뜻의 말로 올라 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "언어",
+      "생활"
+    ]
+  },
+  {
+    "id": "general-319",
+    "category": "general",
+    "question": "디지털 화면이나 이미지를 이루는 작은 점 하나하나를 가리키는 말은?",
+    "choices": [
+      "바이트",
+      "프레임",
+      "비트",
+      "픽셀"
+    ],
+    "answerIndex": 3,
+    "explanation": "화면은 이런 작은 점들이 행과 열로 늘어서 이루어지며, 점마다 색이나 밝기를 따로 줄 수 있습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "정보기술",
+      "생활"
+    ]
+  },
+  {
+    "id": "general-320",
+    "category": "general",
+    "question": "컴퓨터에서 프로그램의 연산을 수행하고 시스템 전체의 작동을 통제하는 핵심 장치는?",
+    "choices": [
+      "그래픽 처리 장치",
+      "중앙 처리 장치",
+      "주기억 장치",
+      "보조 기억 장치"
+    ],
+    "answerIndex": 1,
+    "explanation": "컴퓨터의 두뇌에 해당하는 장치로, 영어 이름의 머리글자를 따서 CPU라고도 부릅니다.",
+    "difficulty": "easy",
+    "tags": [
+      "정보기술"
+    ]
+  },
+  {
+    "id": "general-321",
+    "category": "general",
+    "question": "컴퓨터의 파일을 암호화해 쓰지 못하게 한 뒤, 풀어 주는 대가로 돈을 요구하는 악성 프로그램은?",
+    "choices": [
+      "스파이웨어",
+      "애드웨어",
+      "랜섬웨어",
+      "셰어웨어"
+    ],
+    "answerIndex": 2,
+    "explanation": "이름의 '랜섬(ransom)'은 몸값이라는 뜻으로, 공격자가 파일을 볼모로 잡고 금전을 요구하는 데서 왔습니다.",
+    "difficulty": "easy",
+    "tags": [
+      "정보기술",
+      "보안"
+    ]
+  },
+  {
+    "id": "general-322",
+    "category": "general",
+    "question": "정해진 보안 정책에 따라 네트워크 사이를 오가는 통신을 허용하거나 막는 장치나 프로그램은?",
+    "choices": [
+      "방화벽",
+      "백신",
+      "브라우저",
+      "드라이버"
+    ],
+    "answerIndex": 0,
+    "explanation": "허가되지 않은 접근을 막아 내부 네트워크를 보호하며, 불길을 막는 건물의 방화벽과 같은 말을 씁니다.",
+    "difficulty": "easy",
+    "tags": [
+      "정보기술",
+      "보안"
+    ]
+  },
+  {
+    "id": "general-323",
+    "category": "general",
+    "question": "국제단위계(SI) 접두어 '메가(M)'는 기본 단위의 몇 배를 나타내는가?",
+    "choices": [
+      "1천 배",
+      "10억 배",
+      "1조 배",
+      "100만 배"
+    ],
+    "answerIndex": 3,
+    "explanation": "10의 6제곱을 뜻하며, 같은 체계에서 '킬로(k)'는 1천 배, '기가(G)'는 10억 배를 나타냅니다.",
+    "difficulty": "easy",
+    "tags": [
+      "단위",
+      "숫자"
+    ]
+  },
+  {
+    "id": "general-324",
+    "category": "general",
+    "question": "나무를 많이 심고 아껴 가꾸도록 권장하려고 정한 우리나라의 식목일은 몇 월 며칠인가?",
+    "choices": [
+      "3월 21일",
+      "4월 5일",
+      "5월 15일",
+      "6월 5일"
+    ],
+    "answerIndex": 1,
+    "explanation": "나무 심기를 통해 나무를 아끼는 마음을 북돋우려고 정한 기념일로, 해마다 같은 날짜에 돌아옵니다.",
+    "difficulty": "easy",
+    "tags": [
+      "기념일",
+      "달력"
+    ]
+  },
+  {
+    "id": "general-325",
+    "category": "general",
+    "question": "24절기 가운데 겨울잠을 자던 개구리 같은 동물이 깨어나 꿈틀거리기 시작한다고 하는 절기는?",
+    "choices": [
+      "청명",
+      "곡우",
+      "경칩",
+      "입하"
+    ],
+    "answerIndex": 2,
+    "explanation": "우수와 춘분 사이에 드는 봄 절기로, 양력으로 3월 5일 무렵입니다.",
+    "difficulty": "easy",
+    "tags": [
+      "달력",
+      "생활"
+    ]
+  },
+  {
+    "id": "general-326",
+    "category": "general",
+    "question": "'때나 먼지가 없이 말끔하게'라는 뜻의 부사를 바르게 적은 것은?",
+    "choices": [
+      "깨끗히",
+      "깨끗이",
+      "깨끄시",
+      "깨끗시"
+    ],
+    "answerIndex": 1,
+    "explanation": "흔히 '깨끗히'로 잘못 적지만 이는 비표준어이고, 국어사전에는 '깨끗이'가 바른 표기로 올라 있습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "언어",
+      "맞춤법"
+    ]
+  },
+  {
+    "id": "general-327",
+    "category": "general",
+    "question": "영어 message를 외래어 표기법에 맞게 적은 것은?",
+    "choices": [
+      "메세지",
+      "멧세지",
+      "메씨지",
+      "메시지"
+    ],
+    "answerIndex": 3,
+    "explanation": "일상에서 '메세지'로 적는 일이 많지만 이는 비표준어이며, 사전의 표준 표기는 '메시지'입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "언어",
+      "맞춤법"
+    ]
+  },
+  {
+    "id": "general-328",
+    "category": "general",
+    "question": "카카오나무 열매의 씨를 볶아 만든 가루에 우유·설탕 따위를 섞어 만든 과자의 바른 표기는?",
+    "choices": [
+      "초콜릿",
+      "초콜렛",
+      "쵸콜릿",
+      "쵸콜렛"
+    ],
+    "answerIndex": 0,
+    "explanation": "영어 chocolate을 적은 외래어로, 흔히 쓰는 '초콜렛'은 비표준어입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "언어",
+      "맞춤법"
+    ]
+  },
+  {
+    "id": "general-329",
+    "category": "general",
+    "question": "짙은 안개 속에 있다는 뜻으로, 무슨 일에 대하여 갈피를 잡을 수 없음을 이르는 사자성어는?",
+    "choices": [
+      "사면초가",
+      "우왕좌왕",
+      "오리무중",
+      "아비규환"
+    ],
+    "answerIndex": 2,
+    "explanation": "'오 리(五里)나 되는 안개 속'이라는 뜻의 한자어(五里霧中)에서 나온 말입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "언어",
+      "사자성어"
+    ]
+  },
+  {
+    "id": "general-330",
+    "category": "general",
+    "question": "죽은 뒤에라도 은혜를 잊지 않고 갚음을 이르는 사자성어는?",
+    "choices": [
+      "토사구팽",
+      "결초보은",
+      "배은망덕",
+      "감탄고토"
+    ],
+    "answerIndex": 1,
+    "explanation": "'풀을 묶어서 은혜에 보답한다'는 뜻의 한자어(結草報恩)에서 나온 말입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "언어",
+      "사자성어"
+    ]
+  },
+  {
+    "id": "general-331",
+    "category": "general",
+    "question": "길이 1나노미터(nm)는 1미터의 얼마인가?",
+    "choices": [
+      "1천분의 1",
+      "100만분의 1",
+      "1조분의 1",
+      "10억분의 1"
+    ],
+    "answerIndex": 3,
+    "explanation": "SI 접두어 '나노(n)'는 10의 -9제곱을 뜻하며, 100만분의 1을 나타내는 '마이크로(µ)'보다 다시 1천 배 작습니다.",
+    "difficulty": "normal",
+    "tags": [
+      "단위",
+      "숫자"
+    ]
+  },
+  {
+    "id": "general-332",
+    "category": "general",
+    "question": "늦여름 더위가 물러간다는 때로, 24절기에서 입추와 백로 사이에 드는 절기는?",
+    "choices": [
+      "처서",
+      "소서",
+      "대서",
+      "상강"
+    ],
+    "answerIndex": 0,
+    "explanation": "양력으로 8월 23일 무렵이며, 이때부터 따가운 햇볕이 누그러지고 선선한 기운이 돕니다.",
+    "difficulty": "normal",
+    "tags": [
+      "달력",
+      "생활"
+    ]
+  },
+  {
+    "id": "general-333",
+    "category": "general",
+    "question": "6·25 전쟁 중 국군이 38선을 돌파한 날을 기려 정한 우리나라 '국군의 날'은 언제인가?",
+    "choices": [
+      "6월 25일",
+      "9월 28일",
+      "10월 1일",
+      "10월 3일"
+    ],
+    "answerIndex": 2,
+    "explanation": "1950년 이날의 38선 돌파를 기려 1956년에 기념일로 정했으며, 우리 군대의 창설과 발전을 기념하는 날입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "기념일",
+      "달력"
+    ]
+  },
+  {
+    "id": "general-334",
+    "category": "general",
+    "question": "기억된 내용을 읽을 수는 있지만 새로 기록하거나 바꿀 수는 없는 기억 장치는?",
+    "choices": [
+      "RAM",
+      "캐시",
+      "ROM",
+      "레지스터"
+    ],
+    "answerIndex": 2,
+    "explanation": "내용을 읽기만 할 수 있어, 읽고 쓰기가 모두 되는 RAM과 구별됩니다.",
+    "difficulty": "normal",
+    "tags": [
+      "정보기술"
+    ]
+  },
+  {
+    "id": "general-335",
+    "category": "general",
+    "question": "여러 대의 컴퓨터를 동원해 한 대상에 한꺼번에 트래픽을 퍼부어 서비스를 마비시키는 공격은?",
+    "choices": [
+      "피싱",
+      "디도스(DDoS)",
+      "스니핑",
+      "스푸핑"
+    ],
+    "answerIndex": 1,
+    "explanation": "'분산 서비스 거부' 공격의 줄임말로, 서비스 거부(DoS) 공격을 수많은 호스트가 함께 벌이는 방식입니다.",
+    "difficulty": "normal",
+    "tags": [
+      "정보기술",
+      "보안"
+    ]
+  },
+  {
+    "id": "general-336",
+    "category": "general",
+    "question": "다음 가운데 한글 맞춤법에 맞게 적은 낱말은?",
+    "choices": [
+      "합격율",
+      "성공율",
+      "출석율",
+      "실패율"
+    ],
+    "answerIndex": 3,
+    "explanation": "'률'은 모음이나 'ㄴ' 받침 뒤에서만 '율'로 적으므로, 받침이 'ㄱ'·'ㅇ'인 나머지는 '합격률·성공률·출석률'이 바릅니다.",
+    "difficulty": "hard",
+    "tags": [
+      "언어",
+      "맞춤법"
+    ]
+  },
+  {
+    "id": "general-337",
+    "category": "general",
+    "question": "2022년 국제도량형총회(CGPM)에서 새로 채택된 SI 접두어 가운데 10의 30제곱을 나타내는 것은?",
+    "choices": [
+      "quetta",
+      "ronna",
+      "yotta",
+      "zetta"
+    ],
+    "answerIndex": 0,
+    "explanation": "같은 해 10의 27제곱을 나타내는 ronna도 함께 더해졌으며, 그전까지 SI 접두어 가운데 가장 큰 것은 1991년에 채택된 yotta(10의 24제곱)였습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "단위",
+      "숫자"
+    ]
+  },
+  {
+    "id": "general-338",
+    "category": "general",
+    "question": "우리 명절인 한식은 어느 절기로부터 105일째 되는 날인가?",
+    "choices": [
+      "입춘",
+      "동지",
+      "춘분",
+      "하지"
+    ],
+    "answerIndex": 1,
+    "explanation": "이날 민간에서는 조상에게 제사를 지내는 풍습이 있습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "달력",
+      "생활"
+    ]
+  },
+  {
+    "id": "general-339",
+    "category": "general",
+    "question": "그레고리력의 윤년 규칙에 따르면 다음 가운데 윤년이 아닌 해는?",
+    "choices": [
+      "1600년",
+      "2000년",
+      "1900년",
+      "2024년"
+    ],
+    "answerIndex": 2,
+    "explanation": "4로 나누어떨어지는 해가 윤년이지만 100으로 나누어떨어지는 해는 400으로도 나누어떨어져야 윤년이므로, 1900년은 평년이고 1600년·2000년은 윤년입니다.",
+    "difficulty": "hard",
+    "tags": [
+      "달력",
+      "숫자"
+    ]
+  },
+  {
+    "id": "general-340",
+    "category": "general",
+    "question": "교황 그레고리우스 13세가 율리우스력을 고쳐 그레고리력을 처음 시행한 해는?",
+    "choices": [
+      "1492년",
+      "1648년",
+      "1752년",
+      "1582년"
+    ],
+    "answerIndex": 3,
+    "explanation": "율리우스력에서 춘분 날짜가 조금씩 어긋난 것을 바로잡으려고 고친 역법으로, 오늘날 세계 공용의 민간 달력이 되었습니다.",
+    "difficulty": "hard",
+    "tags": [
+      "달력"
+    ]
   }
 ]
