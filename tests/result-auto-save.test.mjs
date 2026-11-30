@@ -177,6 +177,9 @@ test('저장 문구는 순위가 이 브라우저 안의 순위임을 밝힌다 
   assert.equal(describeOutcome({ rank: 3, kept: true, stored: true }).tone, 'done');
   assert.equal(describeOutcome({ rank: 11, kept: false, stored: true }).tone, null);
   assert.equal(describeOutcome({ rank: 1, kept: false, stored: false }).tone, 'error');
+  // 메모리에만 남은 기록은 «저장했어요»라고 하지 않는다
+  assert.match(describeOutcome({ rank: 1, kept: true, stored: true, durable: false }).text, /창을 닫으면 사라지는/);
+  assert.match(describeOutcome({ rank: 11, kept: false, stored: true, durable: false }).text, /상위 10위 밖/);
   for (const outcome of [{ rank: 1, kept: true, stored: true }, { rank: 11, kept: false, stored: true }]) {
     assert.doesNotMatch(describeOutcome(outcome).text, /습니다/, '한 화면 안에서 해요체로 맞춘다');
   }

@@ -151,6 +151,8 @@ export interface RegisterOutcome {
   kept: boolean;
   /** 저장 자체가 됐는가. 저장 공간이 막히면 false */
   stored: boolean;
+  /** 새로고침 뒤에도 남는가. false면 이 창의 메모리에만 있다 (모르면 남는다고 본다) */
+  durable?: boolean;
 }
 
 /**
@@ -232,12 +234,14 @@ export const PRACTICE_RESULT_NOTE = '연습 판이라 점수가 기록되지 않
  * 순위는 **이 브라우저 안의** 순위다 — 다른 사람과 겨룬 순위로 읽히지 않게 범위를 붙인다 (PRD 9.1).
  */
 export function describeOutcome(
-  { rank, kept, stored }: RegisterOutcome,
+  { rank, kept, stored, durable = true }: RegisterOutcome,
 ): { text: string; tone: MessageTone } {
   if (!stored) return { text: SAVE_FAILED, tone: 'error' };
-  if (kept) return { text: `이 브라우저 기록 중 ${rank}위로 저장했어요.`, tone: 'done' };
   // 상위 10개만 보관하므로 밀려난 기록은 남지 않는다 (FR-6.4)
-  return { text: '상위 10위 밖이라 랭킹 목록에는 남지 않았어요.', tone: null };
+  if (!kept) return { text: '상위 10위 밖이라 랭킹 목록에는 남지 않았어요.', tone: null };
+  // 메모리에만 둔 기록을 «저장했어요»라고 하면 창을 닫은 뒤에야 사라진 것을 안다
+  if (!durable) return { text: '이 창을 닫으면 사라지는 기록이에요 · 이 브라우저에 저장하지 못했어요.', tone: null };
+  return { text: `이 브라우저 기록 중 ${rank}위로 저장했어요.`, tone: 'done' };
 }
 
 /**

@@ -1115,8 +1115,11 @@ export function createOnlineQuizScreen(
       || index >= current.question.choices.length
     ) return;
 
+    // 고른 버튼이 곧 비활성이 되어 포커스가 <body>로 떨어진다. 공개 때 포커스가 갈 문항으로 먼저 옮긴다
+    const choiceHadFocus = el.choices.contains(document.activeElement);
     const owner = submissionGate.begin(current);
     render(current);
+    if (choiceHadFocus) el.question.focus({ preventScroll: true });
     try {
       await onSubmit({ ...owner, choiceIndex: index });
     } catch (error) {
@@ -1566,7 +1569,8 @@ export function createOnlineQuizScreen(
     if (document.activeElement === el.chatInput) return;
     if (snapshot?.state === 'running') {
       const choiceIndex = ['1', '2', '3', '4'].indexOf(event.key);
-      if (choiceIndex !== -1 && !document.activeElement?.closest('button')) {
+      const shortcut = event.ctrlKey || event.metaKey || event.altKey;
+      if (choiceIndex !== -1 && !shortcut && !document.activeElement?.closest('button')) {
         const button = el.choices.querySelectorAll<HTMLButtonElement>('.choice')[choiceIndex];
         if (button && !button.disabled) {
           event.preventDefault();

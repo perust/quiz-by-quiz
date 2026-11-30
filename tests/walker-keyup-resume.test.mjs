@@ -275,3 +275,22 @@ for (const state of ["locked", "disabled", "blur", "screen-switch"]) {
     idle();
   });
 }
+
+test("Shift를 누른 채 D를 떼도(keyup의 key가 D) 멈춘다", t => {
+  const { walker } = setup(t);
+  assert.equal(walker.handleKey(key("d", { code: "KeyD" })), true);
+  frame();
+  assert.ok(frames.size > 0, "걷는 중");
+  emit("document", "keyup", key("D", { code: "KeyD", shiftKey: true }));
+  idle();
+});
+
+test("한글 자판이라 key가 «ㅇ»이어도 자리(KeyD)로 걷고 멈춘다", t => {
+  const { walker, point } = setup(t);
+  const before = point();
+  assert.equal(walker.handleKey(key("ㅇ", { code: "KeyD" })), true);
+  frame();
+  assert.ok(point().x > before.x, "오른쪽으로 걸었다");
+  emit("document", "keyup", key("ㅇ", { code: "KeyD" }));
+  idle();
+});

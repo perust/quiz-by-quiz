@@ -629,7 +629,9 @@ export function createQuizScreen({ onExit, onComplete, onReview }: QuizScreenDep
     }
 
     const index = CHOICE_KEYS.indexOf(event.key);
-    if (index !== -1 && index < session.currentQuestion().choices.length) {
+    // Ctrl+2(탭 바꾸기) 같은 단축키는 답이 아니다 — 걷기 키처럼 브라우저 몫으로 둔다
+    const shortcut = event.ctrlKey || event.metaKey || event.altKey;
+    if (index !== -1 && !shortcut && index < session.currentQuestion().choices.length) {
       event.preventDefault();
       selectChoice(index);
       return;

@@ -34,6 +34,8 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    # 멈춘 테스트가 pages-main 줄을 6시간(기본값) 막지 않게 한다 — 그동안 main의 긴급 수정도 나가지 못한다
+    timeout-minutes: 20
     services:
       postgres:
         image: postgres:16-alpine
@@ -107,6 +109,7 @@ jobs:
     needs: verify
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: 프로덕션 캐릭터 전용 API·migration 013(혼자 푸는 온라인 판) 확인
         env:
@@ -120,17 +123,16 @@ jobs:
             "schemaVersion": 13
           }' <<<"$payload" >/dev/null
 
-  deploy:
+  # 올리기(build)와 공개(deploy)를 나눈다. 한 job이면 deploy-pages가 실패해 «Re-run failed jobs»를 누를 때
+  # artifact를 또 올려 같은 run에 github-pages가 둘이 되고 다시 실패했다. 업로드 직후 1초 안에 조회하다
+  # «artifact 없음»으로 실패하던 일도 job 경계만큼 사이가 생긴다. deploy만 다시 돌리면 같은 artifact를 쓴다
+  build:
     needs: [verify, backend-ready]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 10
     permissions:
       contents: read
-      pages: write
-      id-token: write
     steps:
       - uses: actions/checkout@v4
 
@@ -156,11 +158,28 @@ jobs:
           cp index.html dist/
           cp -r css data js src dist/
 
-      - uses: actions/configure-pages@v5
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      # 아래 확인 단계가 tools/check-pages-head.mjs를 쓴다
+      - uses: actions/checkout@v4
+
+      # Pages API를 읽으므로 pages 권한이 있는 이 job에서 부른다 (build는 contents: read뿐이다)
+      - uses: actions/configure-pages@v5
 
       - name: 공개 직전 최신 main revision 확인
         shell: bash

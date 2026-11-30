@@ -32,6 +32,8 @@ export interface SaveOutcome {
   kept: boolean;
   /** 저장 자체가 됐는가. 용량이 꽉 차면 false다 */
   stored: boolean;
+  /** 새로고침 뒤에도 남는가. 저장소를 못 써 이번 창의 메모리에만 뒀으면 false */
+  durable?: boolean;
 }
 
 /**

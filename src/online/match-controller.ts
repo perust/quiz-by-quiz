@@ -45,6 +45,9 @@ export type OnlineMatchErrorContext =
 
 /** 표시용 마감이 지나고 이만큼 더 기다려도 phase가 그대로면 한 번 다시 읽는다 (N01) */
 export const SAFETY_REREAD_GRACE_MS = 2_000;
+/** 다시 읽기가 실패하면 이 간격부터 두 배씩, `REFRESH_RETRY_MAX_MS`까지 늘려 다시 읽는다 */
+export const REFRESH_RETRY_FIRST_MS = 2_000;
+const REFRESH_RETRY_MAX_MS = 30_000;
 
 type TimerHandle = ReturnType<typeof setTimeout>;
 
@@ -189,6 +192,36 @@ export function createOnlineMatchController(
   /** 마감 뒤 다시 읽기의 타이머와, 그것을 이미 건 phase. phase마다 한 번뿐이다 */
   let safetyTimer: TimerHandle | null = null;
   let safetyPhase: string | null = null;
+  /**
+   * 실패한 다시 읽기의 재시도. 화면은 «잠시 뒤 다시 맞춰요»라고 말하는데, 마지막 공개처럼 방송이 더
+   * 오지 않는 곳에서는 이것 말고 다시 읽을 계기가 없다. 성공하면(deliver) 거두고 간격을 되돌린다.
+   * 방송이 부른 GET의 실패에는 걸지 않는다 — 다음 방송이 다시 읽고, 실패마다 GET을 더하지 않는다(N01).
+   * 다음 계기가 없는 GET, 곧 열 때의 첫 GET과 마감 뒤 다시 읽기(와 이 재시도)가 실패했을 때만 건다
+   */
+  let retryTimer: TimerHandle | null = null;
+  let retryDelayMs = REFRESH_RETRY_FIRST_MS;
+
+  function clearRefreshRetry(): void {
+    if (retryTimer !== null) timers.clearTimeout(retryTimer);
+    retryTimer = null;
+  }
+
+  function scheduleRefreshRetry(): void {
+    if (retryTimer !== null || lastSnapshot?.state === 'finished') return;
+    const armedGeneration = generation;
+    const delayMs = retryDelayMs;
+    retryDelayMs = Math.min(retryDelayMs * 2, REFRESH_RETRY_MAX_MS);
+    retryTimer = timers.setTimeout(() => {
+      retryTimer = null;
+      if (armedGeneration !== generation || code === null) return;
+      void refresh(armedGeneration, false).then(retryIfFailed);
+    }, delayMs);
+  }
+
+  /** 다음 계기가 없는 GET이 실패했으면(오류를 이 화면이 가졌으면) 재시도를 건다 */
+  function retryIfFailed(outcome: RefreshOutcome): void {
+    if (outcome.error !== null) scheduleRefreshRetry();
+  }
 
   function clearSafetyReread(): void {
     if (safetyTimer !== null) timers.clearTimeout(safetyTimer);
@@ -216,11 +249,13 @@ export function createOnlineMatchController(
     safetyTimer = timers.setTimeout(() => {
       safetyTimer = null;
       if (armedGeneration !== generation || code === null) return;
-      void refresh(armedGeneration);
+      void refresh(armedGeneration).then(retryIfFailed);
     }, Math.max(snapshot.remainingMs, 0) + SAFETY_REREAD_GRACE_MS);
   }
 
   function deliver(snapshot: OnlineMatchSnapshot): void {
+    clearRefreshRetry();
+    retryDelayMs = REFRESH_RETRY_FIRST_MS;
     lastSnapshot = snapshot;
     progressSnapshot = snapshot;
     armSafetyReread(snapshot);
@@ -388,6 +423,8 @@ export function createOnlineMatchController(
     refreshInFlight = null;
     for (const resolve of dropped?.waiters ?? []) resolve(NOT_DELIVERED);
     clearSafetyReread();
+    clearRefreshRetry();
+    retryDelayMs = REFRESH_RETRY_FIRST_MS;
     safetyPhase = null;
     unsubscribe?.();
     unsubscribe = null;
@@ -444,7 +481,7 @@ export function createOnlineMatchController(
           void refresh(openedGeneration, true, event.matchId, matchIdentityVersion);
         }
       });
-      await refresh(openedGeneration);
+      retryIfFailed(await refresh(openedGeneration));
     },
 
     async submit({ token, matchId, position, choiceIndex }) {

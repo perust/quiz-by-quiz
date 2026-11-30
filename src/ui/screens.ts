@@ -33,5 +33,13 @@ export function showScreen(name: ScreenName): void {
 export function announce(message: string): void {
   const region = maybe('announcer');
   if (!region) return;
+  // 같은 글을 다시 넣으면 바뀐 것이 없어 스크린리더가 읽지 않는다 — 비웠다가 잠시 뒤 다시 넣는다
+  if (message && region.textContent === message) {
+    region.textContent = '';
+    setTimeout(() => {
+      if (region.textContent === '') region.textContent = message;
+    }, 50);
+    return;
+  }
   region.textContent = message;
 }

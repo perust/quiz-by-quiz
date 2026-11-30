@@ -170,16 +170,6 @@ export function onlineQuestionTimeLabel(value: SoloQuestionTime): string {
 /** `minPlayers`를 보내지 않는 이전 API의 시작 인원 */
 export const LEGACY_MIN_PLAYERS = 2;
 
-/** 이전 API의 온라인 규칙: 둘부터, 직접 낸 답만 세고, 서버 랭킹도 혼자 푸는 온라인 판도 없다 */
-export const LEGACY_ONLINE_RULES = {
-  minPlayers: LEGACY_MIN_PLAYERS,
-  standingAnswers: false,
-  rankings: false,
-  soloPlay: false,
-  soloUntimed: false,
-  soloRestart: false,
-} as const;
-
 /** 이 방의 판을 여는 데 필요한 세는 사람(방장 + 연결된 참가자)의 수. 모르면 이전 API의 2다 */
 export function roomMinPlayers(room: { minPlayers?: number }): number {
   const value = room.minPlayers;
@@ -301,7 +291,7 @@ export const REMOVE_MEMBER_MESSAGES: Record<RemoveMemberFailReason, (nickname: s
  * 방장이 나를 방에서 뺀 방식 (U24). `removed`는 끊긴 사이 자리를 비운 것이라 같은 코드로 다시
  * 참가할 수 있고, `kicked`는 접속 중에 내보낸 것이라 잠시(서버가 정한 시간) 다시 들어갈 수 없다.
  */
-export type RemovalKind = 'removed' | 'kicked';
+export type RemovalKind = 'removed' | 'kicked' | 'gone';
 
 /**
  * 끊긴 사이 방장이 나를 방에서 내보냈다 (U24). «그 방은 이미 사라졌어요»로 돌려보내면 방이
@@ -313,6 +303,8 @@ export const REMOVED_BY_HOST_MESSAGE = '방장이 방에서 내보냈어요. 방
 export const REMOVED_BY_HOST_MESSAGES: Record<RemovalKind, string> = {
   removed: REMOVED_BY_HOST_MESSAGE,
   kicked: '방장이 방에서 내보냈어요. 잠시 뒤에 다시 들어올 수 있어요.',
+  // 방장 탓이 아니다 — 다른 탭에서 나갔거나, 오래 비워 정리됐거나, 방이 사라졌다
+  gone: '이 방에 더는 들어와 있지 않아요. 방이 남아 있으면 방 코드로 다시 참가할 수 있어요.',
 };
 
 /** 서버가 알려 준 이유 코드를 내보내진 방식으로 옮긴다. 그 밖의 코드는 null */

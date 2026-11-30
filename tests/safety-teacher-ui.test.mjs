@@ -150,9 +150,12 @@ test('내보내기 거절 이유는 빠짐없이 플레이어의 말로 옮긴�
 
 test('내보내진 사람이 듣는 말은 다시 들어올 수 있는지를 방식마다 맞게 말한다', async () => {
   const { REMOVED_BY_HOST_MESSAGES, REMOVED_BY_HOST_MESSAGE, removalKind, RemovedFromRoom } = await import('../js/online/rules.js');
-  assert.deepEqual(Object.keys(REMOVED_BY_HOST_MESSAGES).sort(), ['kicked', 'removed']);
+  assert.deepEqual(Object.keys(REMOVED_BY_HOST_MESSAGES).sort(), ['gone', 'kicked', 'removed']);
   assert.equal(REMOVED_BY_HOST_MESSAGES.removed, REMOVED_BY_HOST_MESSAGE);
-  for (const message of Object.values(REMOVED_BY_HOST_MESSAGES)) assert.match(message, /^방장이 방에서 내보냈어요\./);
+  for (const kind of ['kicked', 'removed']) assert.match(REMOVED_BY_HOST_MESSAGES[kind], /^방장이 방에서 내보냈어요\./);
+  // 다른 탭에서 나갔거나 정리된 방은 방장 탓이 아니다
+  assert.doesNotMatch(REMOVED_BY_HOST_MESSAGES.gone, /방장/);
+  assert.equal(removalKind('gone'), null, '서버가 보내는 코드가 아니다');
   assert.match(REMOVED_BY_HOST_MESSAGES.kicked, /잠시 뒤에 다시 들어올 수 있어요/);
   assert.equal(removalKind('kicked'), 'kicked');
   assert.equal(removalKind('removed'), 'removed');

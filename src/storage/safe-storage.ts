@@ -37,12 +37,18 @@ function createMemoryStorage(): KeyValueStorage {
  * 쓰기까지 실제로 되는지 확인한다.
  * 사파리 사생활 보호 모드처럼 객체는 있는데 setItem에서 던지는 경우가 있다.
  */
+// 사이트 데이터를 막은 크롬·파이어폭스는 setItem이 아니라 `window.localStorage` 조회부터
+// 던진다. 그래서 그 조회는 이 try 안에서 한 번만 하고, 영속 여부도 여기서 정한다
+let persistent = false;
+
 function resolveStorage(): KeyValueStorage {
   try {
+    const storage = window.localStorage;
     const probeKey = '__quiz_probe__';
-    window.localStorage.setItem(probeKey, '1');
-    window.localStorage.removeItem(probeKey);
-    return window.localStorage;
+    storage.setItem(probeKey, '1');
+    storage.removeItem(probeKey);
+    persistent = true;
+    return storage;
   } catch (error) {
     // 저장소가 던지는 것은 DOMException 이라 message 가 있다. 알림 문구를 만드는 자리라
     // 좁히지 않고 그대로 읽는다 — 원래 코드와 같은 말이 찍혀야 한다
@@ -65,4 +71,4 @@ export const safeStorage: KeyValueStorage = resolveStorage();
  * 화면이 «저장되지 않는다»고 알려야 할 때 쓴다. 되지 않는 것을 되는 척하지 않는다 —
  * 방을 만들었는데 다음 새로고침에 사라지는 편이, 미리 알려 주는 것보다 나쁘다.
  */
-export const isPersistent: boolean = safeStorage === window.localStorage;
+export const isPersistent: boolean = persistent;
