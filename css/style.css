@@ -2527,7 +2527,7 @@ body:has(#feedback:not([hidden])) .quiz--character .arena__grid {
    퀴즈 무대·홈·캐릭터 화면이 같은 조각을 쓴다.
 
      .walker          위치. JS가 transform 으로만 옮긴다
-     .walker__body    뛰고 눌리는 몸통 (슬라임은 눈, 도트는 스프라이트를 품는다)
+     .walker__body    뛰고 눌리는 몸통 (도트 그림 한 장을 품는다)
      .walker__shadow  땅에 남는 그림자
 
    몸통을 ::before 로 그리면 눈이 따로 놀고 그림자가 몸을 따라 떠올라
@@ -2611,24 +2611,20 @@ body:has(#feedback:not([hidden])) .quiz--character .arena__grid {
 .walker__body {
   position: absolute;
   inset: 0;
+  /* 스프라이트는 껍데기 가운데 아래에 선다 — 발이 그림자에 닿는다 */
+  display: grid;
+  place-items: end center;
   /* 발밑 기준으로 눌린다. 가운데 기준이면 땅으로 꺼져 보인다 */
   transform-origin: 50% 100%;
 }
 
-/* 도트 몬스터는 덩어리가 아니라 스프라이트다 */
-.walker__body--pixel {
-  display: grid;
-  place-items: center;
-}
-
-/* 1px 요소 하나에 box-shadow 로 픽셀을 찍는다 (ui/sprite.js).
-   요소가 하나라 scale·translate 가 스프라이트 전체에 통째로 먹는다. */
+/* 도트 그림 한 장 (ui/sprite.ts 가 grid 를 SVG 로 옮겨 배경으로 칠한다).
+   요소가 하나라 scale·translate 가 스프라이트 전체에 통째로 먹는다.
+   껍데기(34–40px)보다 넓어도 된다 — 배경이 아니라 이 요소의 크기라 잘리지 않는다 */
 .walker__dot {
-  /* 점 크기와 간격이 같아야 픽셀이 빈틈없이 붙는다 */
-  width: var(--pixel-unit);
-  height: var(--pixel-unit);
-  /* box-shadow 는 오른쪽·아래로만 퍼지므로 왼쪽 위로 당겨 가운데를 맞춘다 */
-  translate: var(--sprite-shift-x) var(--sprite-shift-y);
+  width: var(--sprite-width);
+  height: var(--sprite-height);
+  background: center / 100% 100% no-repeat;
 }
 
 /* 발밑 그림자. 몸이 튀어 올라도 여기 남아야 «튀는» 것으로 읽힌다 */
@@ -2643,30 +2639,6 @@ body:has(#feedback:not([hidden])) .quiz--character .arena__grid {
 
 .walker--home .walker__shadow {
   width: 30px;
-}
-
-/* 슬라임의 눈 둘 */
-.walker__face,
-.walker__face::after {
-  position: absolute;
-  top: 14px;
-  width: 6px;
-  height: 8px;
-}
-
-.walker__face {
-  left: 8px;
-}
-
-.walker__face::after {
-  content: '';
-  top: 0;
-  left: 12px;
-}
-
-.walker--home .walker__face {
-  top: 16px;
-  left: 10px;
 }
 
 /* ── 움직임 ──
@@ -3889,10 +3861,11 @@ body:has(#feedback:not([hidden])) .quiz--character .arena__grid {
   background: linear-gradient(155deg, #fff8df, #dce7ef);
 }
 
+/* 40×40 스프라이트를 액자 안(40×48) 가운데에 온몸으로 세운다 */
 .lounge__portrait-crop .walker__body {
-  inset: auto auto -7px 50%;
+  inset: auto auto 4px 50%;
   width: 40px;
-  height: 49px;
+  height: 40px;
   translate: -50% 0;
   animation: none;
 }

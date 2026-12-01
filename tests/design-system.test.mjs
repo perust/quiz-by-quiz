@@ -32,7 +32,7 @@ const root = tokens(rules, DESKTOP);
 
 const DECOR = [
   /\.lounge__(?:chair|sofa|table|seat|portrait|furniture)/,
-  /\.walker__(?:body|face|dot|shadow)/,
+  /\.walker__(?:body|dot|shadow)/,
   /^\.walker--(?:sad|seated|walking|idle|hop)\b/,
   /^\.walker--remote/,
   /^\.sr-only$/,

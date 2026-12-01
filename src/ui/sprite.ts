@@ -1,39 +1,34 @@
 // 캐릭터 그리기
 //
-// 이미지 파일 없이 CSS만으로 그린다. 슬라임은 그라디언트 덩어리, 도트 몬스터는
-// 1px 요소 하나에 box-shadow를 잔뜩 얹어 픽셀을 찍는다.
+// 이미지 파일 없이 그린다. 도트 그림(characters.ts 의 grid)을 그 자리에서 SVG 한 장으로 옮겨
+// 점 요소 하나의 배경으로 칠한다. 같은 색이 가로로 이어진 점은 사각형 하나로 묶는다.
 //
-// box-shadow 방식을 쓰는 이유: 픽셀 수만큼 DOM을 만들지 않아도 되고,
-// 스프라이트 전체가 요소 하나라 scale·translate가 통째로 먹는다
-// (제자리 뛰기와 걷기 동작이 도트에도 그대로 적용된다).
+// 요소 하나라 scale·translate 가 스프라이트 전체에 통째로 먹는다 (제자리 뛰기와 걷기 동작).
+// 한때 점마다 box-shadow 하나를 얹었는데, 20×20 도트면 그림자가 수백 개라 원격 캐릭터가
+// 여럿 걷는 화면에서 다시 그리는 값이 컸고 점 크기가 정수 px 가 아니면 틈이 났다.
+// SVG 는 크기와 상관없이 점이 빈틈없이 붙는다(`shape-rendering: crispEdges`).
 
 import { PIXEL_UNIT, findCharacter } from '../characters.js';
+import type { Character } from '../types.js';
 
-/**
- * 도트 그림 한 벌. `Character`의 `grid`·`palette`는 pixel 캐릭터에만 있는
- * 선택 필드라, 둘이 갖춰졌다는 것을 이 모양으로 한 번만 못박아 둔다.
- */
-interface PixelArt {
-  grid: string[];
-  palette: Record<string, string>;
-}
-
-/** 도트 그림을 box-shadow 문자열로 편다 */
-function toBoxShadow({ grid, palette }: PixelArt): string {
-  const parts: string[] = [];
+/** 도트 그림을 SVG data URI 로 옮긴다. 색마다 path 하나, 가로로 이어진 같은 색은 사각형 하나다 */
+export function spriteDataUri({ grid, palette }: Pick<Character, 'grid' | 'palette'>): string {
+  const width = Math.max(0, ...grid.map((row) => row.length));
+  const paths = new Map<string, string>();
   grid.forEach((row, y) => {
-    [...row].forEach((cell, x) => {
-      const color = palette[cell];
-      if (!color) return; // 공백과 '.' 은 비운다
-      parts.push(`${x * PIXEL_UNIT}px ${y * PIXEL_UNIT}px 0 0 ${color}`);
-    });
+    const cells = [...row];
+    for (let x = 0; x < cells.length; ) {
+      const color = palette[cells[x]];
+      let end = x + 1;
+      while (end < cells.length && cells[end] === cells[x]) end += 1;
+      // 공백과 '.'(팔레트에 없는 글자)은 비운다
+      if (color) paths.set(color, `${paths.get(color) ?? ''}M${x} ${y}h${end - x}v1h-${end - x}z`);
+      x = end;
+    }
   });
-  return parts.join(', ');
-}
-
-function gridSize(grid: string[]): { width: number; height: number } {
-  const width = Math.max(...grid.map((row) => row.length));
-  return { width: width * PIXEL_UNIT, height: grid.length * PIXEL_UNIT };
+  const body = [...paths].map(([color, d]) => `<path fill='${color}' d='${d}'/>`).join('');
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${width} ${grid.length}' shape-rendering='crispEdges'>${body}</svg>`;
+  return `data:image/svg+xml,${svg.replace(/#/g, '%23').replace(/</g, '%3C').replace(/>/g, '%3E')}`;
 }
 
 /**
@@ -48,33 +43,13 @@ export function createBody(id?: string | null): HTMLElement {
   const body = document.createElement('span');
   body.className = 'walker__body';
 
-  if (character.kind === 'pixel') {
-    body.classList.add('walker__body--pixel');
-    const dot = document.createElement('span');
-    dot.className = 'walker__dot';
-    // kind 가 'pixel' 이면 grid·palette 는 반드시 있다. 타입 위에서는 선택 필드라
-    // 여기서 한 번 좁혀 두고, 아래는 지금까지처럼 그대로 쓴다
-    const art: PixelArt = { grid: character.grid ?? [], palette: character.palette ?? {} };
-    dot.style.boxShadow = toBoxShadow(art);
-
-    const { width, height } = gridSize(art.grid);
-    // 점 하나의 크기. 간격과 같아야 픽셀이 빈틈없이 붙는다
-    body.style.setProperty('--pixel-unit', `${PIXEL_UNIT}px`);
-    // 도트는 왼쪽 위에서 자라므로 껍데기 가운데에 오도록 밀어준다.
-    // 점 하나만큼은 이미 가운데 놓여 있으므로 빼고 계산한다
-    body.style.setProperty('--sprite-shift-x', `${-(width - PIXEL_UNIT) / 2}px`);
-    body.style.setProperty('--sprite-shift-y', `${-(height - PIXEL_UNIT) / 2}px`);
-    body.append(dot);
-    return body;
-  }
-
-  // slime 의 body 도 선택 필드다. 빈 문자열은 «배경을 지정하지 않음»이라
-  // 값이 없을 때 지금까지 그려지던 것과 같다
-  body.style.background = character.body ?? '';
-
-  const face = document.createElement('span');
-  face.className = 'walker__face';
-  body.append(face);
+  const dot = document.createElement('span');
+  dot.className = 'walker__dot';
+  dot.style.backgroundImage = `url("${spriteDataUri(character)}")`;
+  const columns = Math.max(0, ...character.grid.map((row) => row.length));
+  body.style.setProperty('--sprite-width', `${columns * PIXEL_UNIT}px`);
+  body.style.setProperty('--sprite-height', `${character.grid.length * PIXEL_UNIT}px`);
+  body.append(dot);
   return body;
 }
 

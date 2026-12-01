@@ -3522,31 +3522,13 @@ select.room-form__input {
 }
 
 /* ── 22. 걷는 캐릭터 · 말풍선 (세계 장식) ─────────────────────────── */
-.walker__body {
-  border-radius: 46% 46% 38% 38%;
-  box-shadow: inset 0 -6px 0 rgba(29, 31, 58, 0.16), 0 2px 6px rgba(29, 31, 58, 0.22);
-}
-
-/* 도트 몬스터는 덩어리가 아니라 스프라이트다. 배경과 그림자를 지운다 */
-.walker__body--pixel {
-  background: none;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.walker__face,
-.walker__face::after {
-  border-radius: 50%;
-  background: #ffffff;
-}
-
 .walker__shadow {
   border-radius: 50%;
   background: rgba(29, 31, 58, 0.2);
 }
 
-/* 틀렸을 때. 색을 뺀다 — 슬라임 색은 sprite.ts 가 인라인 style 로 칠해 배경 규칙으로는 덮을 수 없어
-   슬라임과 도트 모두 회색 필터로 뺀다 */
+/* 틀렸을 때. 색을 뺀다 — 도트 그림은 sprite.ts 가 인라인 배경으로 칠해 색 규칙으로는 덮을 수 없어
+   회색 필터로 뺀다 */
 .walker--sad .walker__body {
   filter: grayscale(1) brightness(1.05);
 }
