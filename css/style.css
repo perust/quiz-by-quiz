@@ -2944,8 +2944,11 @@ body:has(#feedback:not([hidden])) .quiz--character .arena__grid {
     margin-top: calc(var(--walk-controls-reserve) + var(--space-10));
   }
 
-  body:has(.walk-controls--on) [data-screen='result']:not([hidden]) .result-actions,
-  body:has(.walk-controls--on) [data-screen='result']:not([hidden]) .review {
+  /* 행동 줄은 화면의 직계 조각이라 폭이 min(100%, 760px)이다 — 통로 여백만 더하면 그만큼 화면 밖으로 넘쳐
+     375px 폭에서 문서가 472px가 되고 「홈으로」가 잘렸다. 폭을 풀어 통로 안에 담는다. 오답 풀이는 읽는 글이라
+     통로에 두지 않는다(125px 칸이 됐다) — 스크롤 끝은 화면 아래 비움이 조작부 위로 올린다 */
+  body:has(.walk-controls--on) [data-screen='result']:not([hidden]) .result-actions {
+    width: auto;
     margin-right: var(--walk-controls-right-clearance);
     margin-left: var(--walk-controls-left-clearance);
   }
@@ -2989,6 +2992,9 @@ body:has(#feedback:not([hidden])) .quiz--character .arena__grid {
   }
 }
 
+/* 퀴즈 바닥(.arena__grid)에는 통로를 두지 않는다. 한때 여기서 좌우 여백을 받아 답하는 동안 칸이 54px로 줄었고,
+   답하면 조작부가 꺼져 칸이 다시 넓어지며 중립에 있던 캐릭터가 1번 칸 위로 옮겨 그려졌다. 스크롤 끝은 퀴즈 화면의
+   아래 비움이 바닥을 조작부 위로 올린다 */
 @media (pointer: coarse) and (max-width: 420px) {
   body:has(.walk-controls--on) [data-screen='characters']:not([hidden]) .character-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -2996,10 +3002,6 @@ body:has(#feedback:not([hidden])) .quiz--character .arena__grid {
     margin-left: var(--walk-controls-left-clearance);
   }
 
-  body:has(.walk-controls--on) .quiz--character:not([hidden]) .arena__grid {
-    margin-right: var(--walk-controls-right-clearance);
-    margin-left: var(--walk-controls-left-clearance);
-  }
 }
 
 /* ── 온라인 로비 ──
