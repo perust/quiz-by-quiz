@@ -358,9 +358,27 @@ test('walking 목록·대기실·온라인 입력·arena는 초기·최대 scrol
   assert.match(css, /\[data-screen='waiting'\]:not\(\[hidden\]\) \.lounge \{[\s\S]*?margin-top: calc\(var\(--walk-controls-reserve\) \+ var\(--space-10\)\)/);
   assert.match(css, /\[data-screen='online-quiz'\]:not\(\[hidden\]\) \.online-quiz-chat__form \{[\s\S]*?margin-right: var\(--walk-controls-right-clearance\)[\s\S]*?margin-left: var\(--walk-controls-left-clearance\)/);
   assert.match(css, /\[data-screen='characters'\]:not\(\[hidden\]\) \.character-grid \{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)[\s\S]*?margin-right: var\(--walk-controls-right-clearance\)[\s\S]*?margin-left: var\(--walk-controls-left-clearance\)/);
-  assert.match(css, /\.quiz--character:not\(\[hidden\]\) \.arena__grid \{[\s\S]*?margin-right: var\(--walk-controls-right-clearance\)[\s\S]*?margin-left: var\(--walk-controls-left-clearance\)/);
   assert.match(css, /\.ranking-tab \{[\s\S]*?min-width: var\(--tap\)/);
 
-  assert.match(css, /\[data-screen='result'\]:not\(\[hidden\]\) \.result-actions,[\s\S]*?\[data-screen='result'\]:not\(\[hidden\]\) \.review \{[\s\S]*?margin-right: var\(--walk-controls-right-clearance\)[\s\S]*?margin-left: var\(--walk-controls-left-clearance\)/);
+
+  // 결과 행동 줄은 통로 안에 담기되 화면 폭을 넘지 않는다. 오답 풀이와 퀴즈 바닥은 통로에 두지 않는다 —
+  // 풀이는 125px 칸이 됐고, 바닥은 답하는 동안만 54px로 줄었다가 답하면 넓어져 캐릭터가 1번 칸 위로 옮겨 그려졌다
+  const body = node('body', null, { has: [".walk-controls--on", "[data-screen='result']:not([hidden])", "[data-screen='quiz']:not([hidden])"] });
+  const app = node('main.app', body);
+  const result = node("section.screen[data-screen='result']", app);
+  const actions = node('div.result-actions', result);
+  const review = node('ol.review#result-review', node('div.result-block#result-review-block', result));
+  const grid = node('div.arena__grid', node('div.arena', node("section.screen.quiz--character[data-screen='quiz']", app)));
+  for (const env of [MOBILE, NARROW, SHORT_PORTRAIT]) {
+    const size = `${env.width}×${env.height}`;
+    assert.equal(valueOf(rules, actions, 'width', env), 'auto', `${size}: 결과 행동 줄 폭`);
+    assert.equal(valueOf(rules, actions, 'margin-left', env), 'var(--walk-controls-left-clearance)', `${size}: 결과 행동 줄 왼쪽`);
+    assert.equal(valueOf(rules, actions, 'margin-right', env), 'var(--walk-controls-right-clearance)', `${size}: 결과 행동 줄 오른쪽`);
+    for (const [label, el] of [['오답 풀이', review], ['퀴즈 바닥', grid]]) {
+      for (const side of ['margin-left', 'margin-right']) {
+        assert.ok(!String(valueOf(rules, el, side, env) ?? '').includes('clearance'), `${size}: ${label} ${side}`);
+      }
+    }
+  }
   assert.match(css, /max-height: 360px[\s\S]*?\[data-screen='characters'\]:not\(\[hidden\]\) \.character-grid \{[\s\S]*?margin-right: var\(--walk-controls-right-clearance\)[\s\S]*?margin-left: var\(--walk-controls-left-clearance\)/);
 });
