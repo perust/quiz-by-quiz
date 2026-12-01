@@ -254,11 +254,8 @@ export interface Character {
    * 다만 스크린리더에는 aria-label 로 이 값을 알려준다.
    */
   name: string;
-  kind: 'slime' | 'pixel';
-  /** slime의 몸통 배경 (CSS) */
-  body?: string;
-  /** 도트 몬스터의 그림. 한 글자가 한 점이다 */
-  grid?: string[];
-  /** pixel의 글자 → 색 */
-  palette?: Record<string, string>;
+  /** 도트 그림. 한 글자가 한 점이고 '.'은 비운다 */
+  grid: string[];
+  /** 글자 → 색 (#rrggbb) */
+  palette: Record<string, string>;
 }

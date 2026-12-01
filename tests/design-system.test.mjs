@@ -32,7 +32,7 @@ const root = tokens(rules, DESKTOP);
 
 const DECOR = [
   /\.lounge__(?:chair|sofa|table|seat|portrait|furniture)/,
-  /\.walker__(?:body|face|dot|shadow)/,
+  /\.walker__(?:body|dot|shadow)/,
   /^\.walker--(?:sad|seated|walking|idle|hop)\b/,
   /^\.walker--remote/,
   /^\.sr-only$/,
@@ -819,7 +819,7 @@ test('아이콘: 쓰는 이름마다 하나의 24×24 픽셀 격자 아이콘이
     assert.equal(mapped.get(name), `var(--i-${name})`, `data-icon="${name}" 을 그릴 규칙이 있다`);
   }
 
-  // 모든 아이콘 토큰은 같은 격자: viewBox 24×24, 점 하나가 2 단위인 픽셀 경로
+  // 모든 아이콘 토큰은 같은 격자: viewBox 24×24, 점 하나가 1 단위인 픽셀 경로 (32비트 시대 해상도)
   const iconTokens = [...root].filter(([name]) => name.startsWith('--i-'));
   assert.ok(iconTokens.length >= names.size);
   for (const [name, value] of iconTokens) {
@@ -827,7 +827,7 @@ test('아이콘: 쓰는 이름마다 하나의 24×24 픽셀 격자 아이콘이
     const path = value.match(/ d='([^']+)'/)[1];
     for (const number of path.match(/-?\d+(?:\.\d+)?/g)) {
       const unit = Math.abs(Number(number));
-      assert.ok(Number.isInteger(unit) && unit % 2 === 0 && unit <= 24, `${name}: ${number} 는 2단위 픽셀 격자 밖이다`);
+      assert.ok(Number.isInteger(unit) && unit <= 24, `${name}: ${number} 는 1단위 픽셀 격자 밖이다`);
     }
   }
 
