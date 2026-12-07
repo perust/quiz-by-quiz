@@ -6,7 +6,7 @@
 import { bestComparisonText } from './best-score.js';
 import { CATEGORIES, DEFAULT_NICKNAME, NICKNAME_MAX_LENGTH, NICKNAME_MIN_LENGTH } from '../constants.js';
 import { need, needOne } from '../dom.js';
-import { nicknameProblem } from '../online/nickname-rules.js';
+import { onlineNickname } from '../online/nickname-rules.js';
 import { createScreenWalker } from './screen-walker.js';
 import { formatDuration, formatPercent } from './format.js';
 import { announce } from './screens.js';
@@ -249,7 +249,7 @@ export function describeOutcome(
  * 홈의 닉네임(온라인 프로필·다음 판 기본값)으로는 올리지 않는다(`app.ts`의 `registerRecord`). 걸리지 않으면 빈 글이다
  */
 export function registeredNameNote(nickname: string): string {
-  return nicknameProblem(nickname) === null ? '' : '이 이름은 온라인에서 쓸 수 없어 홈의 닉네임은 그대로예요.';
+  return onlineNickname(nickname, NICKNAME_MIN_LENGTH) !== null ? '' : '이 이름은 온라인에서 쓸 수 없어 홈의 닉네임은 그대로예요.';
 }
 
 /** 자동 저장이 끝난 모양. round는 어느 판의 결과였는지다 */

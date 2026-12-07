@@ -1099,7 +1099,9 @@
       await 잠깐(300);
       결과.push({
         자리: '랭킹', 이름: '빈 탭의 행동은 그 탭의 판을 연다',
-        통과: document.getElementById('ranking-empty-start').textContent.trim() === '전체 도전 시작하기',
+        // 연습만 열 수 있으면 기록이 남을 것처럼 권하지 않는다 — «… 연습하기»다 (ranking.ts 의 setEmptyStart)
+        통과: document.getElementById('ranking-empty-start').textContent.trim()
+          === (판종류 === 'practice' ? '전체 도전 연습하기' : '전체 도전 시작하기'),
         무엇: document.getElementById('ranking-empty-start').textContent.trim(),
       });
       결과.push({

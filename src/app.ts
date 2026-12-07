@@ -4,6 +4,7 @@
 import {
   CATEGORIES,
   DEFAULT_NICKNAME,
+  NICKNAME_MIN_LENGTH,
   QUESTIONS_PER_CATEGORY_IN_ALL,
   QUESTIONS_PER_ROUND,
   RECENT_QUESTION_MEMORY,
@@ -46,7 +47,7 @@ import { createOnlineMatchController } from './online/match-controller.js';
 import { isCurrentWaitingRoomEntry, recoverActiveNetworkMatch } from './online/match-recovery.js';
 import { playAgainInRoom } from './online/rematch.js';
 import { createRoomKeepalive } from './online/room-keepalive.js';
-import { nicknameProblem } from './online/nickname-rules.js';
+import { onlineNickname } from './online/nickname-rules.js';
 import { isNicknameRejection, normalizeCode, onlineErrorText, REMOVED_BY_HOST_MESSAGES } from './online/rules.js';
 import {
   dockNoticeNote,
@@ -1485,10 +1486,11 @@ async function main(): Promise<void> {
     // 이 브라우저의 기록은 적은 이름 그대로 남긴다. 다만 홈의 닉네임(온라인 프로필·다음 판 기본값, FR-6.11)으로
     // 올리는 것은 금칙 규칙(PRD 12.1)을 지나는 이름뿐이다 — 홈의 대화상자가 막는 이름이 이 길로 온라인 닉네임이
     // 되면 온라인의 모든 길이 «홈에서 닉네임을 바꿔 주세요»로 막혔다. 결과 화면이 그렇다고 말한다
-    if (nicknameProblem(nickname) === null) {
-      savedNickname = nickname;
+    const profileNickname = onlineNickname(nickname, NICKNAME_MIN_LENGTH);
+    if (profileNickname !== null) {
+      savedNickname = profileNickname;
       syncRoomPlayer();
-      await preferences.setNickname(nickname);
+      await preferences.setNickname(profileNickname);
     }
     registeredId = outcome.kept ? outcome.record.id : null;
     pending = { summary, target, playedAt, timeLimitMs: roundLimit };
