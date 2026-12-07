@@ -369,11 +369,19 @@ test('walking 목록·대기실·온라인 입력·arena는 초기·최대 scrol
   const actions = node('div.result-actions', result);
   const review = node('ol.review#result-review', node('div.result-block#result-review-block', result));
   const grid = node('div.arena__grid', node('div.arena', node("section.screen.quiz--character[data-screen='quiz']", app)));
+  const retry = node('button.button.button--primary#result-retry', actions);
+  const ranking = node('button.button.button--ghost#result-ranking', actions);
   for (const env of [MOBILE, NARROW, SHORT_PORTRAIT]) {
     const size = `${env.width}×${env.height}`;
     assert.equal(valueOf(rules, actions, 'width', env), 'auto', `${size}: 결과 행동 줄 폭`);
-    assert.equal(valueOf(rules, actions, 'margin-left', env), 'var(--walk-controls-left-clearance)', `${size}: 결과 행동 줄 왼쪽`);
-    assert.equal(valueOf(rules, actions, 'margin-right', env), 'var(--walk-controls-right-clearance)', `${size}: 결과 행동 줄 오른쪽`);
+    // 통로보다 좁아지지 않되, 태블릿에서는 760px 기둥의 가운데 여백을 따른다 — 통로만 두면 줄이 기둥보다 넓어졌다
+    assert.equal(valueOf(rules, actions, 'margin-left', env), 'max(var(--walk-controls-left-clearance), calc((100% - 760px) / 2))', `${size}: 결과 행동 줄 왼쪽`);
+    assert.equal(valueOf(rules, actions, 'margin-right', env), 'max(var(--walk-controls-right-clearance), calc((100% - 760px) / 2))', `${size}: 결과 행동 줄 오른쪽`);
+    // 좁은 통로에서 보조 행동을 나란히 줄이면 «랭킹 보 / 기»로 접혔다 — 글 길이로 줄을 나누고 띄어쓰기에서만 접는다.
+    // 「다시 하기」는 그대로 한 줄을 다 쓴다
+    assert.equal(valueOf(rules, ranking, 'flex-basis', env), 'auto', `${size}: 보조 행동 기본 크기`);
+    assert.equal(valueOf(rules, ranking, 'word-break', env), 'keep-all', `${size}: 보조 행동 줄바꿈`);
+    assert.equal(valueOf(rules, retry, 'flex-basis', env), '100%', `${size}: 다시 하기`);
     for (const [label, el] of [['오답 풀이', review], ['퀴즈 바닥', grid]]) {
       for (const side of ['margin-left', 'margin-right']) {
         assert.ok(!String(valueOf(rules, el, side, env) ?? '').includes('clearance'), `${size}: ${label} ${side}`);

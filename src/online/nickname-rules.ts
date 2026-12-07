@@ -70,12 +70,26 @@ const TOKENS = new RegExp(
   }).join('|'),
 );
 
+// 서버가 이름에서 빼는 글자(server/app/domain.py 의 _STRIPPED_CATEGORIES·_STRIPPED_FORMAT): 제어·줄·문단 구분자와
+// 폭이 없거나 방향을 바꾸는 서식. 서버는 뺀 뒤에 금칙 규칙을 보므로 화면도 빼고 본다 — 한때 «kim\u200b@naver»를
+// 대화상자는 받고 서버는 거절해 온라인이 «홈에서 닉네임을 바꿔 주세요»로 막혔다
+const STRIPPED = /[\u0000-\u001f\u007f-\u009f\u2028\u2029\u061c\u200b\u200e\u200f\u2060\ufeff\u202a-\u202e\u2066-\u2069]/g;
+// 그리면 빈칸인 글자(domain.py 의 _BLANK)·공백·서식·결합 문자만 남았으면 보이는 글자가 없다
+const VISIBLE = /[^\s\p{Cf}\p{Mn}\p{Me}\u115f\u1160\u3164\uffa0\u2800]/u;
+
+/** 서버가 남기는 이름 그대로(domain.py 의 _visible_text). 보이는 글자가 없으면 빈 글이다 */
+export function visibleText(value: string): string {
+  const text = value.replace(STRIPPED, '').trim();
+  return VISIBLE.test(text) ? text : '';
+}
+
 /**
  * 전각 영숫자·기호(０１＠．)와 대문자를 한 꼴로 모은다. 서버와 같은 순서다.
  * NFKC는 쓰지 않는다 — 한글 호환 자모(ㅅ·ㅂ)까지 첫가끝 자모로 풀어 «ㅅㅂ»을 놓친다.
  */
 export function normalizeNickname(value: string): string {
   return value
+    .replace(STRIPPED, '')
     .normalize('NFC')
     .replace(FULL_WIDTH, (character) => String.fromCharCode(character.charCodeAt(0) - 0xfee0))
     .replace(IDEOGRAPHIC_SPACE, ' ')

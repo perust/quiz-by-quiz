@@ -1190,6 +1190,86 @@ test('마감 뒤 다시 읽기가 실패하면 늘어나는 간격으로 다시 
   controller.close();
 });
 
+test('열 때의 첫 GET이 소켓의 후속 GET에 밀려 끝나도, 둘 다 실패하면 재시도를 건다', async () => {
+  // 첫 GET이 날아가는 동안 소켓 open의 {invalidated, matchId:null}이 후속 GET을 예약하면 첫 GET의 실패는
+  // «최신이 아니라» 조용히 끝난다. 후속 GET까지 실패하면 다시 읽을 계기가 없어 «잠시 뒤 다시 맞춰요»에 멈췄다
+  const snapshots = [];
+  const errors = [];
+  const clock = fakeTimers();
+  let eventHandler;
+  let reads = 0;
+  let failFirst;
+  const gateway = {
+    subscribe(_code, handler) {
+      eventHandler = handler;
+      return () => undefined;
+    },
+    getMatch() {
+      reads += 1;
+      if (reads === 1) return new Promise((_resolve, reject) => { failFirst = reject; });
+      if (reads === 2) return Promise.reject(new ApiFailure(503, 'database-unavailable', '온라인 연결이 잠시 원활하지 않아요.'));
+      return Promise.resolve(revealingMatch({ remainingMs: 8_000 }));
+    },
+    async submitMatchAnswer() {
+      throw new Error('not used');
+    },
+  };
+  const { createOnlineMatchController, REFRESH_RETRY_FIRST_MS } = await import('../js/online/match-controller.js');
+  const controller = createOnlineMatchController({
+    gateway,
+    onSnapshot: (snapshot) => snapshots.push(snapshot),
+    onMissing: () => assert.fail('match should exist'),
+    onError: (message) => errors.push(message),
+    timers: clock.timers,
+  });
+
+  const opening = controller.open('ABC234');
+  eventHandler({ type: 'match', phase: 'invalidated', matchId: null });
+  failFirst(new ApiFailure(503, 'database-unavailable', '온라인 연결이 잠시 원활하지 않아요.'));
+  await opening;
+  await waitFor(() => reads === 2 && clock.pendingDelays().length === 1, 'retry was not scheduled');
+  assert.deepEqual(clock.pendingDelays(), [REFRESH_RETRY_FIRST_MS]);
+  assert.equal(errors.length, 1, '실패는 한 번 알린다');
+  clock.runPending();
+  await waitFor(() => snapshots.length === 1, 'retry did not reach the match');
+  controller.close();
+});
+
+test('방송이 부른 GET의 실패만으로는 재시도를 걸지 않는다 (N01)', async () => {
+  const clock = fakeTimers();
+  let eventHandler;
+  let reads = 0;
+  const gateway = {
+    subscribe(_code, handler) {
+      eventHandler = handler;
+      return () => undefined;
+    },
+    async getMatch() {
+      reads += 1;
+      if (reads === 1) return revealingMatch({ remainingMs: 8_000 });
+      throw new ApiFailure(503, 'database-unavailable', '온라인 연결이 잠시 원활하지 않아요.');
+    },
+    async submitMatchAnswer() {
+      throw new Error('not used');
+    },
+  };
+  const { createOnlineMatchController } = await import('../js/online/match-controller.js');
+  const controller = createOnlineMatchController({
+    gateway,
+    onSnapshot: () => undefined,
+    onMissing: () => assert.fail('match should exist'),
+    onError: () => undefined,
+    timers: clock.timers,
+  });
+
+  await controller.open('ABC234');
+  eventHandler({ type: 'match', phase: 'invalidated', matchId: MATCH_ID });
+  await waitFor(() => reads === 2, 'broadcast did not read');
+  await settle();
+  assert.deepEqual(clock.pendingDelays(), [10_000], '마감 뒤 다시 읽기만 남는다');
+  controller.close();
+});
+
 test('마감 뒤 다시 읽기는 phase마다 한 번뿐이고, 새 phase가 오면 이전 것을 거둔다', async () => {
   const snapshots = [];
   const clock = fakeTimers();
