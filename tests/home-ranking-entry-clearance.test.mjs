@@ -13,6 +13,7 @@ test("랭킹은 중앙 스크롤 영역에 남고 영역 끝은 공용 reserve�
   assert.notEqual(valueOf(rules,rank,"position",env),"absolute");
   assert.equal(valueOf(rules,rank.parent,"display",env),"grid");
   const bottom=lengthOf(rules,valueOf(rules,hub,"bottom",env),env);
-  assert.ok(bottom>=lengthOf(rules,"var(--walk-controls-reserve)",env)+48+16);
+  // 캐릭터는 묶음 아래 8px 에서 시작한다(home.ts 의 startAt) — 그 발이 조작부 위 8px 이상에 선다. 짧은 가로는 꼭 8px 다
+  assert.ok(bottom>=lengthOf(rules,"var(--walk-controls-reserve)",env)+48+8);
  }
 });
