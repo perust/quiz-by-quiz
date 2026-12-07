@@ -107,6 +107,16 @@ export function nicknameTokenViews(value: string): [string, string] {
   return [normalized.replace(NOT_LETTER_OR_SPACE, ''), normalized.replace(NOT_LETTER_OR_SPACE, ' ')];
 }
 
+/**
+ * 결과 등록 칸의 이름을 홈의 닉네임(온라인 프로필)으로 올릴 수 있으면 서버가 남길 꼴, 아니면 null 이다.
+ * 대화상자와 같은 문턱이다 — 보이는 꼴이 두 글자 이상이고 금칙 규칙에 걸리지 않는다. 한때 빈칸 글자로만 된
+ * 이름이 이 길로 홈의 닉네임이 되어 홈에는 빈칸, 온라인에는 «손님»이 보였다
+ */
+export function onlineNickname(value: string, minLength: number): string | null {
+  const visible = visibleText(value);
+  return visible.length >= minLength && nicknameProblem(visible) === null ? visible : null;
+}
+
 /** 닉네임이 걸리는 까닭. 괜찮으면 null 이다 */
 export function nicknameProblem(value: string): NicknameProblem | null {
   const normalized = normalizeNickname(value);

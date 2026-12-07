@@ -217,17 +217,25 @@ test('app.ts: 닉네임 거절은 「홈으로」로, 결과 화면의 등록 �
   assert.match(app, /action: isNicknameRejection\(error\) \? 'home' : 'retry',/);
   const register = app.slice(app.indexOf('async function registerRecord('));
   const body = register.slice(0, register.indexOf('\n  }\n'));
-  const guard = body.indexOf('if (nicknameProblem(nickname) === null) {');
+  const guard = body.indexOf('if (profileNickname !== null) {');
+  assert.ok(body.includes('const profileNickname = onlineNickname(nickname, NICKNAME_MIN_LENGTH);'));
   assert.ok(guard !== -1, '금칙 규칙에 걸린 이름은 온라인 프로필로 올리지 않는다');
-  assert.ok(guard < body.indexOf('savedNickname = nickname;'));
+  assert.ok(guard < body.indexOf('savedNickname = profileNickname;'));
   assert.ok(guard < body.indexOf('syncRoomPlayer();'));
-  assert.ok(guard < body.indexOf('await preferences.setNickname(nickname);'));
+  assert.ok(guard < body.indexOf('await preferences.setNickname(profileNickname);'));
   // 이 브라우저의 기록은 그 전에, 아무것도 기다리지 않고 남긴다(pagehide)
   assert.ok(body.indexOf('rankingStore.saveRecord(') < guard);
 
   const { registeredNameNote } = await import('../js/ui/result.js');
   assert.equal(registeredNameNote('퀴즈왕'), '');
   assert.equal(registeredNameNote('kim@mail'), '이 이름은 온라인에서 쓸 수 없어 홈의 닉네임은 그대로예요.');
+  // 빈칸으로만 그려지는 이름(한글 채움 문자)도 홈의 닉네임이 되지 않는다 — 대화상자와 같은 문턱이다
+  const filler = String.fromCodePoint(0x3164);
+  assert.equal(registeredNameNote(filler + filler), '이 이름은 온라인에서 쓸 수 없어 홈의 닉네임은 그대로예요.');
+  const { onlineNickname } = await import('../js/online/nickname-rules.js');
+  assert.equal(onlineNickname(`퀴즈${String.fromCodePoint(0x200b)}왕`, 2), '퀴즈왕', '서버가 남길 꼴로 올린다');
+  assert.equal(onlineNickname(`가${filler}`, 2), `가${filler}`);
+  assert.equal(onlineNickname(`가${String.fromCodePoint(0x200b)}`, 2), null, '보이는 꼴이 두 글자보다 짧다');
   const result = await source('src/ui/result.ts');
   assert.match(result, /const note = registeredNameNote\(nickname\);\s*setMessage\(note \? `\$\{text\} \$\{note\}` : text, tone\);/);
 });
