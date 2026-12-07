@@ -51,9 +51,10 @@
 //      넘친다(tests/home-interface.test.mjs 의 셈이 먼저 잡았다). 셈은 맑은 고딕의 1em 을 가정하므로
 //      실제 글꼴로 글자 크기·다섯 칸 한 줄·이름이 잘리지 않는지를 지금 창 폭에서 본다
 //   ⑯ 짧은 가로 홈(U07)의 두 줄 dock이 화면의 절반을 먹어 두 보조 입구와 조작부가 위 가운데로 밀려
-//      올라왔다. dock 한 줄·되살린 브랜드·가장자리 조각끼리 겹치지 않음·캐릭터 시작 자리를 본다. 방 복귀 줄이
-//      dock 을 키워도 메뉴만 공용 reserve 위에 남고, 조작부는 같은 하단 anchor인지 줄을 잠깐 펼쳐 본다.
-//      자리는 실제로 그려진 프레임에서 잰다.
+//      올라왔다. 홈이 가운데 묶음이 된 뒤(#116)에는 한 열로 쌓은 주 행동이 묶음을 채워 전체 도전·분야 칸이 묶음 안
+//      스크롤 밑에 숨었고 걷는 캐릭터는 닿지 못했다. 주 행동 셋·분야 다섯이 각각 한 줄이고 발밑 판정으로 닿는지,
+//      브랜드·가장자리 조각끼리 겹치지 않음·캐릭터 시작 자리를 본다. 방 복귀 줄이 묶음을 키워도 메뉴만 공용
+//      reserve 위에 남고, 조작부는 같은 하단 anchor인지 줄을 잠깐 펼쳐 본다. 자리는 실제로 그려진 프레임에서 잰다.
 //   ⑰ 짧은 가로 touch 퀴즈(U15)에서 바닥이 접힘 아래로 밀리고 조작부가 보기를 덮었다. 두 열 배치에서
 //      답하기 전에 스크롤 없이 다 보이는지, 답한 뒤 「다음 문제」가 패널 안에 잘리지 않는지 본다.
 //      짧은 가로 검사는 그 화면 크기(touch · 높이 480px 이하 가로 / 높이 420px 이하 · 폭 640px 이상)에서만
@@ -560,8 +561,17 @@
       선택: document.querySelector('.walk-confirm'),
     };
     const 홈겹침 = (조각) => {
+      // 가운데 묶음은 스크롤 칸이다 — 그 안의 조각은 묶음 밖으로 나간 부분이 보이지도 밟히지도 않으므로 묶음으로 잘라 잰다
+      const 묶음상자 = document.getElementById('home-hub').getBoundingClientRect();
+      const 보이는상자 = (요소) => {
+        const 상자 = 요소.getBoundingClientRect();
+        if (!document.getElementById('home-hub').contains(요소)) return 상자;
+        const 위 = Math.max(상자.top, 묶음상자.top), 아래 = Math.min(상자.bottom, 묶음상자.bottom);
+        const 왼 = Math.max(상자.left, 묶음상자.left), 오른 = Math.min(상자.right, 묶음상자.right);
+        return { top: 위, bottom: 아래, left: 왼, right: 오른, width: Math.max(0, 오른 - 왼), height: Math.max(0, 아래 - 위) };
+      };
       const 상자들 = Object.entries(조각)
-        .map(([이름, 요소]) => [이름, 요소.getBoundingClientRect()])
+        .map(([이름, 요소]) => [이름, 보이는상자(요소)])
         // 접은 브랜드(1px)·조작부가 없는 마우스 기기의 빈 상자는 뺀다
         .filter(([, 상자]) => 상자.width > 1 && 상자.height > 1);
       const 겹친것 = [];
@@ -581,8 +591,8 @@
     });
     // ⑯ 방 복귀 줄(U35)이 뜨면 dock 이 한 줄만큼 커지고 입구·조작부 anchor 가 따라 올라간다. 740×360 에서
     // 선택 원이 「게임 방법」을, 높이 421–480px 에서는 설정·닉네임까지 덮었다 (layout-01). 568×320 에서는 dock 이
-    // 206px 이 되어 두 입구가 닉네임·설정을, 스틱·선택 원이 복귀 줄을 덮었다 — 그 크기에서는 줄이 분야 줄 왼쪽
-    // 칸에 들어 dock 이 커지지 않는다. 이 점검은 로컬이라 줄이 뜨지 않으므로 잠깐 펼쳐 dock 이 다시 재어진
+    // 206px 이 되어 두 입구가 닉네임·설정을, 스틱·선택 원이 복귀 줄을 덮었다. 홈이 가운데 묶음이 된 뒤(#116)로는
+    // 어느 크기에서나 줄이 게임 칸의 첫 줄이고 묶음 안에서 스크롤한다. 이 점검은 로컬이라 줄이 뜨지 않으므로 잠깐 펼쳐 dock 이 다시 재어진
     // 뒤(그려질때까지)의 자리를 보고 되돌린다. 줄이 이미 떠 있으면(풀던 혼자 판·연습 안내, ㉓) dock 은 이미 큰 채다
     const 복귀줄 = document.getElementById('home-room-note');
     const 복귀줄글 = document.getElementById('home-room-note-text');
@@ -593,33 +603,42 @@
     await 그려질때까지();
     const 줄뒤dock = Math.round(홈조각.dock.getBoundingClientRect().height);
     const 줄뒤겹침 = 홈겹침({ ...홈조각, 게임방법: document.getElementById('open-rules') });
-    const 줄이분야옆 = matchMedia('(max-height: 360px) and (min-width: 480px) and (max-width: 639px)').matches;
-    const 줄상자 = 복귀줄.getBoundingClientRect();
-    const 분야상자 = document.getElementById('category-grid').getBoundingClientRect();
     결과.push({
       자리: '홈', 이름: '방 복귀 줄로 dock 이 커져도 입구·조작부·「게임 방법」·HUD 가 서로 겹치지 않는다',
       // 서버 방에 아직 들어가 있으면 줄이 이미 떠 있어 «펼치면 커진다»를 견줄 수 없다. 그때는 겹침만 본다
-      통과: (줄이분야옆
-        ? 줄뒤dock <= 줄전dock + 4 && Math.abs(줄상자.top - 분야상자.top) <= 1 && 줄상자.right <= 분야상자.left + 1
-        : (원래복귀줄.숨김 ? 줄뒤dock > 줄전dock : 줄뒤dock >= 줄전dock))
-        && 줄뒤겹침.length === 0,
+      통과: (원래복귀줄.숨김 ? 줄뒤dock > 줄전dock : 줄뒤dock >= 줄전dock) && 줄뒤겹침.length === 0,
       무엇: `${innerWidth}×${innerHeight} · dock ${줄전dock} → ${줄뒤dock}px${원래복귀줄.숨김 ? '' : ' (줄이 이미 떠 있었다)'} · ${줄뒤겹침.join(', ') || '겹침 없음'}`,
     });
     복귀줄.hidden = 원래복귀줄.숨김;
     복귀줄글.textContent = 원래복귀줄.글;
     await 그려질때까지();
-    if (matchMedia('(max-height: 420px) and (min-width: 640px)').matches) {
-      const 분야줄 = document.getElementById('category-grid').getBoundingClientRect();
-      const 주행동줄 = document.querySelector('.home-primary-actions').getBoundingClientRect();
-      const dock상자 = 홈조각.dock.getBoundingClientRect();
-      // 서버 방에 아직 들어가 있으면 방 복귀 줄이 dock 맨 위에 한 줄을 더한다(U35). 그 줄을 빼고 한 줄 dock 을 잰다
-      const 복귀줄몫 = 복귀줄.hidden ? 0 : 분야줄.top - dock상자.top;
+    if (matchMedia('(max-height: 480px) and (min-width: 421px)').matches) {
+      // 짧은 가로 홈은 가운데 묶음 안에서 주 행동 셋이 한 줄, 분야 다섯이 한 줄이다. 한 열로 쌓던 때는 묶음에 온라인·
+      // 오늘의 퀴즈만 보이고 전체 도전·분야 칸은 묶음을 스크롤해야 나왔다 — 걷는 캐릭터는 그 스크롤을 하지 못한다.
+      // 그래서 «보이는가»를 발밑 판정(elementFromPoint)으로 잰다. 보조 메뉴까지 스크롤 없이 드는 것은 높이 340px 이상이다
+      const 묶음 = document.getElementById('home-hub');
+      const 주행동들 = ['open-online', 'open-daily', 'start-all'].map((id) => document.getElementById(id));
+      const 분야칸들 = [...document.querySelectorAll('#category-grid .category-card')];
+      const 닿는다 = (요소) => {
+        const 상자 = 요소.getBoundingClientRect();
+        const 밟힌것 = document.elementFromPoint(상자.left + 상자.width / 2, 상자.top + 상자.height / 2);
+        return Boolean(밟힌것) && 요소.contains(밟힌것);
+      };
+      const 한줄 = (요소들) => 요소들.every((요소) => Math.abs(요소.getBoundingClientRect().top - 요소들[0].getBoundingClientRect().top) <= 1);
+      const 안닿는것 = [...주행동들, ...분야칸들].filter((요소) => !닿는다(요소)).map((요소) => 요소.id || 요소.dataset.category);
       결과.push({
-        자리: '홈', 이름: '짧은 가로: 분야와 온라인·전체 도전이 dock 한 줄에 있다',
-        통과: Math.abs(분야줄.top - 주행동줄.top) <= 1 && 분야줄.right <= 주행동줄.left + 1
-          && dock상자.height - 복귀줄몫 <= innerHeight / 4,
-        무엇: `분야 top ${Math.round(분야줄.top)}px · 주 행동 top ${Math.round(주행동줄.top)}px · dock ${Math.round(dock상자.height)}px${복귀줄몫 ? ` (복귀 줄 ${Math.round(복귀줄몫)}px 포함)` : ''} / 화면 ${innerHeight}px`,
+        자리: '홈', 이름: '짧은 가로: 주 행동 셋과 분야 다섯이 각각 한 줄이고 묶음을 스크롤하지 않고 닿는다',
+        통과: 한줄(주행동들) && 한줄(분야칸들) && 안닿는것.length === 0 && 묶음.scrollTop === 0,
+        무엇: `${innerWidth}×${innerHeight} · 주 행동 ${한줄(주행동들) ? '한 줄' : '!! 여러 줄'} · 분야 ${한줄(분야칸들) ? '한 줄' : '!! 여러 줄'} · 닿지 않음 ${안닿는것.join(', ') || '없음'}`,
       });
+      if (innerHeight >= 340 && 복귀줄.hidden) {
+        const 보조 = ['open-nickname', 'open-characters', 'open-ranking', 'open-rules'].map((id) => document.getElementById(id));
+        결과.push({
+          자리: '홈', 이름: '짧은 가로(높이 340px 이상): 보조 메뉴까지 묶음을 스크롤하지 않고 닿는다',
+          통과: 묶음.scrollHeight <= 묶음.clientHeight + 1 && 보조.every(닿는다),
+          무엇: `묶음 ${묶음.scrollHeight}/${묶음.clientHeight}px · 닿지 않음 ${보조.filter((요소) => !닿는다(요소)).map((요소) => 요소.id).join(', ') || '없음'}`,
+        });
+      }
       const 브랜드상자 = 홈조각.브랜드.getBoundingClientRect();
       결과.push({
         자리: '홈', 이름: '짧은 가로: 브랜드가 위 가운데에 보인다',
@@ -851,15 +870,22 @@
         const 위쪽 = [document.querySelector('[data-screen="quiz"] .quiz-hud'), document.getElementById('question-text')]
           .map((요소) => 요소.getBoundingClientRect());
         const 문서높이 = document.documentElement.scrollHeight;
+        const 보기아래 = Math.max(...보기상자.map((상자) => 상자.bottom));
+        const 칸아래 = Math.max(...칸상자.map((상자) => 상자.bottom));
+        // 긴 질문·보기는 왼쪽 열이 화면보다 길어 문서가 스크롤한다 — 보기를 44px 아래로 줄이지 않고 스크롤을 허용한다
+        // (소유자 결정). 은행 1,700문항 가운데 740×360 에서 약 9%, 667×375 에서 약 5%가 그렇다. 그때도 넘친 것은 왼쪽
+        // 열(보기 끝 뒤에는 화면의 아래 여백뿐)이어야 하고, 바닥은 보기 열보다 아래로 밀리지 않는다
+        const 넘침 = 문서높이 > innerHeight + 1;
         결과.push({
-          자리: '퀴즈', 이름: '짧은 가로: 답하기 전에 문서가 화면 높이를 넘지 않는다',
-          통과: 문서높이 <= innerHeight + 1 && scrollY === 0,
-          무엇: `${innerWidth}×${innerHeight} · 문서 ${문서높이}px · scrollY ${scrollY} · 질문 ${document.getElementById('question-text').textContent.length}자`,
+          자리: '퀴즈', 이름: '짧은 가로: 답하기 전에 문서가 화면 높이를 넘지 않는다 — 넘치면 긴 질문·보기의 왼쪽 열 때문이다',
+          통과: scrollY === 0 && (!넘침 || 보기아래 >= 문서높이 - 24),
+          무엇: `${innerWidth}×${innerHeight} · 문서 ${문서높이}px · 보기 아래 ${Math.round(보기아래)}px · scrollY ${scrollY} · 질문 ${document.getElementById('question-text').textContent.length}자`,
         });
         결과.push({
-          자리: '퀴즈', 이름: '짧은 가로: HUD·질문·네 보기·네 바닥 칸이 모두 화면 안에 있다',
-          통과: 보기상자.length === 4 && 칸상자.length === 4 && [...위쪽, ...보기상자, ...칸상자].every(화면안),
-          무엇: `보기 아래 ${Math.round(Math.max(...보기상자.map((상자) => 상자.bottom)))}px · 칸 아래 ${Math.round(Math.max(...칸상자.map((상자) => 상자.bottom)))}px`,
+          자리: '퀴즈', 이름: '짧은 가로: HUD·질문이 화면 안이고, 넘치지 않으면 네 보기·네 바닥 칸도 화면 안이다 (넘치면 바닥은 보기 열 아래로 밀리지 않는다)',
+          통과: 보기상자.length === 4 && 칸상자.length === 4 && 위쪽.every(화면안)
+            && (넘침 ? 칸아래 <= 보기아래 + 1 : [...보기상자, ...칸상자].every(화면안)),
+          무엇: `보기 아래 ${Math.round(보기아래)}px · 칸 아래 ${Math.round(칸아래)}px${넘침 ? ' (문서가 스크롤한다)' : ''}`,
         });
         결과.push({
           자리: '퀴즈', 이름: '짧은 가로: 바닥은 보기 오른쪽 열에 있다',

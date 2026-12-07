@@ -188,12 +188,23 @@ function homeTree() {
   };
 }
 
-test("짧은 가로 홈도 중앙 메뉴의 같은 읽기 순서와 동등한 두 CTA를 쓴다", () => {
+test("짧은 가로 홈도 중앙 메뉴의 같은 읽기 순서와 동등한 주 행동을 쓴다 — 세 칸 한 줄, 분야도 한 줄", () => {
   for(const env of [...LANDSCAPE_PHONES,OLD_LANDSCAPE,touch(480,320)]) {
     const home=homeTree();
-    // 온라인 → 오늘의 퀴즈 → 전체 도전이 넓은 화면과 같은 한 열이다. 두 열이면 전체 도전이 온라인 아래 홀로 남는다
-    assert.equal(valueOf(rules,home.actions,"grid-template-columns",env),"minmax(0, 1fr)");
+    const at=`${env.width}×${env.height}`;
+    // 온라인 → 오늘의 퀴즈 → 전체 도전이 DOM 순서 그대로 세 칸 한 줄이다. 넓은 화면처럼 한 열로 쌓으면 묶음(높이 128–200px)에
+    // 온라인·오늘의 퀴즈만 보이고 전체 도전·분야 칸은 묶음 안 스크롤 밑에 숨었다 — 걷는 캐릭터는 그 스크롤을 하지 못한다
+    assert.equal(valueOf(rules,home.actions,"grid-template-columns",env),"repeat(3, minmax(0, 1fr))",at);
     assert.equal(valueOf(rules,home.actions,"grid-auto-rows",env),"1fr");
+    // 세 칸 모두 터치 목표 그대로다. 온라인의 보조 줄은 한 줄에서 자른다(접히면 세 칸이 함께 커진다)
+    assert.equal(valueOf(rules,home.card,"min-height",env),"var(--tap)",at);
+    assert.equal(valueOf(rules,node('span.challenge-card__desc',home.card),"white-space",env),"nowrap",at);
+    // 분야 칸은 아이콘 옆에 이름이다 — 위아래로 쌓으면 62px 라 보조 메뉴가 묶음 밖으로 밀렸다
+    const category=home.full.parent;
+    assert.equal(valueOf(rules,category,"grid-template-columns",env),"auto minmax(0, 1fr)",at);
+    assert.equal(valueOf(rules,category,"min-height",env),"var(--tap)",at);
+    // 묶음은 설정 버튼과 같은 위 HUD 줄에서 시작하고, 머리 줄이 그 버튼 높이를 차지해 주 행동이 그 아래 8px 에서 시작한다
+    assert.equal(px(valueOf(rules,home.header,"min-height",env),env),36,at);
     assert.equal(valueOf(rules,home.meta,"display",env),"none");
     assert.equal(valueOf(rules,home.header,"position",env),"static");
     assert.equal(valueOf(rules,home.header,"width",env),"100%");

@@ -402,7 +402,8 @@ test('홈: 중앙의 게임·분야·보조 메뉴와 동등한 온라인·전�
     assert.equal(valueOf(rules, node('button.menu-card.home-daily#open-daily.is-standing', primaryActions), 'background', env), 'var(--hud-bg)', '올라서도 흰 글자가 읽힌다');
     assert.equal(valueOf(rules, node('button.menu-card.home-daily#open-daily:focus-visible', primaryActions), 'outline-color', env), 'var(--focus-on-hud)');
   }
-  // 온라인 → 오늘의 퀴즈 → 전체 도전은 어느 폭에서나 DOM 순서대로 한 열이다 — 두 열이면 전체 도전이 온라인 아래 홀로 남는다
+  // 온라인 → 오늘의 퀴즈 → 전체 도전은 DOM 순서대로 한 열이다 — 두 열이면 전체 도전이 온라인 아래 홀로 남는다.
+  // 짧은 가로(높이 480px 이하·폭 421px 이상)만 세 칸 한 줄이다 — 한 열이면 묶음 안 스크롤 밑에 전체 도전·분야가 숨었다
   assert.equal(valueOf(rules, primaryActions, 'grid-template-columns', DESKTOP), 'minmax(0, 1fr)');
   assert.equal(valueOf(rules, primaryActions, 'grid-template-columns', MOBILE), 'minmax(0, 1fr)');
   const mediumPortrait = { ...MOBILE, width: 440, height: 844 };
@@ -410,7 +411,7 @@ test('홈: 중앙의 게임·분야·보조 메뉴와 동등한 온라인·전�
   const fractionalMedium = { ...MOBILE, width: 440, height: 480.5 };
   const shortNarrow = { ...MOBILE, width: 400, height: 400 };
   assert.equal(valueOf(rules, primaryActions, 'grid-template-columns', mediumPortrait), 'minmax(0, 1fr)', '기록 pill이 있는 중간 폭 세로 화면은 한 열이다');
-  assert.equal(valueOf(rules, primaryActions, 'grid-template-columns', shortMedium), 'minmax(0, 1fr)', '짧은 가로 화면도 같은 한 열이고 나머지는 스크롤한다');
+  assert.equal(valueOf(rules, primaryActions, 'grid-template-columns', shortMedium), 'repeat(3, minmax(0, 1fr))', '짧은 가로 화면은 세 칸 한 줄이다');
   assert.equal(valueOf(rules, primaryActions, 'grid-template-columns', fractionalMedium), 'minmax(0, 1fr)', '소수 viewport 높이에도 반응형 규칙 사이 빈틈이 없다');
   assert.equal(valueOf(rules, node('span.challenge-card__meta#start-all-meta', startAll), 'display', shortMedium), 'none', '짧고 좁은 화면은 보조 기록을 접는다');
   assert.equal(valueOf(rules, primaryActions, 'grid-template-columns', shortNarrow), 'minmax(0, 1fr)', '420px 이하 화면은 짧아도 한 열을 유지한다');
