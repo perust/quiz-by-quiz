@@ -863,6 +863,45 @@ def test_the_room_socket_keeps_standing_answers_without_broadcasting_them() -> N
     assert cleared == {}
 
 
+def test_standing_answers_pass_a_full_process_socket_share(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # 프로세스 몫이 차면 움직임은 버리지만 초안은 버리지 않는다. 소켓이 열린 채라 화면은 닿은 줄
+    # 알고 다시 보내지 않으므로, 버리면 선 칸 대신 시간 초과가 남는다
+    from app import main as main_module
+    from app.rate_limit import AtomicMultiWindowLimiter, RateLimitClaim
+
+    class FullProcessShare(AtomicMultiWindowLimiter):
+        def try_acquire(self, claims: tuple[RateLimitClaim, ...]) -> float | None:
+            if any(claim.key == "websocket-inbound" for claim in claims):
+                return 60.0
+            return super().try_acquire(claims)
+
+    monkeypatch.setattr(main_module, "AtomicMultiWindowLimiter", FullProcessShare)
+    repository = MatchApiRepository()
+    standing = StandingAnswers()
+    app = create_app(repository=cast(RoomsRepository, repository), standing_answers=standing)
+    draft = {"type": "standing-answer", "matchId": str(MATCH_ID), "position": 1}
+    with TestClient(app) as client:
+        ticket = client.post("/v1/rooms/ABC234/ws-ticket", headers=HEADERS).json()["ticket"]
+        with client.websocket_connect(
+            "/v1/rooms/ABC234/events",
+            subprotocols=ws_protocols(ticket),
+        ) as websocket:
+            websocket.send_json({**draft, "choiceIndex": 2})
+            # 같은 소켓의 메시지는 차례로 처리된다 — pong이 오면 앞의 초안도 처리됐다
+            websocket.send_text('{"type":"ping"}')
+            assert websocket.receive_text() == '{"type":"pong"}'
+            stored = standing.for_question("ABC234", MATCH_ID, 1)
+            websocket.send_json({**draft, "choiceIndex": None})
+            websocket.send_text('{"type":"ping"}')
+            assert websocket.receive_text() == '{"type":"pong"}'
+            cleared = standing.for_question("ABC234", MATCH_ID, 1)
+
+    assert stored[PLAYER_ID].choice_index == 2
+    assert cleared == {}
+
+
 def test_match_reads_hand_the_standing_answers_to_the_repository_and_settle_them() -> None:
     repository = MatchApiRepository()
     standing = StandingAnswers()

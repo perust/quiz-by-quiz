@@ -181,3 +181,24 @@ def test_names_drop_invisible_and_direction_characters() -> None:
         name=flag, category_id=None, capacity=4, is_public=True, password=None
     ).name == flag
     assert validate_player("\u200d\u200d", "slime-blue").nickname == "손님"
+
+
+def test_names_of_only_blank_looking_characters_are_empty() -> None:
+    # 한글 채움 문자·점자 빈칸·결합 문자만으로 된 이름은 빈칸으로 그려진다 — 빈 이름과 같다
+    for blank in ("\u3164\u3164", "\uffa0\u2800", "\u115f\u1160", "\u0301\u0301", "\u3164 \ufe0f"):
+        assert validate_player(blank, "slime-blue").nickname == "손님", repr(blank)
+        with pytest.raises(DomainError) as caught:
+            validate_room(name=blank, category_id=None, capacity=4, is_public=True, password=None)
+        assert caught.value.code == "invalid-name"
+    # 보이는 글자가 하나라도 있으면 그대로다 — 글자 사이의 채움 문자·결합 문자는
+    # 이름의 일부일 수 있다
+    for kept in ("a\u3164", "e\u0301", "\u3164가"):
+        assert validate_player(kept, "slime-blue").nickname == kept
+
+
+def test_nickname_rules_see_the_name_without_zero_width_characters() -> None:
+    # 폭 없는 글자를 빼고 본다 — 화면(nickname-rules.ts)도 같은 글자를 빼고 판정한다
+    with pytest.raises(DomainError) as caught:
+        validate_player("kim\u200b@naver", "slime-blue")
+    assert caught.value.code == "nickname-personal-info"
+    assert validate_player("shit\u200bae", "slime-blue").nickname == "shitae"

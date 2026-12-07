@@ -164,13 +164,28 @@ _STRIPPED_FORMAT = frozenset(
 )
 
 
+# 폭은 있지만 빈칸으로 그려지는 글자 — 한글 채움 문자와 점자 빈칸. 이것만으로 된 이름이
+# 대기실·순위·랭킹에 빈 이름으로 섰다. 빼지는 않고(글자 사이의 것은 이름의 일부일 수 있다)
+# 보이는 글자로 세지 않는다
+_BLANK = frozenset("\u115f\u1160\u3164\uffa0\u2800")
+# 서식(Cf)과 결합 문자(Mn·Me)도 혼자서는 보이지 않는다
+_INVISIBLE_CATEGORIES = frozenset({"Cf", "Mn", "Me"})
+
+
 def _visible_text(value: str | None) -> str:
+    """화면(src/online/nickname-rules.ts 의 visibleText)과 같은 규칙이다. 한쪽만 고치지 않는다."""
     text = "".join(
         char for char in str(value or "")
         if char not in _STRIPPED_FORMAT and unicodedata.category(char) not in _STRIPPED_CATEGORIES
     ).strip()
-    # 결합 문자만 남았으면 보이는 글자가 없다
-    return text if any(unicodedata.category(char) != "Cf" for char in text) else ""
+    # 서식·결합 문자·빈칸 글자만 남았으면 보이는 글자가 없다
+    visible = any(
+        not char.isspace()
+        and char not in _BLANK
+        and unicodedata.category(char) not in _INVISIBLE_CATEGORIES
+        for char in text
+    )
+    return text if visible else ""
 
 
 def validate_player(nickname: str | None, character_id: str | None) -> ValidatedPlayer:

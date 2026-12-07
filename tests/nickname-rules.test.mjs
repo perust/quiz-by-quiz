@@ -80,3 +80,37 @@ test('홈의 닉네임 대화상자가 저장하기 전에 같은 규칙으로 �
   assert.match(html, /<p class="room-message" id="nickname-message" role="status" hidden><\/p>/);
   assert.match(html, /온라인 랭킹은 모두가 보니 전화번호·이메일 같은 개인 정보는 넣지 마세요\./);
 });
+
+test('이름의 보이는 꼴은 서버(domain.py 의 _visible_text)와 같다 — 같은 글자를 빼고 같은 글자를 빈칸으로 본다', async () => {
+  const domain = await source('server/app/domain.py');
+  const frozen = (name) => {
+    const start = domain.indexOf(`${name} = frozenset(`);
+    assert.ok(start !== -1, name);
+    return [...domain.slice(start, domain.indexOf(')', start)).matchAll(/\u([0-9a-f]{4})/g)]
+      .map(([, hex]) => String.fromCodePoint(parseInt(hex, 16)));
+  };
+  const ch = (cp) => String.fromCodePoint(cp);
+  const hex = (c) => c.codePointAt(0).toString(16);
+  const stripped = frozen('_STRIPPED_FORMAT');
+  const blank = frozen('_BLANK');
+  assert.ok(stripped.length >= 15 && blank.length >= 5, '서버의 글자 목록을 읽었다');
+  // 서버가 빼는 서식과 제어(Cc)·줄(Zl)·문단(Zp) 구분자를 화면도 뺀다
+  for (const c of [...stripped, ...[0x00, 0x1f, 0x7f, 0x9f, 0x2028, 0x2029].map(ch)]) {
+    assert.equal(rules.visibleText(`a${c}b`), 'ab', hex(c));
+  }
+  // 빈칸으로 그려지는 글자·결합 문자·서식만 남으면 빈 이름이다. 보이는 글자와 함께면 그대로 둔다
+  for (const c of [...blank, ch(0x301), ch(0x200d)]) {
+    assert.equal(rules.visibleText(c + c), '', hex(c));
+    assert.equal(rules.visibleText(`a${c}`), `a${c}`, hex(c));
+  }
+  // 금칙 규칙도 뺀 꼴로 본다 — 서버는 «kim\u200b@naver»를 거절하고 «shit\u200bae»는 «shitae»로 받는다
+  assert.equal(rules.nicknameProblem(`kim${ch(0x200b)}@naver`), 'email');
+  assert.equal(rules.nicknameProblem(`shit${ch(0x200b)}ae`), null);
+
+  // 홈의 대화상자와 방 만들기가 이 꼴로 길이를 잰다 — 빈칸으로만 그려지는 이름은 비운 것과 같다
+  const home = await source('src/ui/home.ts');
+  assert.match(home, /const wanted = visibleText\(el\.dialogInput\.value\);/);
+  const { checkRoomName } = await import('../js/online/rules.js');
+  assert.equal(checkRoomName(ch(0x3164)).ok, false);
+  assert.deepEqual(checkRoomName(`방${ch(0x200b)}`), { ok: true, value: '방' });
+});

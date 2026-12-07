@@ -2951,6 +2951,28 @@ def create_app(
                     await touch()
                     await websocket.send_text(_PONG_MESSAGE)
                     continue
+                # 발밑 칸 초안도 프로세스 몫을 거치지 않는다 — 버리면 소켓이 열린 채라 화면은 닿은
+                # 줄 알고 다시 보내지 않아, 선 칸 대신 시간 초과가 랭킹에 남는다. 위의 사람 몫과
+                # 기록 상한(MAX_STANDING_ANSWERS)이 묶는다
+                standing_answer = (
+                    _standing_answer_message(message) if message is not None else None
+                )
+                if standing_answer is not None:
+                    await touch()
+                    # 방송하지 않는다 — 남의 발밑 칸은 아직 고르는 사람에게 보이지 않는다(PRD 2.1).
+                    # 메모리에 두기만 하고 마감이 빈 답을 채울 때 잠근 판에서 다시 본다.
+                    draft_match_id, draft_position, draft_choice = standing_answer
+                    if draft_choice is None:
+                        standing.clear(code, actor_id)
+                    else:
+                        standing.record(
+                            code,
+                            actor_id,
+                            match_id=draft_match_id,
+                            position=draft_position,
+                            choice_index=draft_choice,
+                        )
+                    continue
                 # 프로세스 몫이 찼으면 그 프레임만 버린다. 닫으면 다음에 보낸 아무 소켓(조용히 서
                 # 있던 사람의 heartbeat까지)이 끊기고, 다시 붙느라 티켓·DB 일만 늘었다. 움직임은
                 # 잃어도 되는 값이다
@@ -2966,22 +2988,6 @@ def create_app(
                     continue
                 await touch()
                 if message is None:
-                    continue
-                standing_answer = _standing_answer_message(message)
-                if standing_answer is not None:
-                    # 방송하지 않는다 — 남의 발밑 칸은 아직 고르는 사람에게 보이지 않는다(PRD 2.1).
-                    # 메모리에 두기만 하고 마감이 빈 답을 채울 때 잠근 판에서 다시 본다.
-                    draft_match_id, draft_position, draft_choice = standing_answer
-                    if draft_choice is None:
-                        standing.clear(code, actor_id)
-                    else:
-                        standing.record(
-                            code,
-                            actor_id,
-                            match_id=draft_match_id,
-                            position=draft_position,
-                            choice_index=draft_choice,
-                        )
                     continue
                 movement = _movement_message(message)
                 if movement is None:

@@ -48,3 +48,12 @@ test('spriteDataUri 는 같은 색이 이어진 점을 사각형 하나로 묶�
   // CSS url("…") 안에 그대로 넣을 수 있어야 한다
   assert.doesNotMatch(uri, /["#<>]/);
 });
+
+test('40px 스프라이트는 34px 껍데기에서도 가운데에 선다 — 넘친 열이 왼쪽에 붙으면 그림자·선택점보다 3px 오른쪽이다', async () => {
+  const { DESKTOP, loadStyles, node, valueOf } = await import('./css-cascade.mjs');
+  const rules = await loadStyles(['css/style.css', 'css/voxel-theme.css']);
+  // 퀴즈 무대(#arena-character)·원격 캐릭터는 --walker-width 34px 껍데기다
+  const body = node('span.walker__body', node('div.walker', node('body')));
+  assert.equal(valueOf(rules, body, 'display', DESKTOP), 'grid');
+  assert.equal(valueOf(rules, body, 'justify-content', DESKTOP), 'center');
+});

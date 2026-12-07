@@ -10,6 +10,7 @@ import {
   TIME_LIMIT_MS,
 } from '../constants.js';
 import type { OnlineQuestionTime, SoloQuestionTime } from '../types.js';
+import { visibleText } from './nickname-rules.js';
 
 /**
  * 검사 결과.
@@ -111,7 +112,8 @@ export function makeCode(random: () => number = Math.random): string {
  * 사용자가 잘못 적은 것은 «예외»가 아니라 화면에 띄울 말이다.
  */
 export function checkRoomName(name: string | null | undefined): CheckResult {
-  const value = String(name ?? '').trim();
+  // 서버(domain.py 의 _visible_text)와 같은 꼴로 본다 — 빈칸으로만 그려지는 이름은 비운 것과 같다
+  const value = visibleText(String(name ?? ''));
   if (value.length === 0) return { ok: false, message: '방 이름을 적어주세요.' };
   if (value.length > ROOM_NAME_MAX_LENGTH) {
     return { ok: false, message: `방 이름은 ${ROOM_NAME_MAX_LENGTH}자까지 쓸 수 있어요.` };

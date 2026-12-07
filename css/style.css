@@ -2611,9 +2611,11 @@ body:has(#feedback:not([hidden])) .quiz--character .arena__grid {
 .walker__body {
   position: absolute;
   inset: 0;
-  /* 스프라이트는 껍데기 가운데 아래에 선다 — 발이 그림자에 닿는다 */
+  /* 스프라이트는 껍데기 가운데 아래에 선다 — 발이 그림자에 닿는다. 40px 그림이 34px 껍데기보다
+     넓으면 넘친 열이 왼쪽에 붙으므로 열째 가운데에 둔다 (퀴즈 무대·원격 캐릭터) */
   display: grid;
   place-items: end center;
+  justify-content: center;
   /* 발밑 기준으로 눌린다. 가운데 기준이면 땅으로 꺼져 보인다 */
   transform-origin: 50% 100%;
 }
@@ -2917,12 +2919,20 @@ body:has(#feedback:not([hidden])) .quiz--character .arena__grid {
   }
 
   /* 행동 줄은 화면의 직계 조각이라 폭이 min(100%, 760px)이다 — 통로 여백만 더하면 그만큼 화면 밖으로 넘쳐
-     375px 폭에서 문서가 472px가 되고 「홈으로」가 잘렸다. 폭을 풀어 통로 안에 담는다. 오답 풀이는 읽는 글이라
+     375px 폭에서 문서가 472px가 되고 「홈으로」가 잘렸다. 폭을 풀어 통로 안에 담는다. 여백은 760px 기둥의 가운데
+     여백보다 작아지지 않는다 — 통로만 두면 태블릿에서 줄이 기둥보다 넓어졌다. 오답 풀이는 읽는 글이라
      통로에 두지 않는다(125px 칸이 됐다) — 스크롤 끝은 화면 아래 비움이 조작부 위로 올린다 */
   body:has(.walk-controls--on) [data-screen='result']:not([hidden]) .result-actions {
     width: auto;
-    margin-right: var(--walk-controls-right-clearance);
-    margin-left: var(--walk-controls-left-clearance);
+    margin-right: max(var(--walk-controls-right-clearance), calc((100% - 760px) / 2));
+    margin-left: max(var(--walk-controls-left-clearance), calc((100% - 760px) / 2));
+  }
+
+  /* 좁은 통로에서 보조 행동을 한 줄에 나란히 줄이면 «랭킹 보 / 기»처럼 낱말 가운데가 접혔다. 글 길이를 기본
+     크기로 삼아 함께 들지 않으면 한 줄에 하나씩 서고, 그래도 좁으면 띄어쓰기에서만 접는다 */
+  body:has(.walk-controls--on) [data-screen='result']:not([hidden]) .result-actions .button:not(.button--primary) {
+    flex-basis: auto;
+    word-break: keep-all;
   }
 
   /* 오늘의 퀴즈 결과의 공유 행동 줄도 같은 안전 통로다 — 스크롤 중 어느 자리에서도 엄지 목표 밑에 들지 않는다.

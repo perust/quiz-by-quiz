@@ -78,7 +78,9 @@ The in-process event hub admits at most two sockets per actor+room, 32 per room,
 Movement and heartbeat frames share an actor+room budget of 30 per second and
 1,200 per minute; exceeding it closes with 4429. A process-wide budget of 15,000
 frames per minute drops frames once full but closes no socket, so a quiet player
-is never disconnected by someone else's traffic. The socket answers the client's
+is never disconnected by someone else's traffic. Standing-answer drafts skip that
+process budget (the actor+room budget still applies): a dropped draft is never resent
+while the socket stays open, so the deadline would record a timeout instead. The socket answers the client's
 `{"type":"ping"}` with `{"type":"pong"}` (ticket capability `pong: "pong-v1"`), so
 the browser can notice a half-open socket and reconnect; binary frames are
 ignored. The browser coalesces movement to eight frames per second

@@ -16,7 +16,7 @@ import { paintCharacter } from './sprite.js';
 import { allRoundLength, categoryDockCaption } from './round-rules.js';
 import { onlineEntryCopy, SOLO_ONLINE_ENTRY } from '../online/rules.js';
 import { soloRoomNoteText } from '../online/solo-play.js';
-import { NICKNAME_PROBLEM_MESSAGES, nicknameProblem } from '../online/nickname-rules.js';
+import { NICKNAME_PROBLEM_MESSAGES, nicknameProblem, visibleText } from '../online/nickname-rules.js';
 import { dailyStatusDescription, dailyStatusText, type DailyHomeStatus } from './daily.js';
 import type { Category, CategoryId, Question } from '../types.js';
 
@@ -347,7 +347,8 @@ export function createHomeScreen({
 
   el.dialogForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    const wanted = el.dialogInput.value.trim();
+    // 서버가 남길 꼴로 본다 — 폭 없는 글자를 빼고, 빈칸으로만 그려지는 이름(«\u3164\u3164»)은 비운 것과 같다
+    const wanted = visibleText(el.dialogInput.value);
     if (wanted.length < NICKNAME_MIN_LENGTH || wanted.length > NICKNAME_MAX_LENGTH) {
       el.dialogMessage.hidden = false;
       el.dialogMessage.textContent =
